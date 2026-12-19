@@ -427,7 +427,7 @@ export default function HomePage() {
             <div className="reveal">
               <div style={{fontFamily:'var(--f-display)',fontSize:'clamp(22px,2.6vw,34px)',fontWeight:300,color:'var(--teal-deep)',marginBottom:'6px'}}>How it works.</div>
               <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'15px',color:'var(--warm-mid)',lineHeight:1.5,marginBottom:'24px'}}>Your question's exact moment becomes a chart, read in the KP system.</div>
-              {[['i','Submit','Birth details and your question.'],['ii','Pay ₹99 / $5','Via UPI, Razorpay or Stripe.'],['iii','Chart Read','KP analysis of your question\'s moment.'],['iv','Answer','Yes · No · Wait with reasoning.']].map(([n,t,s])=>(
+              {[['i','Submit','Birth details and your question.'],['ii','Pay ₹99 / $5','Via UPI (India) or bank QR (UAE).'],['iii','Chart Read','KP analysis of your question\'s moment.'],['iv','Answer','Yes · No · Wait with reasoning.']].map(([n,t,s])=>(
                 <div key={n} style={{display:'flex',gap:'14px',padding:'14px 0',borderBottom:'1px solid var(--line-soft)'}}>
                   <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'22px',color:'var(--gold)',lineHeight:1,flexShrink:0,width:'24px'}}>{n}</div>
                   <div><div style={{fontFamily:'var(--f-sans)',fontSize:'12px',fontWeight:600,letterSpacing:'1px',color:'var(--teal-deep)',marginBottom:'2px'}}>{t}</div><div style={{fontFamily:'var(--f-sans)',fontSize:'11px',color:'var(--warm-muted)',lineHeight:1.5}}>{s}</div></div>
@@ -470,7 +470,7 @@ export default function HomePage() {
       <div id="refund" style={{background:'linear-gradient(135deg,var(--saffron) 0%,var(--saff-deep) 100%)',padding:'clamp(40px,5vw,64px) var(--pad)',textAlign:'center'}}>
         <div style={{maxWidth:'720px',margin:'0 auto'}}>
           <div className="reveal" style={{fontFamily:'var(--f-display)',fontSize:'clamp(24px,3.4vw,42px)',fontWeight:300,lineHeight:1.2,color:'var(--cream)',fontStyle:'italic',marginBottom:'14px'}}>If it isn't written specifically for you,<br/>we give your money back.</div>
-          <p className="reveal" style={{fontFamily:'var(--f-sans)',fontSize:'14px',color:'rgba(253,248,239,0.85)',lineHeight:1.6,marginBottom:'24px'}}>7-day full refund assurance. Full refund via UPI / Razorpay / Stripe within 48 hours. No questions asked.</p>
+          <p className="reveal" style={{fontFamily:'var(--f-sans)',fontSize:'14px',color:'rgba(253,248,239,0.85)',lineHeight:1.6,marginBottom:'24px'}}>7-day full refund assurance. Full refund to your original payment method within 48 hours. No questions asked.</p>
           <Link href="/auth/signup" className="reveal" style={{display:'inline-flex',alignItems:'center',gap:'8px',background:'var(--cream)',color:'var(--saff-deep)',padding:'14px 30px',fontFamily:'var(--f-caps)',fontSize:'11px',fontWeight:500,letterSpacing:'2.5px',textDecoration:'none',boxShadow:'0 4px 16px rgba(61,43,26,0.15)'}}>Begin Your First Reading →</Link>
         </div>
       </div>
@@ -508,7 +508,7 @@ export default function HomePage() {
               <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'14px',color:'rgba(253,248,239,0.7)',marginBottom:'12px'}}>Know Your Moment.®</div>
               <div style={{fontFamily:'var(--f-sans)',fontSize:'12px',lineHeight:1.65,color:'rgba(253,248,239,0.55)',maxWidth:'280px'}}>Personal Blueprint Platform. Vedic intelligence, verified charts, NAKSH Activation Framework™. Mumbai · Worldwide.</div>
               <div style={{display:'flex',gap:'12px',alignItems:'center',flexWrap:'wrap',marginTop:'14px',fontFamily:'var(--f-sans)',fontSize:'10px',color:'rgba(253,248,239,0.55)',letterSpacing:'1px'}}>
-                <span>India · UPI / Razorpay</span><span>·</span><span>International · Stripe</span>
+                <span>India · UPI</span><span>·</span><span>UAE · Bank QR</span>
               </div>
             </div>
             <div>
@@ -539,7 +539,7 @@ export default function HomePage() {
           </div>
           <div style={{paddingTop:'20px',display:'flex',justifyContent:'space-between',flexWrap:'wrap',gap:'10px',fontFamily:'var(--f-sans)',fontSize:'10px',color:'rgba(253,248,239,0.4)',letterSpacing:'0.5px'}}>
             <div>© 2026 NAKSH369® · NAKSH Activation Framework™</div>
-            <div>SSL · UPI · Razorpay · Stripe · DPDP 2023 · 7-Day Refund</div>
+            <div>SSL · UPI · UAE Bank QR · DPDP 2023 · 7-Day Refund</div>
           </div>
         </div>
       </footer>
