@@ -409,6 +409,22 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ILLUSTRATIVE [{"t": "USA · Take the VP role or stay where you have influence?", "b": "A Vedic chart reading might explore the 10th house, associated with career, alongside the decision itself: what authority, resources, and sponsor support come with the title?"}, {"t": "UK · Step into the CEO role now or negotiate a transition?", "b": "Saturn is traditionally associated with responsibility. The reading uses that theme to ask: what would you need from the board before you’re ready to own the mandate?"}, {"t": "Singapore · Expand regionally or build a stronger base first?", "b": "A reading might use Jupiter’s traditional association with expansion to frame a practical choice: test one market with a pilot partner or invest in a full launch."}, {"t": "Australia · Leave corporate for consulting or test it on the side?", "b": "A look at the 2nd and 10th houses, associated with resources and career, could prompt three questions: What’s your minimum runway? Who’s your first likely client? What would make the move worth it?"}] (not testimonials) */}
+      <section style={{padding:'clamp(56px,8vw,108px) var(--pad)',background:'var(--cream)'}} id="examples">
+        <div style={{maxWidth:'var(--max)',margin:'0 auto'}}>
+          <h2 className="reveal" style={{fontFamily:'var(--f-display)',fontWeight:300,fontSize:'clamp(28px,3.6vw,46px)',lineHeight:1.12,color:'var(--teal-deep)',marginBottom:'12px'}}>What a NAKSH369 reading can help you think through</h2>
+          <p style={{fontFamily:'var(--f-sans)',fontSize:'12px',color:'var(--warm-muted)',marginBottom:'28px'}}>Illustrative examples for executives and founders. These are not testimonials or predictions.</p>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:'16px'}}>
+            {[{"t": "USA · Take the VP role or stay where you have influence?", "b": "A Vedic chart reading might explore the 10th house, associated with career, alongside the decision itself: what authority, resources, and sponsor support come with the title?"}, {"t": "UK · Step into the CEO role now or negotiate a transition?", "b": "Saturn is traditionally associated with responsibility. The reading uses that theme to ask: what would you need from the board before you’re ready to own the mandate?"}, {"t": "Singapore · Expand regionally or build a stronger base first?", "b": "A reading might use Jupiter’s traditional association with expansion to frame a practical choice: test one market with a pilot partner or invest in a full launch."}, {"t": "Australia · Leave corporate for consulting or test it on the side?", "b": "A look at the 2nd and 10th houses, associated with resources and career, could prompt three questions: What’s your minimum runway? Who’s your first likely client? What would make the move worth it?"}].map((e,i)=>(
+              <div key={i} className="reveal tcard" style={{background:'var(--cream-2)',border:'1px dashed var(--line)',padding:'24px 22px'}}>
+                <div style={{fontFamily:'var(--f-caps)',fontSize:'11px',fontWeight:600,color:'var(--teal-deep)',letterSpacing:'1.2px',lineHeight:1.5,marginBottom:'12px'}}>{e.t}</div>
+                <div style={{fontFamily:'var(--f-sans)',fontSize:'13px',lineHeight:1.6,color:'var(--warm-mid)'}}>{e.b}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* PRICING */}
       <section style={{padding:'clamp(56px,8vw,108px) var(--pad)',background:'var(--cream)'}} id="blueprint">
         <div style={{maxWidth:'var(--max)',margin:'0 auto'}}>
