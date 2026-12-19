@@ -368,20 +368,21 @@ export default function HomePage() {
             <span style={{width:'24px',height:'1px',background:'var(--gold)',display:'inline-block'}}/>Verified Client Voices
           </div>
           <h2 className="reveal" style={{fontFamily:'var(--f-display)',fontWeight:300,fontSize:'clamp(30px,4vw,52px)',lineHeight:1.1,color:'var(--teal-deep)',marginBottom:'32px'}}>What clients say.</h2>
+          <p style={{fontFamily:'var(--f-sans)',fontSize:'12px',color:'var(--warm-muted)',marginTop:'-20px',marginBottom:'28px'}}>Names withheld for privacy. Shared with each client's consent.</p>
           <div className="reveal" style={{background:'linear-gradient(135deg,var(--teal-deep) 0%,var(--teal-darker) 100%)',padding:'clamp(28px,4vw,48px)',border:'1px solid rgba(201,168,76,0.3)',position:'relative',overflow:'hidden',marginBottom:'24px'}}>
             <div style={{fontFamily:'var(--f-display)',fontSize:'clamp(17px,2.2vw,26px)',fontWeight:300,lineHeight:1.45,fontStyle:'italic',color:'var(--cream)',position:'relative',zIndex:1,marginBottom:'20px',maxWidth:'840px'}}>
-              "Deeply insightful and thoughtfully structured. Clear, relatable, practical. <em style={{fontStyle:'normal',color:'var(--gold)',fontWeight:400}}>Personalised and meaningful.</em> Particularly appreciated the timelines and actionable guidance — genuinely useful, not just informative."
+              "I recently received this reading and found it to be deeply insightful and thoughtfully structured. … I particularly appreciated the timelines and actionable guidance, which made the reading not just informative but genuinely useful."
             </div>
             <div style={{borderTop:'1px solid rgba(201,168,76,0.3)',paddingTop:'16px'}}>
-              <div style={{fontFamily:'var(--f-caps)',fontSize:'13px',fontWeight:600,letterSpacing:'2px',color:'var(--gold)',marginBottom:'4px'}}>Pooja Makwana</div>
-              <div style={{fontFamily:'var(--f-sans)',fontSize:'11px',color:'rgba(253,248,239,0.75)',letterSpacing:'0.5px'}}>Working Professional · Mumbai · 5-Year Career & Wealth Blueprint</div>
+              <div style={{fontFamily:'var(--f-caps)',fontSize:'13px',fontWeight:600,letterSpacing:'2px',color:'var(--gold)',marginBottom:'4px'}}>Senior Lawyer · Rated 9/10</div>
+              <div style={{fontFamily:'var(--f-sans)',fontSize:'11px',color:'rgba(253,248,239,0.75)',letterSpacing:'0.5px'}}>5-Year Career & Wealth Blueprint</div>
             </div>
           </div>
-          <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:'16px',marginTop:'24px'}}>
-            {[{stars:'★★★★★ · 9/10',text:'"Sure I will rate 9 out of 10. The KP analysis was specific, credible, and the Mercury combust insight gave language to something I have felt for years."',name:'Nisha Nirav Bhatt',detail:'Equity Advisor · Age 44 · Born Ghatkopar, Mumbai · Finance Career Blueprint'},{stars:'★★★★★',text:'"It explained exactly why the last three years felt like building in slow motion. The 2:6 cycle has a name now — and an end date. That alone was worth everything."',name:'Omkar Vishwas Patil',detail:'Startup Founder · Age 26 · Born Mumbai · 5-Year Business Growth Blueprint'}].map(t=>(
-              <div key={t.name} className="reveal tcard" style={{background:'var(--cream)',border:'1px solid var(--line-soft)',padding:'24px 22px',transition:'border-color 0.25s,transform 0.25s'}}>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'16px',marginTop:'24px'}}>
+            {[{stars:'★★★★★ · 9/10',text:'',name:'Stock Market Professional',detail:'Mumbai'},{stars:'★★★★★ · 9/10',text:'',name:'Doctor',detail:'Head of a hospital department'},{stars:'★★★★★ · 9/10',text:'',name:'Teacher',detail:'South Mumbai school'},{stars:'★★★★★ · 9/10',text:'',name:'Teacher',detail:'Mumbai'},{stars:'★★★★★ · 9/10',text:'',name:'HR Leader',detail:'Mumbai'},{stars:'★★★★★ · 9/10',text:'',name:'Medical Student',detail:'Mumbai'}].map(t=>(
+              <div key={t.name+t.detail} className="reveal tcard" style={{background:'var(--cream)',border:'1px solid var(--line-soft)',padding:'24px 22px',transition:'border-color 0.25s,transform 0.25s'}}>
                 <div style={{color:'var(--saffron)',fontSize:'12px',letterSpacing:'3px',marginBottom:'10px'}}>{t.stars}</div>
-                <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'14px',lineHeight:1.55,color:'var(--warm-dark)',marginBottom:'14px'}}>{t.text}</div>
+                {t.text && <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'14px',lineHeight:1.55,color:'var(--warm-dark)',marginBottom:'14px'}}>{t.text}</div>}
                 <div style={{paddingTop:'12px',borderTop:'1px solid var(--line-soft)'}}>
                   <div style={{fontFamily:'var(--f-caps)',fontSize:'11px',fontWeight:600,color:'var(--teal-deep)',letterSpacing:'1.5px',marginBottom:'3px'}}>{t.name}</div>
                   <div style={{fontFamily:'var(--f-sans)',fontSize:'10px',color:'var(--warm-muted)',letterSpacing:'0.4px'}}>{t.detail}</div>
@@ -427,7 +428,7 @@ export default function HomePage() {
             <div className="reveal">
               <div style={{fontFamily:'var(--f-display)',fontSize:'clamp(22px,2.6vw,34px)',fontWeight:300,color:'var(--teal-deep)',marginBottom:'6px'}}>How it works.</div>
               <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'15px',color:'var(--warm-mid)',lineHeight:1.5,marginBottom:'24px'}}>Your question's exact moment becomes a chart, read in the KP system.</div>
-              {[['i','Submit','Birth details and your question.'],['ii','Pay ₹99 / $5','Via UPI (India) or bank QR (UAE).'],['iii','Chart Read','KP analysis of your question\'s moment.'],['iv','Answer','Yes · No · Wait with reasoning.']].map(([n,t,s])=>(
+              {[['i','Submit','Birth details and your question.'],['ii','Pay ₹99 / $5','Via UPI (India) or Mashreq QR (UAE).'],['iii','Chart Read','KP analysis of your question\'s moment.'],['iv','Answer','Yes · No · Wait with reasoning.']].map(([n,t,s])=>(
                 <div key={n} style={{display:'flex',gap:'14px',padding:'14px 0',borderBottom:'1px solid var(--line-soft)'}}>
                   <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'22px',color:'var(--gold)',lineHeight:1,flexShrink:0,width:'24px'}}>{n}</div>
                   <div><div style={{fontFamily:'var(--f-sans)',fontSize:'12px',fontWeight:600,letterSpacing:'1px',color:'var(--teal-deep)',marginBottom:'2px'}}>{t}</div><div style={{fontFamily:'var(--f-sans)',fontSize:'11px',color:'var(--warm-muted)',lineHeight:1.5}}>{s}</div></div>
@@ -506,9 +507,10 @@ export default function HomePage() {
             <div>
               <div style={{fontFamily:'var(--f-caps)',fontSize:'24px',fontWeight:600,letterSpacing:'2px',marginBottom:'4px',color:'var(--gold-pale)'}}>NAKSH<span style={{color:'var(--gold)'}}>369</span>®</div>
               <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'14px',color:'rgba(253,248,239,0.7)',marginBottom:'12px'}}>Know Your Moment.®</div>
-              <div style={{fontFamily:'var(--f-sans)',fontSize:'12px',lineHeight:1.65,color:'rgba(253,248,239,0.55)',maxWidth:'280px'}}>Personal Blueprint Platform. Vedic intelligence, verified charts, NAKSH Activation Framework™. Mumbai · Worldwide.</div>
+              <div style={{fontFamily:'var(--f-sans)',fontSize:'12px',lineHeight:1.65,color:'rgba(253,248,239,0.55)',maxWidth:'280px'}}>Personal Blueprint Platform. Vedic intelligence, verified charts, NAKSH Activation Framework™. Dubai · Mumbai · Worldwide.</div>
+              <div style={{fontFamily:'var(--f-sans)',fontSize:'11px',lineHeight:1.6,color:'rgba(253,248,239,0.55)',marginTop:'10px'}}>A brand of Mehtta Nova FZCO<br/>Dubai Silicon Oasis, Dubai, UAE</div>
               <div style={{display:'flex',gap:'12px',alignItems:'center',flexWrap:'wrap',marginTop:'14px',fontFamily:'var(--f-sans)',fontSize:'10px',color:'rgba(253,248,239,0.55)',letterSpacing:'1px'}}>
-                <span>India · UPI</span><span>·</span><span>UAE · Bank QR</span>
+                <span>India · UPI</span><span>·</span><span>UAE · Mashreq QR</span>
               </div>
             </div>
             <div>
@@ -530,16 +532,16 @@ export default function HomePage() {
             <div>
               <div style={{fontFamily:'var(--f-caps)',fontSize:'9px',fontWeight:500,letterSpacing:'3px',color:'var(--gold)',marginBottom:'14px'}}>Contact</div>
               <ul style={{listStyle:'none'}}>
-                {[['https://wa.me/918355904017','WhatsApp · +91 83559 04017'],['https://instagram.com/naksh369','Instagram · @naksh369']].map(([href,label])=>(
+                {[['https://wa.me/918355904017','WhatsApp · +91 83559 04017'],['https://instagram.com/naksh3692026','Instagram · @naksh3692026'],['https://www.facebook.com/share/1GmnRFiq7t/','Facebook · NAKSH369']].map(([href,label])=>(
                   <li key={label} style={{marginBottom:'8px'}}><a href={href} style={{fontFamily:'var(--f-sans)',fontSize:'12px',color:'rgba(253,248,239,0.65)',textDecoration:'none'}}>{label}</a></li>
                 ))}
-                <li style={{marginBottom:'8px',fontFamily:'var(--f-sans)',fontSize:'12px',color:'rgba(253,248,239,0.65)'}}>Mumbai · Available Worldwide</li>
+                <li style={{marginBottom:'8px',fontFamily:'var(--f-sans)',fontSize:'12px',color:'rgba(253,248,239,0.65)'}}>Dubai · Mumbai · Available Worldwide</li>
               </ul>
             </div>
           </div>
           <div style={{paddingTop:'20px',display:'flex',justifyContent:'space-between',flexWrap:'wrap',gap:'10px',fontFamily:'var(--f-sans)',fontSize:'10px',color:'rgba(253,248,239,0.4)',letterSpacing:'0.5px'}}>
-            <div>© 2026 NAKSH369® · NAKSH Activation Framework™</div>
-            <div>SSL · UPI · UAE Bank QR · DPDP 2023 · 7-Day Refund</div>
+            <div>© 2026 Mehtta Nova FZCO, Dubai, UAE · NAKSH369® · NAKSH Activation Framework™</div>
+            <div>SSL · UPI · Mashreq QR · DPDP 2023 · 7-Day Refund</div>
           </div>
         </div>
       </footer>
