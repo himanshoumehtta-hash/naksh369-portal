@@ -508,7 +508,7 @@ export default function HomePage() {
               <div style={{fontFamily:'var(--f-caps)',fontSize:'24px',fontWeight:600,letterSpacing:'2px',marginBottom:'4px',color:'var(--gold-pale)'}}>NAKSH<span style={{color:'var(--gold)'}}>369</span>®</div>
               <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'14px',color:'rgba(253,248,239,0.7)',marginBottom:'12px'}}>Know Your Moment.®</div>
               <div style={{fontFamily:'var(--f-sans)',fontSize:'12px',lineHeight:1.65,color:'rgba(253,248,239,0.55)',maxWidth:'280px'}}>Personal Blueprint Platform. Vedic intelligence, verified charts, NAKSH Activation Framework™. Dubai · Mumbai · Worldwide.</div>
-              <div style={{fontFamily:'var(--f-sans)',fontSize:'11px',lineHeight:1.6,color:'rgba(253,248,239,0.55)',marginTop:'10px'}}>A brand of Mehtta Nova FZCO<br/>Dubai Silicon Oasis, Dubai, UAE<br/>Trade Licence No. 92937</div>
+              <div style={{fontFamily:'var(--f-sans)',fontSize:'11px',lineHeight:1.6,color:'rgba(253,248,239,0.55)',marginTop:'10px'}}>A brand of Mehtta Nova FZCO<br/>IFZA Free Zone, Dubai Silicon Oasis, Dubai, UAE<br/>Trade Licence No. 92937</div>
               <div style={{display:'flex',gap:'12px',alignItems:'center',flexWrap:'wrap',marginTop:'14px',fontFamily:'var(--f-sans)',fontSize:'10px',color:'rgba(253,248,239,0.55)',letterSpacing:'1px'}}>
                 <span>India · UPI</span><span>·</span><span>UAE · Mashreq QR</span>
               </div>
