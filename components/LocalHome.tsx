@@ -11,6 +11,7 @@ const SOCIAL: [string, string][] = [
   ['https://www.facebook.com/share/1GmnRFiq7t/', 'Facebook'],
   ['https://www.youtube.com/@HimanshouMehtta', 'YouTube'],
   ['https://www.linkedin.com/in/himanshou-m-165b7a5', 'LinkedIn'],
+  ['https://x.com/himanshouMehtta', 'X @himanshouMehtta'],
 ];
 
 export default function LocalHome({ lang }: { lang: Lang }) {
