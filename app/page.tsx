@@ -1,9 +1,19 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/lib/currency';
 
 export default function HomePage() {
   const thresholdRef = useRef<HTMLDivElement>(null);
+  const [cur, setCur] = useState<Cur>('INR');
+  const P = PRICES[cur];
+  useEffect(() => {
+    setCur(detectCurrency());
+    try {
+      const lang = localStorage.getItem('naksh_lang');
+      if (!lang && (navigator.language || '').toLowerCase().startsWith('ar')) { window.location.replace('/ar'); }
+    } catch {}
+  }, []);
 
   useEffect(() => {
     // Threshold logic
@@ -81,7 +91,7 @@ export default function HomePage() {
     if (q.length < 15) { alert('Please write a more specific question (15+ chars).'); return; }
     const [y, m, d] = dob.split('-');
     const labels: Record<string, string> = { career: 'Career', business: 'Business', money: 'Money', marriage: 'Marriage', family: 'Family', health: 'Health', travel: 'Travel', education: 'Education', spiritual: 'Spiritual' };
-    const msg = `*NAKSH369 · Ask · ₹99 / $5*\n\n*Name:* ${name}\n*DOB:* ${d}/${m}/${y}\n*Time:* ${tob}\n*Place:* ${pob}\n*Area:* ${labels[area]}\n\n*Question:*\n${q}\n\nPlease share payment link.\n\n— naksh369.com`;
+    const msg = `*NAKSH369 · Ask · ${P.ask}*\n\n*Name:* ${name}\n*DOB:* ${d}/${m}/${y}\n*Time:* ${tob}\n*Place:* ${pob}\n*Area:* ${labels[area]}\n\n*Question:*\n${q}\n\nPlease share payment link.\n\n— naksh369.com`;
     window.open(`https://wa.me/918355904017?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
@@ -221,6 +231,10 @@ export default function HomePage() {
             </div>
           </a>
           <div style={{display:'flex',alignItems:'center',gap:'clamp(14px,2.5vw,30px)'}}>
+            <select aria-label="Currency" value={cur} onChange={e=>{const c=e.target.value as Cur;setCur(c);saveCurrency(c);}} style={{fontFamily:'var(--f-sans)',fontSize:'11px',color:'var(--teal-deep)',background:'transparent',border:'1px solid var(--line)',padding:'4px 6px'}}>
+              {CURRENCIES.map(c=><option key={c} value={c}>{c}</option>)}
+            </select>
+            <a href="/ar" onClick={()=>{try{localStorage.setItem('naksh_lang','ar')}catch{}}} lang="ar" style={{fontFamily:'var(--f-sans)',fontSize:'12px',textDecoration:'none',color:'var(--teal-deep)'}}>العربية</a>
             <a href="#framework" style={{fontFamily:'var(--f-sans)',fontSize:'12px',fontWeight:500,letterSpacing:'1.5px',textTransform:'uppercase',textDecoration:'none',color:'var(--teal-deep)'}}>Framework</a>
             <a href="#blueprint" style={{fontFamily:'var(--f-sans)',fontSize:'12px',fontWeight:500,letterSpacing:'1.5px',textTransform:'uppercase',textDecoration:'none',color:'var(--teal-deep)'}}>Blueprint</a>
             <a href="#readings" style={{fontFamily:'var(--f-sans)',fontSize:'12px',fontWeight:500,letterSpacing:'1.5px',textTransform:'uppercase',textDecoration:'none',color:'var(--teal-deep)'}}>Readings</a>
@@ -274,7 +288,7 @@ export default function HomePage() {
           </p>
           <div className="reveal" style={{display:'flex',gap:'14px',flexWrap:'wrap',marginBottom:'28px'}}>
             <Link href="/auth/signup" style={{display:'inline-flex',alignItems:'center',gap:'10px',fontFamily:'var(--f-caps)',fontSize:'11px',fontWeight:500,letterSpacing:'2px',textTransform:'uppercase',padding:'14px 28px',textDecoration:'none',background:'linear-gradient(135deg,var(--saffron) 0%,var(--saff-deep) 100%)',color:'var(--cream)',boxShadow:'0 4px 18px rgba(184,93,16,0.32)'}}>
-              Begin Your Reading · ₹999 →
+              Begin Your Reading · {P.bp} →
             </Link>
             <a href="#framework" style={{display:'inline-flex',alignItems:'center',gap:'10px',fontFamily:'var(--f-caps)',fontSize:'11px',fontWeight:500,letterSpacing:'2px',textTransform:'uppercase',padding:'14px 28px',textDecoration:'none',background:'transparent',color:'var(--teal-deep)',border:'1.5px solid var(--gold)'}}>
               See the Framework
@@ -435,7 +449,7 @@ export default function HomePage() {
           <h2 className="reveal" style={{fontFamily:'var(--f-display)',fontWeight:300,fontSize:'clamp(30px,4vw,52px)',lineHeight:1.1,color:'var(--teal-deep)'}}>Four doorways. <em style={{fontStyle:'italic',color:'var(--saff-deep)'}}>One path.</em></h2>
           <p className="reveal" style={{fontFamily:'var(--f-sans)',fontSize:'15px',lineHeight:1.7,color:'var(--warm-mid)',marginTop:'16px',maxWidth:'640px',marginBottom:'36px'}}>Each reading includes the Activation Framework™ — engineered Stacks specific to you.</p>
           <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:0,border:'1px solid var(--line)'}}>
-            {[{label:'Free · Entry',name:'Moment',price:'Complimentary',desc:'Birth chart, Moon nakshatra identity, one question per month.',link:'#ask',cta:'Begin Free →',feat:false},{label:'Most Chosen',name:'Ask',price:'₹99 / $5 USD',desc:'One specific question, chart-grounded answer within 2 hours via WhatsApp.',link:'#ask',cta:'Ask Now →',feat:true},{label:'Single Reading',name:'Spark',price:'₹199 / $9 USD',desc:'One focused reading + Activation Stack. Within 24 hours.',link:'/auth/signup',cta:'Order →',feat:false},{label:'Full Blueprint',name:'Blueprint',price:'₹999 / $39 USD',desc:'15 pages + Activation Stack + follow-up call + voice notes.',link:'/auth/signup',cta:'Order →',feat:false}].map((p,i)=>(
+            {[{label:'Free · Entry',name:'Moment',price:'Complimentary',desc:'Birth chart, Moon nakshatra identity, one question per month.',link:'#ask',cta:'Begin Free →',feat:false},{label:'Most Chosen',name:'Ask',price:P.ask,desc:'One specific question, chart-grounded answer within 2 hours via WhatsApp.',link:'#ask',cta:'Ask Now →',feat:true},{label:'Single Reading',name:'Spark',price:P.spark,desc:'One focused reading + Activation Stack. Within 24 hours.',link:'/auth/signup',cta:'Order →',feat:false},{label:'Full Blueprint',name:'Blueprint',price:P.bp,desc:'15 pages + Activation Stack + follow-up call + voice notes.',link:'/auth/signup',cta:'Order →',feat:false}].map((p,i)=>(
               <div key={p.name} className="price-card" style={{padding:'28px 22px',borderRight:i<3?'1px solid var(--line)':'none',background:p.feat?'linear-gradient(180deg,var(--teal-deep) 0%,var(--teal-darker) 100%)':'var(--cream)',position:'relative',transition:'background 0.3s'}}>
                 {p.feat && <div style={{position:'absolute',top:'-1px',left:'50%',transform:'translateX(-50%)',background:'var(--saffron)',color:'var(--cream)',fontFamily:'var(--f-caps)',fontSize:'8px',letterSpacing:'2.5px',padding:'4px 12px'}}>MOST CHOSEN</div>}
                 <div style={{fontFamily:'var(--f-sans)',fontSize:'9px',letterSpacing:'2.5px',textTransform:'uppercase',color:p.feat?'rgba(253,248,239,0.65)':'var(--warm-muted)',marginBottom:'10px'}}>{p.label}</div>
@@ -461,7 +475,7 @@ export default function HomePage() {
             <div className="reveal">
               <div style={{fontFamily:'var(--f-display)',fontSize:'clamp(22px,2.6vw,34px)',fontWeight:300,color:'var(--teal-deep)',marginBottom:'6px'}}>How it works.</div>
               <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'15px',color:'var(--warm-mid)',lineHeight:1.5,marginBottom:'24px'}}>Your question's exact moment becomes a chart, read in the KP system.</div>
-              {[['i','Submit','Birth details and your question.'],['ii','Pay ₹99 / $5','Via UPI (India) or Mashreq QR (UAE).'],['iii','Chart Read','KP analysis of your question\'s moment.'],['iv','Answer','Yes · No · Wait with reasoning.']].map(([n,t,s])=>(
+              {[['i','Submit','Birth details and your question.'],['ii',`Pay ${P.ask}`,'Via UPI (India) or Mashreq QR (UAE).'],['iii','Chart Read','KP analysis of your question\'s moment.'],['iv','Answer','Yes · No · Wait with reasoning.']].map(([n,t,s])=>(
                 <div key={n} style={{display:'flex',gap:'14px',padding:'14px 0',borderBottom:'1px solid var(--line-soft)'}}>
                   <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'22px',color:'var(--gold)',lineHeight:1,flexShrink:0,width:'24px'}}>{n}</div>
                   <div><div style={{fontFamily:'var(--f-sans)',fontSize:'12px',fontWeight:600,letterSpacing:'1px',color:'var(--teal-deep)',marginBottom:'2px'}}>{t}</div><div style={{fontFamily:'var(--f-sans)',fontSize:'11px',color:'var(--warm-muted)',lineHeight:1.5}}>{s}</div></div>
@@ -471,7 +485,7 @@ export default function HomePage() {
             <div className="reveal" style={{background:'var(--cream)',border:'1px solid var(--line)',padding:'clamp(22px,3vw,36px)',position:'relative'}}>
               <div style={{position:'absolute',top:'-1px',left:'-1px',width:'48px',height:'2px',background:'var(--saffron)'}}/>
               <div style={{position:'absolute',top:'-1px',left:'-1px',width:'2px',height:'48px',background:'var(--saffron)'}}/>
-              <span style={{fontFamily:'var(--f-caps)',fontSize:'9px',fontWeight:500,letterSpacing:'2.5px',color:'var(--gold-deep)',borderBottom:'1px solid var(--line-soft)',paddingBottom:'12px',marginBottom:'18px',display:'block'}}>ASK · ₹99 / $5 · TWO HOURS</span>
+              <span style={{fontFamily:'var(--f-caps)',fontSize:'9px',fontWeight:500,letterSpacing:'2.5px',color:'var(--gold-deep)',borderBottom:'1px solid var(--line-soft)',paddingBottom:'12px',marginBottom:'18px',display:'block'}}>ASK · {P.ask} · TWO HOURS</span>
               <label style={{fontFamily:'var(--f-sans)',fontSize:'9px',fontWeight:500,letterSpacing:'2px',textTransform:'uppercase',color:'var(--warm-mid)',display:'block',marginBottom:'6px'}}>Your Name</label>
               <input type="text" id="ak_name" style={{width:'100%',padding:'11px 13px',fontFamily:'var(--f-sans)',fontSize:'14px',color:'var(--warm-dark)',background:'var(--cream-2)',border:'1px solid var(--line-soft)',marginBottom:'14px',display:'block',outline:'none'}} placeholder="Full name"/>
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px',marginBottom:'14px'}}>
@@ -562,7 +576,7 @@ export default function HomePage() {
             <div>
               <div style={{fontFamily:'var(--f-caps)',fontSize:'9px',fontWeight:500,letterSpacing:'3px',color:'var(--gold)',marginBottom:'14px'}}>The Blueprint</div>
               <ul style={{listStyle:'none'}}>
-                {[['#ask','Ask · ₹99 / $5'],['#blueprint','Spark · ₹199 / $9'],['/auth/signup','Blueprint · ₹999 / $39'],['https://wa.me/918355904017','Bespoke']].map(([href,label])=>(
+                {[['#ask',`Ask · ${P.ask}`],['#blueprint',`Spark · ${P.spark}`],['/auth/signup',`Blueprint · ${P.bp}`],['https://wa.me/918355904017','Bespoke']].map(([href,label])=>(
                   <li key={label} style={{marginBottom:'8px'}}><a href={href} style={{fontFamily:'var(--f-sans)',fontSize:'12px',color:'rgba(253,248,239,0.65)',textDecoration:'none'}}>{label}</a></li>
                 ))}
               </ul>
