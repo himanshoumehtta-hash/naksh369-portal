@@ -9,7 +9,7 @@ import { computeChart, localToUtc, SIGNS, SIGNS_HI, SIGN_LORDS, birthNumber, des
 const WA = '918355904017';
 // Where a visitor in each currency can pay in advance on this page.
 // 'aani' = Mehtta Nova FZCO Mashreq merchant QR (UAE bank apps), 'upi' = UPI QR (India), 'none' = not open yet.
-const PAY: Record<Cur, 'aani' | 'upi' | 'none'> = { AED: 'aani', INR: 'upi', USD: 'none', GBP: 'none', EUR: 'none', AUD: 'none', SGD: 'none' };
+const PAY: Record<Cur, 'aani' | 'upi' | 'none'> = { AED: 'aani', INR: 'none', USD: 'none', GBP: 'none', EUR: 'none', AUD: 'none', SGD: 'none' };
 // Optional: the n8n lead-intake webhook. When set, consented leads are saved to the private leads sheet.
 const LEAD_WEBHOOK = process.env.NEXT_PUBLIC_LEAD_WEBHOOK || '';
 const PLACES = process.env.NEXT_PUBLIC_PLACES_BASE || '/places/';
@@ -177,7 +177,7 @@ export default function FreeChartPage() {
       `*Language:* ${lang}`,
       `*Price:* ${method === 'aani' ? aedPrice : method === 'upi' ? PRICES.INR[tier] : price}`,
       `*Payment:* ${paid}${payRef.trim() ? ` · Ref ${payRef.trim()}` : ''}`,
-      `*Disclaimer:* read and accepted on the website (${acceptedAt})`,
+      `*Notice before payment:* read and accepted on the website (${acceptedAt})`,
       '', question.trim() ? `*Question:*\n${question.trim()}` : '',
       '', `Free chart: ${chart.lagna ? `Lagna ${SIGNS[chart.lagna.sign]}, ` : ''}Moon ${SIGNS[chart.moon.sign]}, ${chart.nakshatra.name} pada ${chart.nakshatra.pada}`,
       '— naksh369.com/free-chart',

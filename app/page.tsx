@@ -96,7 +96,7 @@ export default function HomePage() {
     if (!askOk) { alert(DISCLAIMER.en.needed); return; }
     const [y, m, d] = dob.split('-');
     const labels: Record<string, string> = { career: 'Career', business: 'Business', money: 'Money', marriage: 'Marriage', family: 'Family', health: 'Health', travel: 'Travel', education: 'Education', spiritual: 'Spiritual' };
-    const msg = `*NAKSH369 · Ask · ${P.ask}*\n\n*Name:* ${name}\n*DOB:* ${d}/${m}/${y}\n*Time:* ${tob}\n*Place:* ${pob}\n*Area:* ${labels[area]}\n\n*Question:*\n${q}\n\n*Disclaimer:* read and accepted on the website (${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC)\n\nPlease share payment link.\n\n— naksh369.com`;
+    const msg = `*NAKSH369 · Ask · ${P.ask}*\n\n*Name:* ${name}\n*DOB:* ${d}/${m}/${y}\n*Time:* ${tob}\n*Place:* ${pob}\n*Area:* ${labels[area]}\n\n*Question:*\n${q}\n\n*Notice before payment:* read and accepted on the website (${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC)\n\nPlease share payment link.\n\n— naksh369.com`;
     window.open(`https://wa.me/918355904017?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
@@ -242,6 +242,9 @@ export default function HomePage() {
             <select aria-label="Language" value="en" onChange={e=>{const l=LANGS.find(x=>x.code===e.target.value)!;try{localStorage.setItem('naksh_lang',l.code)}catch{};window.location.href=l.href;}} style={{fontFamily:'var(--f-sans)',fontSize:'11px',color:'var(--teal-deep)',background:'transparent',border:'1px solid var(--line)',padding:'4px 6px'}}>
               {LANGS.map(l=><option key={l.code} value={l.code}>{l.label}</option>)}
             </select>
+            <Link href="/free-chart" style={{display:'inline-flex',alignItems:'center',gap:'10px',fontFamily:'var(--f-caps)',fontSize:'11px',fontWeight:500,letterSpacing:'2px',textTransform:'uppercase',padding:'14px 28px',textDecoration:'none',background:'var(--teal-deep)',color:'var(--cream)'}}>
+              Free Birth Chart →
+            </Link>
             <a href="#framework" style={{fontFamily:'var(--f-sans)',fontSize:'12px',fontWeight:500,letterSpacing:'1.5px',textTransform:'uppercase',textDecoration:'none',color:'var(--teal-deep)'}}>Framework</a>
             <a href="#blueprint" style={{fontFamily:'var(--f-sans)',fontSize:'12px',fontWeight:500,letterSpacing:'1.5px',textTransform:'uppercase',textDecoration:'none',color:'var(--teal-deep)'}}>Blueprint</a>
             <a href="#readings" style={{fontFamily:'var(--f-sans)',fontSize:'12px',fontWeight:500,letterSpacing:'1.5px',textTransform:'uppercase',textDecoration:'none',color:'var(--teal-deep)'}}>Readings</a>
@@ -456,7 +459,7 @@ export default function HomePage() {
           <h2 className="reveal" style={{fontFamily:'var(--f-display)',fontWeight:300,fontSize:'clamp(30px,4vw,52px)',lineHeight:1.1,color:'var(--teal-deep)'}}>Four doorways. <em style={{fontStyle:'italic',color:'var(--saff-deep)'}}>One path.</em></h2>
           <p className="reveal" style={{fontFamily:'var(--f-sans)',fontSize:'15px',lineHeight:1.7,color:'var(--warm-mid)',marginTop:'16px',maxWidth:'640px',marginBottom:'36px'}}>Each reading includes the Activation Framework™ — engineered Stacks specific to you.</p>
           <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:0,border:'1px solid var(--line)'}}>
-            {[{label:'Free · Entry',name:'Moment',price:'Complimentary',desc:'Birth chart, Moon nakshatra identity, one question per month.',link:'#ask',cta:'Begin Free →',feat:false},{label:'Most Chosen',name:'Ask',price:P.ask,desc:'One specific question, chart-grounded answer within 2 hours via WhatsApp.',link:'#ask',cta:'Ask Now →',feat:true},{label:'Single Reading',name:'Spark',price:P.spark,desc:'One focused reading + Activation Stack. Within 24 hours.',link:'/auth/signup',cta:'Order →',feat:false},{label:'Full Blueprint',name:'Blueprint',price:P.bp,desc:'15 pages + Activation Stack + follow-up call + voice notes.',link:'/auth/signup',cta:'Order →',feat:false}].map((p,i)=>(
+            {[{label:'Free · Entry',name:'Moment',price:'Complimentary',desc:'Birth chart, Moon nakshatra identity, one question per month.',link:'/free-chart',cta:'Free chart →',feat:false},{label:'Most Chosen',name:'Ask',price:P.ask,desc:'One specific question, chart-grounded answer within 2 hours via WhatsApp.',link:'#ask',cta:'Ask Now →',feat:true},{label:'Single Reading',name:'Spark',price:P.spark,desc:'One focused reading + Activation Stack. Within 24 hours.',link:'/auth/signup',cta:'Order →',feat:false},{label:'Full Blueprint',name:'Blueprint',price:P.bp,desc:'15 pages + Activation Stack + follow-up call + voice notes.',link:'/auth/signup',cta:'Order →',feat:false}].map((p,i)=>(
               <div key={p.name} className="price-card" style={{padding:'28px 22px',borderRight:i<3?'1px solid var(--line)':'none',background:p.feat?'linear-gradient(180deg,var(--teal-deep) 0%,var(--teal-darker) 100%)':'var(--cream)',position:'relative',transition:'background 0.3s'}}>
                 {p.feat && <div style={{position:'absolute',top:'-1px',left:'50%',transform:'translateX(-50%)',background:'var(--saffron)',color:'var(--cream)',fontFamily:'var(--f-caps)',fontSize:'8px',letterSpacing:'2.5px',padding:'4px 12px'}}>MOST CHOSEN</div>}
                 <div style={{fontFamily:'var(--f-sans)',fontSize:'9px',letterSpacing:'2.5px',textTransform:'uppercase',color:p.feat?'rgba(253,248,239,0.65)':'var(--warm-muted)',marginBottom:'10px'}}>{p.label}</div>

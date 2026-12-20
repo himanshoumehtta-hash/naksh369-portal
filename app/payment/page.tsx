@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import PaymentDisclaimer from '@/components/PaymentDisclaimer';
+import { PRICES } from '@/lib/currency';
 
 function PaymentContent() {
   const router = useRouter();
@@ -13,7 +14,6 @@ function PaymentContent() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [token, setToken] = useState('');
-  const [activeQR, setActiveQR] = useState<'paytm' | 'phonepe'>('paytm');
   const [accepted, setAccepted] = useState(false);
 
   useEffect(() => {
@@ -70,89 +70,26 @@ function PaymentContent() {
         <div className="text-center mb-8">
           <Link href="/" className="text-gold-400 tracking-[0.3em] font-bold text-lg">NAKSH369</Link>
           <h1 className="text-2xl font-serif text-white mt-4 mb-2">Complete Your Payment</h1>
-          <p className="text-gray-500 text-sm">Scan the QR code to pay via any UPI app</p>
+          <p className="text-gray-500 text-sm">Read the notice, then scan the QR code with your UAE bank app</p>
         </div>
 
         {/* Amount */}
         <div className="card-cosmic text-center mb-6">
           <p className="text-gray-400 text-xs uppercase tracking-widest mb-2">Amount to Pay</p>
-          <p className="text-gold-400 text-5xl font-serif font-light">₹999</p>
+          <p className="text-gold-400 text-5xl font-serif font-light">{PRICES.AED.bp}</p>
           <p className="text-gray-500 text-sm mt-2">Life Blueprint — Full Reading</p>
         </div>
 
         <PaymentDisclaimer checked={accepted} onChange={setAccepted} />
         {accepted && (<>
-        {/* QR Toggle Tabs */}
-        <div className="flex gap-2 mb-4">
-          <button
-            onClick={() => setActiveQR('paytm')}
-            className={`flex-1 py-2.5 text-xs font-medium rounded-sm border transition-colors ${
-              activeQR === 'paytm'
-                ? 'border-gold-500 text-gold-400 bg-gold-500/10'
-                : 'border-cosmic-700 text-gray-500 hover:border-gold-500/40'
-            }`}
-          >
-            Paytm QR
-          </button>
-          <button
-            onClick={() => setActiveQR('phonepe')}
-            className={`flex-1 py-2.5 text-xs font-medium rounded-sm border transition-colors ${
-              activeQR === 'phonepe'
-                ? 'border-gold-500 text-gold-400 bg-gold-500/10'
-                : 'border-cosmic-700 text-gray-500 hover:border-gold-500/40'
-            }`}
-          >
-            PhonePe QR
-          </button>
-        </div>
-
-        {/* QR Code */}
+        {/* UAE QR */}
         <div className="card-cosmic mb-6">
-          <p className="text-center text-gray-400 text-xs uppercase tracking-widest mb-4">
-            {activeQR === 'paytm' ? 'Scan with Paytm · GPay · BHIM' : 'Scan with PhonePe App'}
-          </p>
+          <p className="text-center text-gray-400 text-xs uppercase tracking-widest mb-4">Scan with your UAE bank app</p>
           <div className="bg-white rounded-lg p-4 mb-4 text-center">
-            {activeQR === 'paytm' ? (
-              <img
-                src="/paytm-qr.jpg"
-                alt="Paytm UPI QR Code"
-                className="w-52 h-52 mx-auto object-contain"
-              />
-            ) : (
-              <img
-                src="/phonepe-qr.jpg"
-                alt="PhonePe QR Code"
-                className="w-52 h-52 mx-auto object-contain"
-              />
-            )}
-            <p className="text-xs font-bold text-gray-800 mt-3">HIMANSHOU MEHTTA</p>
+            <img src="/mashreq-qr.jpg" alt="UAE payment QR code for MEHTTA NOVA FZCO" className="w-64 mx-auto object-contain" />
           </div>
-
-          {/* UPI ID */}
-          <div className="bg-cosmic-700/40 rounded-sm p-4 text-center">
-            <p className="text-gray-400 text-xs uppercase tracking-wider mb-2">UPI ID</p>
-            <p className="text-gold-400 text-xl font-mono tracking-wide">9167090026@ptsbi</p>
-            <p className="text-gray-500 text-xs mt-1">Copy and pay on any UPI app</p>
-          </div>
-        </div>
-
-        {/* Steps */}
-        <div className="card-cosmic mb-6">
-          <p className="text-gray-400 text-xs uppercase tracking-widest mb-4">How to Pay</p>
-          {[
-            ['1', 'Open PhonePe, GPay, Paytm or BHIM'],
-            ['2', 'Tap the QR tab above for your preferred app'],
-            ['3', 'Scan QR code OR enter UPI ID manually'],
-            ['4', 'Enter amount: ₹999 and complete payment'],
-            ['5', 'Click "I Have Paid" below'],
-          ].map(([num, text]) => (
-            <div key={num} className="flex gap-3 items-start mb-3">
-              <div className="w-5 h-5 rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center shrink-0 mt-0.5">
-                <span className="text-gold-400 text-xs">{num}</span>
-              </div>
-              <p className="text-gray-300 text-sm">{text}</p>
-            </div>
-          ))}
+          <p className="text-gray-300 text-sm text-center">Pay {PRICES.AED.bp} to MEHTTA NOVA FZCO (merchant tag SB613HI). This works with UAE bank accounts only.</p>
+          <p className="text-gray-500 text-xs text-center mt-3">Paying from outside the UAE? Message us on WhatsApp at +91 83559 04017 and we will tell you how to pay.</p>
         </div>
 
         <button
@@ -160,10 +97,10 @@ function PaymentContent() {
           disabled={loading}
           className="btn-gold w-full py-4 text-base"
         >
-          {loading ? 'Notifying NAKSH369...' : '✅ I Have Paid ₹999'}
+          {loading ? 'Notifying NAKSH369...' : `✅ I Have Paid ${PRICES.AED.bp}`}
         </button>
-
         </>)}
+
         <p className="text-center text-gray-600 text-xs mt-4">
           Blueprint delivered within 24–48 hours after payment verification
         </p>
