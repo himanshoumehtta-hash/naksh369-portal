@@ -3,7 +3,10 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'NAKSH369® — Your Personal Blueprint Platform',
-  description: 'Your birth chart decoded into a living manual — through verified Vedic charts, KP system, and the NAKSH Activation Framework™.',
+  description: 'NAKSH369 · Know Your Moment®. Vedic astrology and numerology readings by Himanshou Mehtta, from Dubai, available worldwide. Verified Vedic charts, the KP system and the NAKSH Activation Framework™.',
+  metadataBase: new URL('https://www.naksh369.com'),
+  alternates: { canonical: '/' },
+  openGraph: { title: 'NAKSH369® · Know Your Moment®', description: 'NAKSH369 · Know Your Moment®. Vedic astrology and numerology readings by Himanshou Mehtta, from Dubai, available worldwide.', url: 'https://www.naksh369.com/', siteName: 'NAKSH369', type: 'website' },
   keywords: 'astrology, numerology, life path, vedic astrology, blueprint, naksh369',
 };
 
