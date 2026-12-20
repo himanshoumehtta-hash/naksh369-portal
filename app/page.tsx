@@ -3,11 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/lib/currency';
 import { LANGS } from '@/lib/i18n';
+import PaymentDisclaimer, { DISCLAIMER } from '@/components/PaymentDisclaimer';
 
 export default function HomePage() {
   const thresholdRef = useRef<HTMLDivElement>(null);
   const [cur, setCur] = useState<Cur>('INR');
   const P = PRICES[cur];
+  const [askOk, setAskOk] = useState(false);
   useEffect(() => {
     setCur(detectCurrency());
     try {
@@ -91,9 +93,10 @@ export default function HomePage() {
     const q = (document.getElementById('ak_q') as HTMLTextAreaElement)?.value.trim();
     if (!name || !dob || !tob || !pob || !q) { alert('Please complete all fields.'); return; }
     if (q.length < 15) { alert('Please write a more specific question (15+ chars).'); return; }
+    if (!askOk) { alert(DISCLAIMER.en.needed); return; }
     const [y, m, d] = dob.split('-');
     const labels: Record<string, string> = { career: 'Career', business: 'Business', money: 'Money', marriage: 'Marriage', family: 'Family', health: 'Health', travel: 'Travel', education: 'Education', spiritual: 'Spiritual' };
-    const msg = `*NAKSH369 · Ask · ${P.ask}*\n\n*Name:* ${name}\n*DOB:* ${d}/${m}/${y}\n*Time:* ${tob}\n*Place:* ${pob}\n*Area:* ${labels[area]}\n\n*Question:*\n${q}\n\nPlease share payment link.\n\n— naksh369.com`;
+    const msg = `*NAKSH369 · Ask · ${P.ask}*\n\n*Name:* ${name}\n*DOB:* ${d}/${m}/${y}\n*Time:* ${tob}\n*Place:* ${pob}\n*Area:* ${labels[area]}\n\n*Question:*\n${q}\n\n*Disclaimer:* read and accepted on the website (${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC)\n\nPlease share payment link.\n\n— naksh369.com`;
     window.open(`https://wa.me/918355904017?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
@@ -522,6 +525,7 @@ export default function HomePage() {
               <label style={{fontFamily:'var(--f-sans)',fontSize:'9px',fontWeight:500,letterSpacing:'2px',textTransform:'uppercase',color:'var(--warm-mid)',display:'block',marginBottom:'6px'}}>Your Question</label>
               <textarea id="ak_q" rows={3} style={{width:'100%',padding:'11px 13px',fontFamily:'var(--f-sans)',fontSize:'14px',color:'var(--warm-dark)',background:'var(--cream-2)',border:'1px solid var(--line-soft)',marginBottom:'8px',display:'block',outline:'none',resize:'none'}} placeholder="Be specific."/>
               <span style={{fontFamily:'var(--f-sans)',fontSize:'10px',fontStyle:'italic',color:'var(--warm-muted)',marginBottom:'14px',display:'block'}}>We don't predict death timing, third-party behaviour, or election outcomes.</span>
+              <PaymentDisclaimer id="ak_disclaimer" checked={askOk} onChange={setAskOk} />
               <button onClick={submitAsk} style={{width:'100%',padding:'14px',background:'linear-gradient(135deg,var(--saffron),var(--saff-deep))',color:'var(--cream)',border:'none',fontFamily:'var(--f-caps)',fontSize:'11px',fontWeight:500,letterSpacing:'2.5px',cursor:'pointer',boxShadow:'0 4px 18px rgba(184,93,16,0.3)'}}>SEND VIA WHATSAPP →</button>
               <p style={{textAlign:'center',marginTop:'10px',fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'12px',color:'var(--warm-muted)',lineHeight:1.5}}>Opens in WhatsApp. Payment in chat. Answer within 2 hours.</p>
             </div>
@@ -546,7 +550,7 @@ export default function HomePage() {
           </div>
           <h3 style={{fontFamily:'var(--f-display)',fontSize:'clamp(20px,2.4vw,28px)',fontWeight:300,color:'var(--teal-deep)',marginTop:'6px',marginBottom:'8px'}}>What NAKSH369 will never predict.</h3>
           <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'16px',marginTop:'24px'}}>
-            {[['⚖️','Death · Longevity','We do not predict death timing or lifespan.'],['📈','Specific Stocks','We discuss wealth timing — never specific securities.'],['🗳️','Elections · Sports','Political and sports outcomes are outside our ethical scope.'],['👶','Child Gender','Predicting unborn child gender is illegal under PCPNDT Act 1994.']].map(([icon,title,text])=>(
+            {[['⚖️','Death · Longevity','We do not predict death timing or lifespan.'],['📈','Specific Stocks','We discuss wealth timing — never specific securities.'],['🗳️','Elections · Sports','Political and sports outcomes are outside our ethical scope.'],['👶','Child Gender','Predicting unborn child gender is illegal under PCPNDT Act 1994.'],['🎲','Gambling · Betting','We do not predict gambling, betting or lottery results.'],['🚫','Drugs','We do not predict or advise on anything to do with drugs.']].map(([icon,title,text])=>(
               <div key={title} style={{padding:'18px 16px',border:'1px solid var(--line-soft)',background:'var(--cream)'}}>
                 <div style={{fontSize:'18px',marginBottom:'8px'}}>{icon}</div>
                 <div style={{fontFamily:'var(--f-caps)',fontSize:'9px',letterSpacing:'2px',color:'var(--gold-deep)',marginBottom:'4px'}}>{title}</div>

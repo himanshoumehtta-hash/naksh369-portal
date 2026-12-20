@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import PaymentDisclaimer from '@/components/PaymentDisclaimer';
 
 function PaymentContent() {
   const router = useRouter();
@@ -13,6 +14,7 @@ function PaymentContent() {
   const [loading, setLoading] = useState(false);
   const [token, setToken] = useState('');
   const [activeQR, setActiveQR] = useState<'paytm' | 'phonepe'>('paytm');
+  const [accepted, setAccepted] = useState(false);
 
   useEffect(() => {
     const t = localStorage.getItem('naksh_token');
@@ -78,6 +80,8 @@ function PaymentContent() {
           <p className="text-gray-500 text-sm mt-2">Life Blueprint — Full Reading</p>
         </div>
 
+        <PaymentDisclaimer checked={accepted} onChange={setAccepted} />
+        {accepted && (<>
         {/* QR Toggle Tabs */}
         <div className="flex gap-2 mb-4">
           <button
@@ -159,6 +163,7 @@ function PaymentContent() {
           {loading ? 'Notifying NAKSH369...' : '✅ I Have Paid ₹999'}
         </button>
 
+        </>)}
         <p className="text-center text-gray-600 text-xs mt-4">
           Blueprint delivered within 24–48 hours after payment verification
         </p>

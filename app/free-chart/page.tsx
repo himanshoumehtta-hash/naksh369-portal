@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/lib/currency';
+import PaymentDisclaimer from '@/components/PaymentDisclaimer';
 import { computeChart, localToUtc, SIGNS, SIGNS_HI, SIGN_LORDS, birthNumber, destinyNumber, type Chart } from '@/lib/jyotish';
 
 // ── Settings ────────────────────────────────────────────────────────────────
@@ -110,6 +111,8 @@ export default function FreeChartPage() {
   const [question, setQuestion] = useState('');
   const [payRef, setPayRef] = useState('');
   const [useUaeQr, setUseUaeQr] = useState(false);
+  const [accepted, setAccepted] = useState(false);
+  const [acceptedAt, setAcceptedAt] = useState('');
   const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -174,6 +177,7 @@ export default function FreeChartPage() {
       `*Language:* ${lang}`,
       `*Price:* ${method === 'aani' ? aedPrice : method === 'upi' ? PRICES.INR[tier] : price}`,
       `*Payment:* ${paid}${payRef.trim() ? ` · Ref ${payRef.trim()}` : ''}`,
+      `*Disclaimer:* read and accepted on the website (${acceptedAt})`,
       '', question.trim() ? `*Question:*\n${question.trim()}` : '',
       '', `Free chart: ${chart.lagna ? `Lagna ${SIGNS[chart.lagna.sign]}, ` : ''}Moon ${SIGNS[chart.moon.sign]}, ${chart.nakshatra.name} pada ${chart.nakshatra.pada}`,
       '— naksh369.com/free-chart',
@@ -326,6 +330,10 @@ export default function FreeChartPage() {
               <label style={label} htmlFor="fc_q">Your question (optional)</label>
               <textarea id="fc_q" rows={3} style={{ ...input, resize: 'vertical', marginBottom: '20px' }} value={question} onChange={e => setQuestion(e.target.value)} placeholder="Be specific: for example, should I take the job offer in Dubai this year?" />
 
+              <PaymentDisclaimer checked={accepted} onChange={v => { setAccepted(v); setAcceptedAt(v ? new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : ''); }} />
+              {!accepted ? (
+                <p style={{ ...small, color: 'var(--saff-deep)' }}>Tick the box above to see how to pay and send your booking.</p>
+              ) : (<>
               <div style={{ border: '1px solid var(--line)', background: 'var(--cream-2)', padding: '18px', marginBottom: '18px' }}>
                 {method === 'aani' && (
                   <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
@@ -362,6 +370,7 @@ export default function FreeChartPage() {
                 )}
               </div>
               <a href={waHref} target="_blank" rel="noopener noreferrer" onClick={() => sendLead(tier === 'bp' ? 'blueprint' : tier)} style={{ ...btn, display: 'inline-block', textDecoration: 'none' }}>{method === 'none' ? 'Send my booking on WhatsApp →' : 'I’ve paid · send my booking on WhatsApp →'}</a>
+              </>)}
               <p style={{ ...small, marginTop: '12px' }}>Your booking opens in WhatsApp with your details filled in, ready for you to send. We confirm your payment and your reading time there. 7-day full refund assurance.</p>
             </section>
           </div>

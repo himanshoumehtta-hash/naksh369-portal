@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/lib/currency';
 import { LANGS, type Lang } from '@/lib/i18n';
 import { DICTS } from '@/lib/dicts';
+import PaymentDisclaimer, { type DLang } from '@/components/PaymentDisclaimer';
 
 const WA = 'https://wa.me/918355904017?text=MOMENT';
 const SOCIAL: [string, string][] = [
@@ -69,6 +70,7 @@ export default function LocalHome({ lang }: { lang: Lang }) {
           {t.steps.map(([a, b]) => <li key={a}><strong style={{ color: 'var(--teal-deep)' }}>{fill(a)}:</strong> {b}</li>)}
         </ol>
         <p style={{ marginTop: '18px', fontSize: '15px' }}>{t.refund}</p>
+        <div style={{ marginTop: '22px' }}><PaymentDisclaimer lang={lang as DLang} /></div>
       </section>
 
       <div style={band}><section style={sec}>
