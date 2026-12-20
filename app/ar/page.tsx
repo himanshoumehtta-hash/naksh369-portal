@@ -98,7 +98,10 @@ export default function ArabicHome() {
       <footer style={{ padding: '28px 20px', borderTop: '1px solid var(--line)', fontSize: '13px', color: 'var(--warm-muted)', textAlign: 'center', lineHeight: 1.9 }}>
         NAKSH369 علامة تجارية لشركة Mehtta Nova FZCO<br />
         المنطقة الحرة IFZA، واحة دبي للسيليكون، دبي، الإمارات العربية المتحدة<br />
-        رخصة تجارية رقم 92937 · واتساب: <span dir="ltr">+91 83559 04017</span>
+        رخصة تجارية رقم 92937 · واتساب: <span dir="ltr">+91 83559 04017</span><br />
+        <span dir="ltr" style={{ display: 'inline-flex', gap: '14px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '8px' }}>
+          {[['https://instagram.com/naksh3692026','Instagram @naksh3692026'],['https://instagram.com/hims_mehta','Instagram @hims_mehta'],['https://www.facebook.com/share/1GmnRFiq7t/','Facebook'],['https://www.youtube.com/@HimanshouMehtta','YouTube'],['https://www.linkedin.com/in/himanshou-m-165b7a5','LinkedIn']].map(([h,l])=><a key={h} href={h} style={{ color: 'var(--teal-deep)' }}>{l}</a>)}
+        </span>
       </footer>
     </main>
   );
