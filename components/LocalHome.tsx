@@ -4,6 +4,7 @@ import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/li
 import { LANGS, type Lang } from '@/lib/i18n';
 import { DICTS } from '@/lib/dicts';
 import PaymentDisclaimer, { type DLang } from '@/components/PaymentDisclaimer';
+import LegalLinks from '@/components/LegalLinks';
 
 const WA = 'https://wa.me/918355904017?text=MOMENT';
 const SOCIAL: [string, string][] = [
@@ -95,6 +96,7 @@ export default function LocalHome({ lang }: { lang: Lang }) {
         <div dir="ltr" style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '8px' }}>
           {SOCIAL.map(([h, l]) => <a key={h} href={h} style={{ color: 'var(--teal-deep)' }}>{l}</a>)}
         </div>
+        <div style={{ marginTop: '10px' }}><LegalLinks /></div>
       </footer>
     </main>
   );

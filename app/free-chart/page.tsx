@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/lib/currency';
 import PaymentDisclaimer from '@/components/PaymentDisclaimer';
+import LegalLinks from '@/components/LegalLinks';
 import { computeChart, localToUtc, SIGNS, SIGNS_HI, SIGN_LORDS, birthNumber, destinyNumber, type Chart } from '@/lib/jyotish';
 
 // ── Settings ────────────────────────────────────────────────────────────────
@@ -378,6 +379,7 @@ export default function FreeChartPage() {
 
         <p style={{ ...small, marginTop: '8px' }}>Astrology is a tool for reflection. A reading is not a prediction, and it is not medical, legal, financial or immigration advice. Positions are calculated with Astronomy Engine (MIT licence); place data from GeoNames (CC BY 4.0).</p>
         <p style={{ ...small, marginTop: '6px' }}>NAKSH369 is a brand of Mehtta Nova FZCO, IFZA Free Zone, Dubai Silicon Oasis, Dubai, UAE. Trade Licence No. 92937.</p>
+        <div style={{ marginTop: '12px' }}><LegalLinks center={false} /></div>
       </div>
     </main>
   );

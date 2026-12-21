@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import PaymentDisclaimer from '@/components/PaymentDisclaimer';
+import LegalLinks from '@/components/LegalLinks';
 import { PRICES } from '@/lib/currency';
 
 function PaymentContent() {
@@ -110,6 +111,7 @@ function PaymentContent() {
         <p className="text-center text-gray-600 text-xs">
           Questions? WhatsApp: <span className="text-gold-500">+91 83559 04017</span>
         </p>
+        <div className="mt-4 text-xs"><LegalLinks color="#9ca3af" /></div>
       </div>
     </div>
   );

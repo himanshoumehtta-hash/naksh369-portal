@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/lib/currency';
 import { LANGS } from '@/lib/i18n';
 import PaymentDisclaimer, { DISCLAIMER } from '@/components/PaymentDisclaimer';
+import LegalLinks from '@/components/LegalLinks';
 
 export default function HomePage() {
   const thresholdRef = useRef<HTMLDivElement>(null);
@@ -563,7 +564,7 @@ export default function HomePage() {
           </div>
           <div id="privacy" style={{marginTop:'32px',padding:'20px 24px',background:'var(--cream)',border:'1px solid var(--line-soft)'}}>
             <div style={{fontFamily:'var(--f-caps)',fontSize:'10px',letterSpacing:'2px',color:'var(--gold-deep)',marginBottom:'8px'}}>PRIVACY · DPDP 2023</div>
-            <p style={{fontFamily:'var(--f-sans)',fontSize:'12px',color:'var(--warm-mid)',lineHeight:1.6}}>Your birth details are used solely to prepare your reading. Data is encrypted, never sold or shared. Stored under DPDP Act 2023 (India). For data deletion: WhatsApp +91 83559 04017.</p>
+            <p style={{fontFamily:'var(--f-sans)',fontSize:'12px',color:'var(--warm-mid)',lineHeight:1.6}}>Your birth details are used solely to prepare your reading. Data is encrypted, never sold or shared. Stored under DPDP Act 2023 (India). For data deletion: WhatsApp +91 83559 04017. <a href="/privacy" style={{color:'var(--teal-deep)'}}>Read our full Privacy Policy</a>.</p>
           </div>
           <p style={{marginTop:'18px',fontFamily:'var(--f-sans)',fontSize:'11px',color:'var(--warm-muted)',lineHeight:1.6}}>NAKSH369 readings are for spiritual guidance and personal reflection only. Not professional financial, medical, legal, or investment advice.</p>
         </div>
@@ -606,7 +607,7 @@ export default function HomePage() {
             <div>
               <div style={{fontFamily:'var(--f-caps)',fontSize:'9px',fontWeight:500,letterSpacing:'3px',color:'var(--gold)',marginBottom:'14px'}}>Platform</div>
               <ul style={{listStyle:'none'}}>
-                {[['#framework','Activation Framework™'],['#readings','Readings'],['#legal','Disclaimers'],['#refund','Refund Policy'],['/auth/login','Sign In'],['/auth/signup','Begin Reading']].map(([href,label])=>(
+                {[['#framework','Activation Framework™'],['#readings','Readings'],['/terms','Terms of Service'],['/privacy','Privacy Policy'],['/refund-policy','Refund Policy'],['/cancellation-policy','Cancellation Policy'],['/disclaimer','Legal Disclaimer'],['/contact','Contact (UAE)'],['/auth/login','Sign In'],['/auth/signup','Begin Reading']].map(([href,label])=>(
                   <li key={label} style={{marginBottom:'8px'}}><a href={href} style={{fontFamily:'var(--f-sans)',fontSize:'12px',color:'rgba(253,248,239,0.65)',textDecoration:'none'}}>{label}</a></li>
                 ))}
               </ul>
@@ -623,6 +624,7 @@ export default function HomePage() {
           </div>
           <div style={{paddingTop:'20px',display:'flex',justifyContent:'space-between',flexWrap:'wrap',gap:'10px',fontFamily:'var(--f-sans)',fontSize:'10px',color:'rgba(253,248,239,0.4)',letterSpacing:'0.5px'}}>
             <div>© 2026 Mehtta Nova FZCO, Dubai, UAE · NAKSH369® · NAKSH Activation Framework™</div>
+            <LegalLinks color="rgba(253,248,239,0.55)" size="10px" center={false} />
             <div>SSL · UPI · Mashreq QR · DPDP 2023 · 7-Day Refund</div>
           </div>
         </div>

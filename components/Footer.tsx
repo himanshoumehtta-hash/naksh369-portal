@@ -1,3 +1,5 @@
+import LegalLinks from './LegalLinks';
+
 export default function Footer() {
   return (
     <footer className="naksh-footer">
@@ -10,11 +12,10 @@ export default function Footer() {
         <div style={{marginTop: '4px'}}>
           For spiritual guidance and entertainment purposes only. Not medical, legal or financial advice.
         </div>
-        <div style={{marginTop: '4px'}}>
-          <a href="https://naksh369.com#legal" style={{color: 'rgba(253,248,239,0.55)', textDecoration: 'none', marginRight: '12px'}}>Disclaimers</a>
-          <a href="https://naksh369.com#refund" style={{color: 'rgba(253,248,239,0.55)', textDecoration: 'none', marginRight: '12px'}}>Refund Policy</a>
-          <a href="https://naksh369.com#privacy" style={{color: 'rgba(253,248,239,0.55)', textDecoration: 'none'}}>Privacy</a>
+        <div style={{marginTop: '8px'}}>
+          <LegalLinks color="rgba(253,248,239,0.55)" />
         </div>
+        <div style={{marginTop: '4px'}}>A brand of Mehtta Nova FZCO, IFZA Free Zone, Dubai, UAE · Trade Licence No. 92937</div>
       </div>
     </footer>
   );
