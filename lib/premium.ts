@@ -98,6 +98,7 @@ export const ABOUT: string[] = [
   'Worked in London, Singapore, the USA and India, including eight years in Singapore serving Asia Pacific',
   'Second-year Jyotirvid student at Jyotisha Bharati, Bharatiya Vidya Bhavan, Mumbai',
   'AI for Future Leaders at the Indian School of Business; guest talks on AI at WeSchool, NMIMS and Somaiya',
+  'AI automation expert, and a student of Future Agents',
 ];
 
 export const STEPS: [string, string][] = [
