@@ -601,6 +601,19 @@ export const HOME_HTML = `
         </div>
       </div>
     </section>
+    <section id="timing-reports" class="bg-ivory text-ink py-14 border-b border-sand">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+          <div>
+            <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">New · Timing reports</div>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink">Muhurat and car numerology, ₹999 / US$9 each.</h2>
+            <p class="text-sm text-muted mt-2 max-w-2xl">Every day in your range is checked for weekday, nakshatra, tithi, Rahu Kaal and your own Tara bala. Fill in the form, tick the consent box, pay, and your PDF report arrives on WhatsApp. A muhurat is a traditional aid for choosing a time, not a promise of any result.</p>
+          </div>
+          <a href="/free-chart" class="inline-flex items-center gap-2 bg-gold hover:bg-goldDark text-ivory font-semibold px-6 py-3 rounded-full text-sm transition self-start lg:self-auto">Order a report <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><div class="card-ivory rounded-2xl p-5"><div class="text-goldDark mb-2"><i data-lucide="car" class="w-5 h-5"></i></div><h3 class="font-editorial text-xl font-semibold text-ink">Car numerology</h3><p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">Your numbers, a check of the plate numbers you are choosing between, good colours and the best days to take delivery.</p></div><div class="card-ivory rounded-2xl p-5"><div class="text-goldDark mb-2"><i data-lucide="landmark" class="w-5 h-5"></i></div><h3 class="font-editorial text-xl font-semibold text-ink">Property registration muhurat</h3><p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">The best windows in your date range to register or buy property, during office hours.</p></div><div class="card-ivory rounded-2xl p-5"><div class="text-goldDark mb-2"><i data-lucide="heart" class="w-5 h-5"></i></div><h3 class="font-editorial text-xl font-semibold text-ink">Marriage muhurat</h3><p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">Wedding windows checked for both partners’ charts, to take to your family priest.</p></div><div class="card-ivory rounded-2xl p-5"><div class="text-goldDark mb-2"><i data-lucide="briefcase" class="w-5 h-5"></i></div><h3 class="font-editorial text-xl font-semibold text-ink">Interview muhurat</h3><p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">The best hours on your interview day, or the best day in a range.</p></div></div>
+      </div>
+    </section>
 
     <!-- Diagnose -> Prescribe -> Activate + Five Levers -->
     <section class="bg-ivory text-ink py-16 border-b border-sand">
