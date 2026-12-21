@@ -1,7 +1,7 @@
 export type Cur = 'INR'|'USD'|'AED'|'GBP'|'EUR'|'AUD'|'SGD';
 export const CURRENCIES: Cur[] = ['INR','USD','AED','GBP','EUR','AUD','SGD'];
 export const PRICES: Record<Cur,{ask:string;spark:string;bp:string}> = {
-  INR:{ask:'₹99',spark:'₹199',bp:'₹999'},
+  INR:{ask:'₹500',spark:'₹199',bp:'₹999'},
   USD:{ask:'$5',spark:'$9',bp:'$39'},
   AED:{ask:'AED 19',spark:'AED 35',bp:'AED 149'},
   GBP:{ask:'£4',spark:'£7',bp:'£32'},
