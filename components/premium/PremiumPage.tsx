@@ -209,7 +209,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
           <div className="pv-wrap pv-about">
             <div>
               <h2>About Himanshou Mehtta</h2>
-              <p className="pv-lede">Himanshou is a Vedic astrologer and numerologist, and the founder of NAKSH369. Before that, he spent his career in enterprise technology, building and leading sales and services teams across India and Singapore. He now works from Dubai.</p>
+              <p className="pv-lede">Himanshou is a Vedic astrologer and numerologist, and the founder of NAKSH369. Before that, he spent his career in enterprise technology, building and leading sales and services teams in London, Singapore, the USA and India. He now works from Dubai.</p>
               <p>He knows the rooms where big decisions are made, and the pressure that comes with them. The chart gives him a structured way to slow a decision down. His business years make sure it ends in something you can act on.</p>
             </div>
             <ul className="pv-cv">{ABOUT.map(a => <li key={a}>{a}</li>)}</ul>
