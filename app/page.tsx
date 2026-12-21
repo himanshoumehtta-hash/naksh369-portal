@@ -607,7 +607,7 @@ export default function HomePage() {
             <div>
               <div style={{fontFamily:'var(--f-caps)',fontSize:'9px',fontWeight:500,letterSpacing:'3px',color:'var(--gold)',marginBottom:'14px'}}>Platform</div>
               <ul style={{listStyle:'none'}}>
-                {[['#framework','Activation Framework™'],['#readings','Readings'],['/terms','Terms of Service'],['/privacy','Privacy Policy'],['/refund-policy','Refund Policy'],['/cancellation-policy','Cancellation Policy'],['/disclaimer','Legal Disclaimer'],['/contact','Contact (UAE)'],['/auth/login','Sign In'],['/auth/signup','Begin Reading']].map(([href,label])=>(
+                {[['#framework','Activation Framework™'],['#readings','Readings'],['/terms','Terms and Conditions'],['/privacy','Privacy Policy'],['/refund-policy','Refund Policy'],['/cancellation-policy','Cancellation Policy'],['/disclaimer','Legal Disclaimer'],['/contact','Contact (UAE)'],['/auth/login','Sign In'],['/auth/signup','Begin Reading']].map(([href,label])=>(
                   <li key={label} style={{marginBottom:'8px'}}><a href={href} style={{fontFamily:'var(--f-sans)',fontSize:'12px',color:'rgba(253,248,239,0.65)',textDecoration:'none'}}>{label}</a></li>
                 ))}
               </ul>

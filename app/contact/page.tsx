@@ -14,6 +14,7 @@ const sections: Section[] = [
       'Brand: NAKSH369®',
       'Registered in: IFZA Free Zone, Dubai Silicon Oasis, Dubai, United Arab Emirates',
       'Trade Licence No.: 92937',
+      'Licensed activities: Natural Science Research; Innovation and AI Research and Consultancy; Cyber Risk Management',
     ] },
   ] },
   { h: 'How to reach us', body: [

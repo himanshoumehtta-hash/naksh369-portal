@@ -16,7 +16,7 @@ export default function SignupPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!consent) { setError('Please tick the box to accept the Legal Disclaimer, Terms of Service and Privacy Policy.'); return; }
+    if (!consent) { setError('Please tick the box to accept the Legal Disclaimer, Terms and Conditions and Privacy Policy.'); return; }
     setLoading(true); setError('');
     try {
       const res = await fetch('/api/auth/signup', {

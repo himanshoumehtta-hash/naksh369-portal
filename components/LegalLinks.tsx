@@ -1,6 +1,6 @@
 // Site-wide links to the policy pages. Used in every footer.
 export const LEGAL_LINKS: [string, string][] = [
-  ['/terms', 'Terms of Service'],
+  ['/terms', 'Terms and Conditions'],
   ['/privacy', 'Privacy Policy'],
   ['/refund-policy', 'Refund Policy'],
   ['/cancellation-policy', 'Cancellation Policy'],

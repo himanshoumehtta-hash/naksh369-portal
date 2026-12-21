@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import LegalPage, { Section } from '@/components/LegalPage';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service · NAKSH369',
+  title: 'Terms and Conditions · NAKSH369',
   description: 'Terms for NAKSH369 readings and consultations, sold by Mehtta Nova FZCO, IFZA Free Zone, Dubai, UAE.',
   alternates: { canonical: '/terms' },
 };
@@ -10,10 +10,11 @@ export const metadata: Metadata = {
 const sections: Section[] = [
   { h: 'Who we are', body: [
     'NAKSH369® is a brand of Mehtta Nova FZCO, a company registered in IFZA Free Zone, Dubai Silicon Oasis, Dubai, United Arab Emirates, Trade Licence No. 92937 ("we", "us", "the Company").',
+    'Mehtta Nova FZCO’s licensed activities are Natural Science Research, Innovation and AI Research and Consultancy, and Cyber Risk Management.',
     'When you buy a reading or consultation on naksh369.com, on WhatsApp or through any of our social media accounts, your contract is with Mehtta Nova FZCO and not with any individual.',
   ] },
   { h: 'Agreeing to these terms', body: [
-    'By using this website, sending us your details or paying for a reading, you agree to these Terms of Service, our Privacy Policy, Refund Policy, Cancellation Policy and Legal Disclaimer, which form one agreement. If you do not agree, please do not use our services.',
+    'By using this website, sending us your details or paying for a reading, you agree to these Terms and Conditions, our Privacy Policy, Refund Policy, Cancellation Policy and Legal Disclaimer, which form one agreement. If you do not agree, please do not use our services.',
     'You must be 18 or older to buy a reading. If you share the details of another person, including a child, you confirm that you are allowed to share them and that you have their consent, or their parent or guardian’s consent.',
   ] },
   { h: 'What we offer', body: [
@@ -71,5 +72,5 @@ const sections: Section[] = [
 ];
 
 export default function TermsPage() {
-  return <LegalPage title="Terms of Service" sections={sections} />;
+  return <LegalPage title="Terms and Conditions" sections={sections} />;
 }

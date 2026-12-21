@@ -23,7 +23,7 @@ const sections: Section[] = [
     'Once a reading has been delivered, our 7-day Refund Policy applies.',
   ] },
   { h: 'Who this applies to', body: [
-    'This policy is part of our Terms of Service with Mehtta Nova FZCO, IFZA Free Zone, Dubai, UAE (Trade Licence No. 92937).',
+    'This policy is part of our Terms and Conditions with Mehtta Nova FZCO, IFZA Free Zone, Dubai, UAE (Trade Licence No. 92937).',
   ] },
 ];
 

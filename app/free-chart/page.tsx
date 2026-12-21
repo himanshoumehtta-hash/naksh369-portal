@@ -147,7 +147,7 @@ export default function FreeChartPage() {
     if (!place) return setErr('Please choose your place of birth from the list. If your town isn’t there, choose the nearest city.');
     const digits = phone.replace(/[^0-9]/g, '');
     if (!phone.trim().startsWith('+') || digits.length < 8 || digits.length > 15) return setErr('Please enter your mobile number with the country code, for example +971 50 123 4567.');
-    if (!consent) return setErr('Please tick the box to accept the Legal Disclaimer, Terms of Service and Privacy Policy.');
+    if (!consent) return setErr('Please tick the box to accept the Legal Disclaimer, Terms and Conditions and Privacy Policy.');
     const [y, m, d] = dob.split('-').map(Number);
     const [hh, mm] = noTime ? [12, 0] : tob.split(':').map(Number);
     if (y < 1900 || y > new Date().getFullYear()) return setErr('Please check the year of birth.');
