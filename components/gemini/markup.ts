@@ -714,12 +714,12 @@ export const HOME_HTML = `
         <div class="md:col-span-4 space-y-2 text-xs">
           <div class="uppercase tracking-wider text-goldLight font-semibold mb-2">Official Channels</div>
           <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft">IG: @naksh3692026</span>
-            <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft">IG: @hims_mehta</span>
+            <a href="https://instagram.com/naksh3692026" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft hover:text-goldLight">IG: @naksh3692026</a>
+            <a href="https://instagram.com/hims_mehta" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft hover:text-goldLight">IG: @hims_mehta</a>
             <a href="https://www.youtube.com/@HimanshouMehtta-y5r" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft hover:text-goldLight">YT: @HimanshouMehtta-y5r</a>
-            <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft">X: @himanshouMehtta</span>
-            <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft">LI: Himanshou Mehtta</span>
-            <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft">FB: NAKSH369</span>
+            <a href="https://x.com/himanshouMehtta" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft hover:text-goldLight">X: @himanshouMehtta</a>
+            <a href="https://www.linkedin.com/in/himanshou-m-165b7a5" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft hover:text-goldLight">LI: Himanshou Mehtta</a>
+            <a href="https://www.facebook.com/share/1GmnRFiq7t/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft hover:text-goldLight">FB: NAKSH369</a>
           </div>
         </div>
       </div>
