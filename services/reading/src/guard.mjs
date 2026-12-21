@@ -6,6 +6,8 @@ const BANNED = [
   [/\b(cure|cures|heal|heals|treat|treats) (your|the)? ?(cancer|diabetes|illness|disease|depression|anxiety)|stop (taking )?(your )?medic/i, 'medical claims'],
   [/\bguarantee(d|s)?\b|100% (sure|certain)|will definitely|certainly will/i, 'guarantees'],
   [/\b(baby|child|foetus|fetus) (will be|is) a (boy|girl)/i, 'unborn child sex'],
+  [/\b(you look|you are|appear(s)?) (old|young|fat|overweight|unwell|sick|muslim|hindu|christian|jewish)\b/i, 'face reading about health, age or religion'],
+  [/demolish|knock down (the )?wall|structural(ly)? (change|alter)/i, 'structural advice'],
   [/black magic|evil eye has been|someone has done (jadoo|magic)/i, 'fear or sorcery claims'],
 ];
 export function check(reading) {

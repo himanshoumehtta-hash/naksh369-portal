@@ -22,7 +22,7 @@ const TIERS = [
   { id: 'spark', name: 'Spark', what: 'One focused reading with an Activation Stack, within 24 hours' },
   { id: 'bp', name: 'Blueprint', what: '15 pages with an Activation Stack, a follow-up call and voice notes' },
 ] as const;
-const TYPES = ['Vedic astrology', 'Numerology', 'Tarot', 'Palmistry'];
+const TYPES = ['Vedic astrology', 'Numerology', 'Tarot', 'Palmistry', 'Face reading', 'Vastu'];
 const LANGS = ['English', 'Hindi', 'Arabic (with translation support)', 'Spanish (with translation support)', 'French (with translation support)', 'German (with translation support)'];
 const ABBR: Record<string, string> = { Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me', Jupiter: 'Ju', Venus: 'Ve', Saturn: 'Sa', Rahu: 'Ra', Ketu: 'Ke' };
 const NUM_WORDS: Record<number, string> = {

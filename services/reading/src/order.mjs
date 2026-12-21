@@ -14,14 +14,14 @@ export function parseOrder(text) {
   const head = text.split('\n')[0];
   const tier = /· Blueprint/i.test(head) ? 'blueprint' : /· Spark/i.test(head) ? 'spark' : /· Ask/i.test(head) ? 'ask' : null;
   if (!tier) return null;
-  const typeM = head.match(/· (Astrology|Numerology|Tarot|Palmistry)\*/i);
+  const typeM = head.match(/· (Astrology|Numerology|Tarot|Palmistry|Face reading|Vastu)\*/i);
   const dob = field(text, 'DOB', 'Date of birth');
   const tob = field(text, 'Time', 'Time of birth');
   const q = (text.match(/\*Question:\*\s*\n([\s\S]*?)(\n\n|\n\*Consent|$)/) || [])[1] || '';
   const consent = field(text, 'Consent');
   const o = {
     tier, tierName: TIERS[tier].name,
-    type: (typeM ? typeM[1] : 'Astrology').toLowerCase(),
+    type: ({ 'face reading': 'face' }[(typeM ? typeM[1] : 'Astrology').toLowerCase()] || (typeM ? typeM[1] : 'Astrology').toLowerCase()),
     name: field(text, 'Name') || 'Friend',
     dob, tob: /not known/i.test(tob) ? '' : tob,
     place: field(text, 'Place', 'Place of birth'),

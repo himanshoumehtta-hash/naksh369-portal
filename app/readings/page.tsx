@@ -5,6 +5,7 @@ import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/li
 import { LANGS } from '@/lib/i18n';
 import PaymentDisclaimer, { DISCLAIMER, consentLine, nowUtc } from '@/components/PaymentDisclaimer';
 import LegalLinks from '@/components/LegalLinks';
+import AiMarketplace from '@/components/AiMarketplace';
 
 export default function ReadingsPage() {
   const [cur, setCur] = useState<Cur>('INR');
@@ -360,6 +361,8 @@ export default function ReadingsPage() {
           <p className="reveal" style={{fontFamily:'var(--f-sans)',fontSize:'14px',lineHeight:1.65,color:'var(--teal-deep)',marginTop:'10px',padding:'14px 18px',border:'1px solid var(--gold)',background:'var(--gold-pale)'}}><strong>Written by AI.</strong> Ask, Spark and Blueprint readings, including tarot and palmistry, are written by the NAKSH369 AI system from your birth details or photos, using the NAKSH369 method. No person reviews them before they reach you, and there is no call. For a conversation with Himanshou himself, see <Link href="/">Private Advisory</Link>.</p>
         </div>
       </section>
+
+      <AiMarketplace price={P.ask} />
 
       {/* ASK FORM */}
       <section style={{padding:'clamp(56px,8vw,108px) var(--pad)',background:'var(--cream-2)'}} id="ask">

@@ -25,6 +25,8 @@ const money = (cur, n) => `${cur} ${n}`;
 const T = {
   fix: e => `Thank you. To write your reading I still need: ${e.join(', ')}. Please send the form again from naksh369.com, or reply with the missing details.`,
   photos: 'Thank you. For palmistry, please send two clear photos: your left palm and your right palm, in good light, fingers together.',
+  face: 'Thank you. For face reading, please send one clear front-facing photo in good light, without glasses or a filter.',
+  vastu: 'Thank you. For Vastu, please send a photo or image of the floor plan, and write on it or tell me which side is north.',
   pay: (o, url, amt) => `Thank you, ${o.name.split(' ')[0]}. Your ${o.tierName} reading (${o.type}) is ${money(o.cur, amt)}.\n\nIt is written by the NAKSH369 AI system from your birth details, not by a person, and there is no call. It is guidance for reflection, not a prediction.\n\n${url ? `Pay securely here: ${url}\nYour reading arrives here on WhatsApp a few minutes after payment.` : 'Pay with the UAE QR on naksh369.com/payment, then reply PAID and your payment reference. Your reading arrives here once the payment is confirmed.'}\n\nReply CANCEL to cancel, or DELETE MY DATA at any time.`,
   paidAck: 'Thank you. Your payment reference is with us; your reading follows as soon as it is confirmed.',
   working: 'Payment received, thank you. Your reading is being written now and will arrive here shortly.',
@@ -51,7 +53,8 @@ export async function onWhatsApp(msg) {
   if (/^refund\b/i.test(text) && last && ['delivered', 'held'].includes(last.state)) { last.refundRequested = new Date().toISOString(); await saveOrder(last); await alertOwner(`Refund asked: order ${last.id}, ${last.tierName}, ${money(last.cur, last.amount)}. Stripe dashboard > Payments to refund.`); return WA.sendText(phone, T.refund); }
   if (msg.type === 'image' && last?.state === 'awaiting_photos') {
     last.photos = [...(last.photos || []), msg.image.id];
-    if (last.photos.length < 2) { await saveOrder(last); return WA.sendText(phone, 'Thank you. Please send the photo of your other palm.'); }
+    if (msg.image.caption) last.note = msg.image.caption.slice(0, 200);
+    if (last.photos.length < (last.need || 2)) { await saveOrder(last); return WA.sendText(phone, 'Thank you. Please send the photo of your other palm.'); }
     return askPayment(last);
   }
   if (/^paid\b/i.test(text) && last?.state === 'awaiting_payment' && CFG.payProvider === 'manual') {
@@ -68,7 +71,8 @@ export async function onWhatsApp(msg) {
 }
 
 async function startOrder(o) {
-  if (o.type === 'palmistry' && (o.photos || []).length < 2) { o.state = 'awaiting_photos'; await saveOrder(o); return WA.sendText(o.phone, T.photos); }
+  const need = { palmistry: 2, face: 1, vastu: 1 }[o.type] || 0;
+  if ((o.photos || []).length < need) { o.state = 'awaiting_photos'; o.need = need; await saveOrder(o); return WA.sendText(o.phone, o.type === 'face' ? T.face : o.type === 'vastu' ? T.vastu : T.photos); }
   return askPayment(o);
 }
 async function askPayment(o) {
@@ -84,7 +88,7 @@ export async function fulfil(id) {
   await WA.sendText(o.phone, T.working);
   let reading, verdict;
   try {
-    const images = o.type === 'palmistry' && !CFG.testMode ? await Promise.all((o.photos || []).map(WA.downloadMedia)) : [];
+    const images = ['palmistry', 'face', 'vastu'].includes(o.type) && !CFG.testMode ? await Promise.all((o.photos || []).map(WA.downloadMedia)) : [];
     for (let attempt = 0; attempt < 2; attempt++) { reading = await writeReading(o, images); verdict = check(reading); if (verdict.ok) break; }
   } catch (e) {
     if (e.code === 'place') { o.state = 'awaiting_place'; await saveOrder(o); return WA.sendText(o.phone, T.place); }

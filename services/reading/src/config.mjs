@@ -30,7 +30,7 @@ export const TIERS = {
 };
 export const PRICE = {
   AED: { ask: 19, spark: 35, blueprint: 149 }, USD: { ask: 5, spark: 9, blueprint: 39 }, GBP: { ask: 4, spark: 7, blueprint: 32 },
-  EUR: { ask: 5, spark: 9, blueprint: 37 }, AUD: { ask: 8, spark: 14, blueprint: 60 }, SGD: { ask: 7, spark: 12, blueprint: 52 }, INR: { ask: 99, spark: 199, blueprint: 999 },
+  EUR: { ask: 5, spark: 9, blueprint: 37 }, AUD: { ask: 8, spark: 14, blueprint: 60 }, SGD: { ask: 7, spark: 12, blueprint: 52 }, INR: { ask: 500, spark: 199, blueprint: 999 },
 };
 export const CC_CUR = { AE: 'AED', IN: 'INR', GB: 'GBP', AU: 'AUD', SG: 'SGD', US: 'USD' };
 export const EURO = new Set(['AT','BE','HR','CY','EE','FI','FR','DE','GR','IE','IT','LV','LT','LU','MT','NL','PT','SK','SI','ES']);

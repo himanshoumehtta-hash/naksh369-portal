@@ -48,6 +48,8 @@ export async function writeReading(o, images = []) {
   let extra = '';
   if (o.type === 'tarot') { o.cards = o.cards || drawTarot(o.tier === 'blueprint' ? 10 : 3); extra = 'Tarot cards drawn at random for this reading: ' + o.cards.map(c => c.card + (c.reversed ? ' (reversed)' : '')).join(', ') + '. Read these cards, using the chart only as background.'; }
   if (o.type === 'palmistry') extra = 'Two palm photos are attached. Read the main lines and the hand shape you can actually see; say plainly when a line is not clear in the photo.';
+  if (o.type === 'face') extra = 'One front-facing photo is attached. Give a traditional Samudrika Shastra face reading of the features you can see, for reflection only. Never comment on health, age, weight, attractiveness, ethnicity or religion.';
+  if (o.type === 'vastu') extra = 'A floor plan is attached, with the client\'s note on where north is. Give Vastu suggestions on layout, room use, colours and placement only; never structural, safety or building advice, and never suggest demolition.';
   if (o.type === 'numerology') extra = 'Lead with the numerology; use the chart only as background.';
   const shape = o.tier === 'ask'
     ? `Answer the one question directly in ${t.words} words: what the chart suggests, why (name the placements), one practical step and the timing window to watch. Plain text for WhatsApp, no headings.`
