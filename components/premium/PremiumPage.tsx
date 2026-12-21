@@ -200,7 +200,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
             </div>
             <div className="pv-side">
               <div><h3>{COUPLES.name}</h3><p>{COUPLES.text} From <span data-p="cf">{P('cf')}</span>.</p></div>
-              <div><h3>Prefer a quick reading?</h3><p>NAKSH369’s AI-generated readings in astrology, numerology, tarot and palmistry need no call and start at <span data-pr="ask">{(PRICES as any)[cur]?.ask ?? PRICES.USD.ask}</span>. <Link href="/readings">See readings</Link> or <Link href="/free-chart">get your free birth chart</Link>.</p></div>
+              <div><h3>Prefer a single reading?</h3><p>NAKSH369 readings in astrology, numerology, tarot and palmistry start at <span data-pr="ask">{(PRICES as any)[cur]?.ask ?? PRICES.USD.ask}</span>. <Link href="/readings">See readings</Link> or <Link href="/free-chart">get your free birth chart</Link>.</p></div>
             </div>
           </div>
         </section>

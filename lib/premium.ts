@@ -127,7 +127,7 @@ export const FAQ = (cur: PCur): [string, string][] => [
   ['How much does it cost, and how do I pay?', `A Decision Review is ${price('dr', cur)} and the 90-day programme is ${price('lt', cur)}. After the fit call we confirm the fee, the scope and how to pay in writing, before anything is booked.`],
   ['What will you never do?', 'We never predict death or lifespan, shares or the stock market, gambling, elections or anything to do with drugs, and a session is not legal, financial, medical or investment advice.'],
   ['Is my information private?', 'We use your details only to prepare your sessions and to contact you about them. We never sell or share them, and we delete them when you ask.'],
-  ['Can I get a shorter reading instead?', `Yes. NAKSH369’s AI-generated readings start at ${PRICES[cur as keyof typeof PRICES]?.ask ?? PRICES.USD.ask}, with no call, and the birth chart is free. They are written by AI, not by Himanshou.`],
+  ['Can I get a shorter reading instead?', `Yes. NAKSH369 readings start at ${PRICES[cur as keyof typeof PRICES]?.ask ?? PRICES.USD.ask}, and the birth chart is free.`],
 ];
 
 
