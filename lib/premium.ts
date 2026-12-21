@@ -28,7 +28,7 @@ export const OFFERS: Offer[] = [
   { id: 'lt', step: 'Programme', name: 'Leadership Transition, 90 days', who: 'A new role, a relocation, a board seat or leaving corporate life.', gets: ['Six sessions over 90 days', 'A decision memo and a stakeholder map', 'Timing windows and WhatsApp check-ins between sessions'], unit: '90 days' },
   { id: 'fa', step: 'By application', name: 'Founder Annual Advisory', who: 'Founders and owners who want a standing sounding board.', gets: ['A 60-minute call every month', 'Dates for launches, signings and big announcements', 'Name checks for new ventures, priority WhatsApp'], unit: 'a year', note: 'or the Blueprint fee each month' },
 ];
-export const COUPLES = { id: 'cf' as OfferId, name: 'Couples and family', text: 'Marriage, compatibility and big family moves, read from both birth charts, in a Couples Intensive or an Extended Couples Programme.' };
+export const COUPLES = { id: 'cf' as OfferId, name: 'Couples and family', text: 'Marriage, compatibility, parenting teenagers and big family moves, read from the family’s birth charts, in a Couples Intensive or an Extended Couples Programme.' };
 
 export type Market = {
   slug: 'dubai' | 'singapore' | 'australia' | 'london' | 'usa';
@@ -52,7 +52,7 @@ export const MARKETS: Market[] = [
     h1: 'Vedic astrology advice on decision timing for leaders in Dubai.',
     intro: 'For executives, founders and families in the Emirates who want to make a big decision with a clear head and a clear calendar.',
     local: 'Himanshou is based in Dubai, so sessions run on Gulf time.',
-    themes: [['Launches and signings', 'Choosing dates for a launch, a partnership or a contract.'], ['Moves in the region', 'A new role in the Gulf, or a move to or from the UAE.'], ['Family decisions', 'Marriage, compatibility and big family moves for Indian and NRI families.']],
+    themes: [['Launches and signings', 'Choosing dates for a launch, a partnership or a contract.'], ['Moves in the region', 'A new role in the Gulf, or a move to or from the UAE.'], ['Family decisions', 'Marriage, compatibility, parenting teenagers and big family moves for Indian and NRI families.']],
     q: [['online-vedic-astrologer-dubai', 'Online Vedic astrologer in Dubai'], ['vedic-astrology-career-reading-dubai', 'Career reading in Dubai'], ['change-jobs-uae-birth-chart', 'Changing jobs in the UAE'], ['move-to-dubai-astrology', 'Moving to Dubai']] },
   { slug: 'singapore', label: 'Singapore', place: 'Singapore', cur: 'SGD', tz: 'Singapore time',
     h1: 'Vedic astrology advice on decision timing for leaders in Singapore.',
@@ -110,6 +110,7 @@ export const STEPS: [string, string][] = [
 export const BOUNDS: string[] = [
   'Guidance for reflection, not predictions. No outcome is guaranteed.',
   'Not legal, financial, medical or investment advice. For those, speak to a qualified professional.',
+  'Not counselling or therapy. If a teenager’s health, safety or wellbeing is at risk, please speak to a qualified counsellor or doctor first.',
   'We never predict death or lifespan, shares or the stock market, gambling, elections or anything to do with drugs.',
   'Your decisions remain your own.',
 ];
@@ -118,6 +119,7 @@ export const WA_NUMBER = '918355904017';
 
 export const FAQ = (cur: PCur): [string, string][] => [
   ['What is NAKSH369 Private Advisory?', 'One-to-one Vedic astrology and numerology advice from Himanshou Mehtta on the timing of big decisions, for senior leaders, founders and families. He reads your chart, then sets out your options in plain business terms. It is guidance for reflection and does not predict outcomes.'],
+  ['Can you help with parenting a teenager?', 'Yes, as part of a family reading. Himanshou reads the parent’s and the teenager’s charts for temperament, the current periods each is in and the timing of choices like a school change or a move, and suggests practical ways to talk. It is not counselling or therapy: if a teenager’s health, safety or wellbeing is at risk, please speak to a qualified counsellor or doctor first.'],
   ['Is Himanshou an astrologer or a coach?', 'An astrologer. He reads your birth chart, using Vedic astrology and the KP system, and numerology, for the timing of a decision, and talks it through with you as an advisor would. Sessions are not coaching, therapy or financial advice.'],
   ['Do I need to believe in astrology?', 'No. The chart frames the conversation, and the written decision note is in plain business language, so it is useful either way.'],
   ['How do sessions work across time zones?', 'Sessions are online video calls, and times are offered in your own time zone, whether you are in Dubai, Singapore, Australia, the UK or the US.'],
