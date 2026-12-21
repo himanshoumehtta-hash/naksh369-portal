@@ -11,7 +11,7 @@ export const UPDATED = '21 December 2026';
 
 export const COMPANY_LINES = [
   'Mehtta Nova FZCO',
-  'IFZA Free Zone, Dubai Silicon Oasis, Dubai, United Arab Emirates',
+  'IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, United Arab Emirates',
   'Trade Licence No. 92937',
 ];
 

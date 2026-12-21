@@ -3,7 +3,7 @@ import LegalPage, { Section } from '@/components/LegalPage';
 
 export const metadata: Metadata = {
   title: 'Contact · NAKSH369 · Mehtta Nova FZCO, Dubai',
-  description: 'Contact NAKSH369, a brand of Mehtta Nova FZCO, IFZA Free Zone, Dubai Silicon Oasis, Dubai, UAE. Trade Licence No. 92937.',
+  description: 'Contact NAKSH369, a brand of Mehtta Nova FZCO, IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, UAE. Trade Licence No. 92937.',
   alternates: { canonical: '/contact' },
 };
 
@@ -12,7 +12,8 @@ const sections: Section[] = [
     { list: [
       'Company: Mehtta Nova FZCO',
       'Brand: NAKSH369®',
-      'Registered in: IFZA Free Zone, Dubai Silicon Oasis, Dubai, United Arab Emirates',
+      'Free zone: IFZA (International Free Zone Authority), Dubai',
+      'Address: IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, United Arab Emirates',
       'Trade Licence No.: 92937',
       'Licensed activities: Natural Science Research; Innovation and AI Research and Consultancy; Cyber Risk Management',
     ] },
@@ -41,7 +42,7 @@ export default function ContactPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         '@context': 'https://schema.org', '@type': 'Organization', name: 'Mehtta Nova FZCO', brand: 'NAKSH369',
         url: 'https://www.naksh369.com/', telephone: '+918355904017',
-        address: { '@type': 'PostalAddress', streetAddress: 'IFZA Free Zone, Dubai Silicon Oasis', addressLocality: 'Dubai', addressCountry: 'AE' },
+        address: { '@type': 'PostalAddress', streetAddress: 'IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis', addressLocality: 'Dubai', addressCountry: 'AE' },
       }) }} />
     </>
   );

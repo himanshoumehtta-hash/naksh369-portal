@@ -15,7 +15,7 @@ export default function Footer() {
         <div style={{marginTop: '8px'}}>
           <LegalLinks color="rgba(253,248,239,0.55)" />
         </div>
-        <div style={{marginTop: '4px'}}>A brand of Mehtta Nova FZCO, IFZA Free Zone, Dubai, UAE · Trade Licence No. 92937</div>
+        <div style={{marginTop: '4px'}}>A brand of Mehtta Nova FZCO, IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, UAE · Trade Licence No. 92937</div>
       </div>
     </footer>
   );

@@ -34,7 +34,7 @@ export default function QuestionPage({ params }: { params: { slug: string } }) {
       ))}
       <a href="https://wa.me/918355904017?text=MOMENT" style={{ display: 'inline-block', marginTop: '24px', background: 'var(--teal-deep)', color: 'var(--cream)', padding: '12px 22px', textDecoration: 'none', fontFamily: 'var(--f-caps)', fontSize: '12px', letterSpacing: '2px' }}>{ar ? 'ابدأ على واتساب' : 'Start on WhatsApp'}</a>
       <p style={{ fontSize: '12px', color: 'var(--warm-muted)', marginTop: '28px' }}>{note}</p>
-      <p style={{ fontSize: '12px', color: 'var(--warm-muted)', marginTop: '8px' }}>NAKSH369 is a brand of Mehtta Nova FZCO, IFZA Free Zone, Dubai Silicon Oasis, Dubai, UAE.</p>
+      <p style={{ fontSize: '12px', color: 'var(--warm-muted)', marginTop: '8px' }}>NAKSH369 is a brand of Mehtta Nova FZCO, IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, UAE.</p>
       <div style={{ marginTop: '14px' }}><LegalLinks center={false} /></div>
     </main>
   );
