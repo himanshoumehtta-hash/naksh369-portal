@@ -10,7 +10,7 @@ const SOCIAL: [string, string][] = [
   ['https://instagram.com/naksh3692026', 'Instagram @naksh3692026'],
   ['https://instagram.com/hims_mehta', 'Instagram @hims_mehta'],
   ['https://www.facebook.com/share/1GmnRFiq7t/', 'Facebook'],
-  ['https://www.youtube.com/@HimanshouMehtta', 'YouTube'],
+  ['https://www.youtube.com/@HimanshouMehtta-y5r', 'YouTube'],
   ['https://www.linkedin.com/in/himanshou-m-165b7a5', 'LinkedIn'],
   ['https://x.com/himanshouMehtta', 'X @himanshouMehtta'],
 ];

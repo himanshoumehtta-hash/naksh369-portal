@@ -716,7 +716,7 @@ export const HOME_HTML = `
           <div class="flex flex-wrap gap-2">
             <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft">IG: @naksh3692026</span>
             <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft">IG: @hims_mehta</span>
-            <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft">YT: @HimanshouMehtta</span>
+            <a href="https://www.youtube.com/@HimanshouMehtta-y5r" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft hover:text-goldLight">YT: @HimanshouMehtta-y5r</a>
             <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft">X: @himanshouMehtta</span>
             <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft">LI: Himanshou Mehtta</span>
             <span class="px-2.5 py-1 rounded-full bg-charcoal border border-white/10 text-ivorySoft">FB: NAKSH369</span>

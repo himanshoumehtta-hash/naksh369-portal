@@ -259,7 +259,7 @@
         verticalLabel: 'Authority · LinkedIn & YouTube',
         tier: 'Priority #5',
         title: 'Thought-Leadership Content Engine (Timing + AI)',
-        problem: 'Consistent publishing across LinkedIn, YouTube (@HimanshouMehtta), and Instagram (@naksh3692026) competes with client delivery.',
+        problem: 'Consistent publishing across LinkedIn, YouTube (@HimanshouMehtta-y5r), and Instagram (@naksh3692026) competes with client delivery.',
         workflow: ['Weekly 5-min voice note from Himanshou', 'AI drafts LinkedIn carousel, YouTube outline & IG hooks', 'Scheduled after 1-click founder approval'],
         value: 'Builds inbound authority across both Executive Advisory and AI Consultancy.'
       }
