@@ -70,7 +70,7 @@ export const DICTS: Record<Lang, Dict> = {
   "disclaimer": "قراءات NAKSH369 للإرشاد الروحي والتأمل الشخصي فقط، وليست نصيحة مالية أو طبية أو قانونية أو استثمارية متخصصة. تُستخدم بيانات ميلادك لإعداد قراءتك فقط، ولا تُباع ولا تُشارك.",
   "company": [
    "NAKSH369 علامة تجارية لشركة Mehtta Nova FZCO",
-   "IFZA Business Park، المبنى A1، Dubai Digital Park، واحة دبي للسيليكون، دبي، الإمارات العربية المتحدة",
+   "الوحدة 92937-001، IFZA Business Park، المبنى A1، Dubai Digital Park، واحة دبي للسيليكون، دبي، الإمارات العربية المتحدة",
    "رخصة تجارية رقم 92937"
   ],
   "whatsapp": "واتساب"
@@ -145,7 +145,7 @@ export const DICTS: Record<Lang, Dict> = {
   "disclaimer": "Las lecturas de NAKSH369 son solo para orientación espiritual y reflexión personal. No son asesoramiento financiero, médico, legal ni de inversión. Tus datos de nacimiento se usan solo para preparar tu lectura y nunca se venden ni se comparten.",
   "company": [
    "NAKSH369 es una marca de Mehtta Nova FZCO",
-   "IFZA Business Park, edificio A1, Dubai Digital Park, Dubai Silicon Oasis, Dubái, EAU",
+   "Local 92937-001, IFZA Business Park, edificio A1, Dubai Digital Park, Dubai Silicon Oasis, Dubái, EAU",
    "Licencia comercial n.º 92937"
   ],
   "whatsapp": "WhatsApp"
@@ -220,7 +220,7 @@ export const DICTS: Record<Lang, Dict> = {
   "disclaimer": "Les lectures NAKSH369 sont destinées uniquement à l’accompagnement spirituel et à la réflexion personnelle. Elles ne constituent pas un conseil financier, médical, juridique ou en investissement. Vos données de naissance servent uniquement à préparer votre lecture et ne sont jamais vendues ni partagées.",
   "company": [
    "NAKSH369 est une marque de Mehtta Nova FZCO",
-   "IFZA Business Park, bâtiment A1, Dubai Digital Park, Dubai Silicon Oasis, Dubaï, EAU",
+   "Local 92937-001, IFZA Business Park, bâtiment A1, Dubai Digital Park, Dubai Silicon Oasis, Dubaï, EAU",
    "Licence commerciale n° 92937"
   ],
   "whatsapp": "WhatsApp"
@@ -295,7 +295,7 @@ export const DICTS: Record<Lang, Dict> = {
   "disclaimer": "NAKSH369-Lesungen dienen ausschließlich der spirituellen Orientierung und persönlichen Reflexion. Sie sind keine Finanz-, Medizin-, Rechts- oder Anlageberatung. Ihre Geburtsdaten werden nur für Ihre Lesung verwendet und niemals verkauft oder weitergegeben.",
   "company": [
    "NAKSH369 ist eine Marke der Mehtta Nova FZCO",
-   "IFZA Business Park, Gebäude A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, VAE",
+   "Einheit 92937-001, IFZA Business Park, Gebäude A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, VAE",
    "Handelslizenz Nr. 92937"
   ],
   "whatsapp": "WhatsApp"
@@ -370,7 +370,7 @@ export const DICTS: Record<Lang, Dict> = {
   "disclaimer": "NAKSH369 रीडिंग केवल आध्यात्मिक मार्गदर्शन और व्यक्तिगत चिंतन के लिए है। यह वित्तीय, चिकित्सा, कानूनी या निवेश सलाह नहीं है। आपका जन्म विवरण केवल आपकी रीडिंग तैयार करने के लिए उपयोग होता है, कभी बेचा या साझा नहीं किया जाता।",
   "company": [
    "NAKSH369, Mehtta Nova FZCO का ब्रांड है",
-   "IFZA Business Park, बिल्डिंग A1, Dubai Digital Park, दुबई सिलिकॉन ओएसिस, दुबई, UAE",
+   "यूनिट 92937-001, IFZA Business Park, बिल्डिंग A1, Dubai Digital Park, दुबई सिलिकॉन ओएसिस, दुबई, UAE",
    "ट्रेड लाइसेंस नंबर 92937"
   ],
   "whatsapp": "WhatsApp"

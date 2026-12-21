@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const sections: Section[] = [
   { h: 'Who is responsible for your data', body: [
-    'Mehtta Nova FZCO, IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, United Arab Emirates (Trade Licence No. 92937), which runs NAKSH369®, decides how your personal data is used. You can reach us on WhatsApp at +91 83559 04017 about anything in this policy.',
+    'Mehtta Nova FZCO, Premises 92937-001, IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, United Arab Emirates (Trade Licence No. 92937), which runs NAKSH369®, decides how your personal data is used. You can reach us on WhatsApp at +91 83559 04017 about anything in this policy.',
   ] },
   { h: 'What we collect', body: [
     { list: [
