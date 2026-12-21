@@ -73,7 +73,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
       <a className="pv-skip" href="#main">Skip to content</a>
       <header className="pv-head">
         <div className="pv-wrap pv-head-in">
-          <Link href="/" className="pv-logo" aria-label="NAKSH369 home">NAKSH<b>369</b><sup>®</sup><span>Private Advisory</span></Link>
+          <Link href="/" className="pv-logo" aria-label="NAKSH369 home">NAKSH<b>369</b><sup>®</sup><span>Vedic astrology advisory</span></Link>
           <nav className="pv-nav" aria-label="Main">
             <a href="#offers">Advisory</a><a href="#process">How it works</a><a href="#markets">Markets</a><Link href="/readings">Readings</Link><a href="#faq">FAQ</a>
           </nav>
@@ -95,9 +95,9 @@ export default function PremiumPage({ market }: { market?: Market }) {
         <section className="pv-hero">
           <div className="pv-wrap pv-hero-in">
             <div>
-              <p className="pv-kicker">Private advisory for leaders in {place}</p>
+              <p className="pv-kicker">Vedic astrology advisory for leaders in {place}</p>
               <h1>{market ? market.h1 : 'Make your biggest decisions at the right time.'}</h1>
-              <p className="pv-lede">{market ? market.intro : 'Himanshou Mehtta advises senior leaders, founders and families on the timing of career and business decisions. He brings years of leading enterprise teams, and uses Vedic astrology as a lens for reflection, never as a prediction.'}</p>
+              <p className="pv-lede">{market ? market.intro : 'Himanshou Mehtta is a Vedic astrologer and numerologist. He reads your birth chart for the timing of a big career, business or family decision, then talks it through with you in plain business terms. Guidance for reflection, never a prediction.'}</p>
               <div className="pv-ctas">
                 <a className="pv-btn" href="#fit">Book a free 20-minute fit call</a>
                 <a className="pv-btn pv-btn-o" href="#offers">See the advisory options</a>
@@ -114,6 +114,14 @@ export default function PremiumPage({ market }: { market?: Market }) {
             <div><strong>6</strong><span>session languages</span></div>
             <div><strong>20 min</strong><span>free fit call before you commit</span></div>
             <div><strong>1 page</strong><span>written decision note after every session</span></div>
+          </div>
+        </section>
+
+        <section className="pv-sec pv-role" id="role" aria-label="What Himanshou does">
+          <div className="pv-wrap pv-grid3">
+            <div><h2 className="pv-h3">What he is</h2><p>A Vedic astrologer and numerologist, using the KP system, who works one to one.</p></div>
+            <div><h2 className="pv-h3">What he brings</h2><p>Years of leading enterprise teams, so every reading ends in options you can act on.</p></div>
+            <div><h2 className="pv-h3">What he is not</h2><p>Not a life coach, therapist, healer or financial adviser.</p></div>
           </div>
         </section>
 
@@ -201,8 +209,8 @@ export default function PremiumPage({ market }: { market?: Market }) {
           <div className="pv-wrap pv-about">
             <div>
               <h2>About Himanshou Mehtta</h2>
-              <p className="pv-lede">Himanshou spent his career in enterprise technology, building and leading sales and services teams across India and Singapore. He now advises leaders from Dubai, as founder of NAKSH369.</p>
-              <p>He knows the rooms where big decisions are made, and the pressure that comes with them. Astrology gives him a structured way to slow a decision down. His business years make sure it ends in something you can act on.</p>
+              <p className="pv-lede">Himanshou is a Vedic astrologer and numerologist, and the founder of NAKSH369. Before that, he spent his career in enterprise technology, building and leading sales and services teams across India and Singapore. He now works from Dubai.</p>
+              <p>He knows the rooms where big decisions are made, and the pressure that comes with them. The chart gives him a structured way to slow a decision down. His business years make sure it ends in something you can act on.</p>
             </div>
             <ul className="pv-cv">{ABOUT.map(a => <li key={a}>{a}</li>)}</ul>
           </div>

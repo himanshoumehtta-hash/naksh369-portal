@@ -28,7 +28,7 @@ export const OFFERS: Offer[] = [
   { id: 'lt', step: 'Programme', name: 'Leadership Transition, 90 days', who: 'A new role, a relocation, a board seat or leaving corporate life.', gets: ['Six sessions over 90 days', 'A decision memo and a stakeholder map', 'Timing windows and WhatsApp check-ins between sessions'], unit: '90 days' },
   { id: 'fa', step: 'By application', name: 'Founder Annual Advisory', who: 'Founders and owners who want a standing sounding board.', gets: ['A 60-minute call every month', 'Dates for launches, signings and big announcements', 'Name checks for new ventures, priority WhatsApp'], unit: 'a year', note: 'or the Blueprint fee each month' },
 ];
-export const COUPLES = { id: 'cf' as OfferId, name: 'Couples and family', text: 'Marriage, compatibility and big family moves, in a Couples Intensive or Extended Coaching.' };
+export const COUPLES = { id: 'cf' as OfferId, name: 'Couples and family', text: 'Marriage, compatibility and big family moves, read from both birth charts, in a Couples Intensive or an Extended Couples Programme.' };
 
 export type Market = {
   slug: 'dubai' | 'singapore' | 'australia' | 'london' | 'usa';
@@ -49,34 +49,34 @@ const EX = {
 
 export const MARKETS: Market[] = [
   { slug: 'dubai', label: 'Dubai', place: 'Dubai and the UAE', cur: 'AED', tz: 'Gulf time',
-    h1: 'Decision and timing advice for leaders in Dubai.',
+    h1: 'Vedic astrology advice on decision timing for leaders in Dubai.',
     intro: 'For executives, founders and families in the Emirates who want to make a big decision with a clear head and a clear calendar.',
     local: 'Himanshou is based in Dubai, so sessions run on Gulf time.',
     themes: [['Launches and signings', 'Choosing dates for a launch, a partnership or a contract.'], ['Moves in the region', 'A new role in the Gulf, or a move to or from the UAE.'], ['Family decisions', 'Marriage, compatibility and big family moves for Indian and NRI families.']],
     q: [['online-vedic-astrologer-dubai', 'Online Vedic astrologer in Dubai'], ['vedic-astrology-career-reading-dubai', 'Career reading in Dubai'], ['change-jobs-uae-birth-chart', 'Changing jobs in the UAE'], ['move-to-dubai-astrology', 'Moving to Dubai']] },
   { slug: 'singapore', label: 'Singapore', place: 'Singapore', cur: 'SGD', tz: 'Singapore time',
-    h1: 'Decision and timing advice for leaders in Singapore.',
+    h1: 'Vedic astrology advice on decision timing for leaders in Singapore.',
     intro: 'For regional heads, founders and families in Singapore weighing a move across Asia Pacific or a bigger role.',
     local: 'Himanshou lived and worked in Singapore for eight years, serving markets across Asia Pacific.',
     themes: [['Regional roles', 'A bigger APAC mandate, or a move to another hub.'], ['Expansion', 'When to expand a business across the region, and how fast.'], ['Family and marriage', 'Kundli matching and family decisions for Indian families in Singapore.']],
     example: EX.singapore,
     q: [['indian-astrologer-singapore-online', 'Indian astrologer in Singapore, online'], ['vedic-astrology-career-reading-singapore', 'Career reading in Singapore'], ['saturn-return-reading-singapore', 'Saturn return reading'], ['kundli-matching-singapore', 'Kundli matching in Singapore']] },
   { slug: 'australia', label: 'Australia', place: 'Sydney, Melbourne and across Australia', cur: 'AUD', tz: 'your Australian time zone',
-    h1: 'Decision and timing advice for leaders in Australia.',
+    h1: 'Vedic astrology advice on decision timing for leaders in Australia.',
     intro: 'For senior professionals and founders in Australia deciding whether to stay, step up or step out.',
     local: 'Sessions are offered in your Australian time zone.',
     themes: [['Corporate or consulting', 'Leaving a corporate role, or testing a practice on the side first.'], ['A new venture', 'When to launch, and what to have in place before you do.'], ['Moving countries', 'A move to Australia, or back home, and how to time it.']],
     example: EX.australia,
     q: [['birth-chart-moving-abroad', 'Your birth chart and moving abroad'], ['sade-sati-career', 'Sade Sati and your career']] },
   { slug: 'london', label: 'London', place: 'London and the UK', cur: 'GBP', tz: 'UK time',
-    h1: 'Decision and timing advice for leaders in London.',
+    h1: 'Vedic astrology advice on decision timing for leaders in London.',
     intro: 'For executives, founders and NRI families in the UK facing a step up, a transition or a family decision.',
     local: 'Sessions are offered in UK time.',
     themes: [['The top job', 'Taking a CEO or MD role now, or negotiating a transition.'], ['Career moves', 'A move between firms, sectors or countries.'], ['NRI families', 'Marriage matching and family decisions for Indian families in the UK.']],
     example: EX.london,
     q: [['online-vedic-astrologer-london', 'Online Vedic astrologer in London'], ['career-astrology-reading-uk', 'Career reading in the UK'], ['kundli-matching-nri-uk', 'Kundli matching for NRIs in the UK']] },
   { slug: 'usa', label: 'USA', place: 'New York, the Bay Area and across the US', cur: 'USD', tz: 'your US time zone',
-    h1: 'Decision and timing advice for leaders in the US.',
+    h1: 'Vedic astrology advice on decision timing for leaders in the US.',
     intro: 'For VPs, founders and Indian-American families in the US who want a calm second view on a big decision.',
     local: 'Sessions are offered in your US time zone, Eastern to Pacific.',
     themes: [['The next title', 'Taking the VP or C-level role, or staying where you have influence.'], ['Founders', 'Timing a launch, a hire or a partnership.'], ['Family decisions', 'Marriage, compatibility and big family moves.']],
@@ -117,7 +117,8 @@ export const BOUNDS: string[] = [
 export const WA_NUMBER = '918355904017';
 
 export const FAQ = (cur: PCur): [string, string][] => [
-  ['What is NAKSH369 Private Advisory?', 'Decision and timing advice for senior leaders, founders and families, from Himanshou Mehtta. He brings years of leading enterprise teams and uses Vedic astrology as a lens for reflection, alongside a plain business view of your options. It does not predict outcomes.'],
+  ['What is NAKSH369 Private Advisory?', 'One-to-one Vedic astrology and numerology advice from Himanshou Mehtta on the timing of big decisions, for senior leaders, founders and families. He reads your chart, then sets out your options in plain business terms. It is guidance for reflection and does not predict outcomes.'],
+  ['Is Himanshou an astrologer or a coach?', 'An astrologer. He reads your birth chart, using Vedic astrology and the KP system, and numerology, for the timing of a decision, and talks it through with you as an advisor would. Sessions are not coaching, therapy or financial advice.'],
   ['Do I need to believe in astrology?', 'No. The chart frames the conversation, and the written decision note is in plain business language, so it is useful either way.'],
   ['How do sessions work across time zones?', 'Sessions are online video calls, and times are offered in your own time zone, whether you are in Dubai, Singapore, Australia, the UK or the US.'],
   ['Which languages can I use?', 'English or Hindi, or Arabic, Spanish, French or German with translation support.'],

@@ -9,7 +9,7 @@ export function premiumJsonLd(market?: Market) {
     '@graph': [
       {
         '@type': 'ProfessionalService', '@id': 'https://www.naksh369.com/#business', name: 'NAKSH369', slogan: 'Know Your Moment®',
-        description: 'NAKSH369 Private Advisory: decision and timing advice for senior leaders, founders and families, by Himanshou Mehtta, with Vedic astrology as a lens for reflection. Online from Dubai for clients in the UAE, Singapore, Australia, the UK and the US.',
+        description: 'NAKSH369 Private Advisory: one-to-one Vedic astrology and numerology advice on the timing of big decisions for senior leaders, founders and families, by Himanshou Mehtta. Online from Dubai for clients in the UAE, Singapore, Australia, the UK and the US.',
         url: 'https://www.naksh369.com/', telephone: '+918355904017', priceRange: 'AED 1,500–48,000',
         areaServed: ['United Arab Emirates', 'Singapore', 'Australia', 'United Kingdom', 'United States'],
         parentOrganization: { '@type': 'Organization', name: 'Mehtta Nova FZCO' },
@@ -25,7 +25,7 @@ export function premiumJsonLd(market?: Market) {
           { '@type': 'Review', author: { '@type': 'Person', name: 'Stock Market Professional, Mumbai' }, reviewRating: { '@type': 'Rating', ratingValue: 9, bestRating: 10, worstRating: 1 } },
         ],
       },
-      { '@type': 'Person', '@id': 'https://www.naksh369.com/#founder', name: 'Himanshou Mehtta', jobTitle: 'Founder, NAKSH369; decision and timing advisor', worksFor: { '@id': 'https://www.naksh369.com/#business' }, sameAs: ['https://www.linkedin.com/in/himanshou-m-165b7a5', 'https://www.youtube.com/@HimanshouMehtta', 'https://instagram.com/hims_mehta', 'https://x.com/himanshouMehtta'] },
+      { '@type': 'Person', '@id': 'https://www.naksh369.com/#founder', name: 'Himanshou Mehtta', jobTitle: 'Vedic astrologer and numerologist; founder, NAKSH369', worksFor: { '@id': 'https://www.naksh369.com/#business' }, sameAs: ['https://www.linkedin.com/in/himanshou-m-165b7a5', 'https://www.youtube.com/@HimanshouMehtta', 'https://instagram.com/hims_mehta', 'https://x.com/himanshouMehtta'] },
       { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   };
