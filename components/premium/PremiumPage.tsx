@@ -11,7 +11,7 @@ import ConsentCheck from '@/components/ConsentCheck';
 import LegalLinks from '@/components/LegalLinks';
 import { consentLine, nowUtc } from '@/components/PaymentDisclaimer';
 import {
-  PCURS, type PCur, type Market, toPCur, price, OFFERS, COUPLES, MARKETS, EXAMPLES, PROOF, ABOUT, STEPS, BOUNDS, WA_NUMBER, PRICE,
+  PCURS, type PCur, type Market, toPCur, price, OFFERS, COUPLES, MARKETS, EXAMPLES, PROOF, ABOUT, STEPS, BOUNDS, WA_NUMBER, PRICE, FORMULA, SEGMENTS, FORMULA_LIMIT,
 } from '@/lib/premium';
 
 function Dial() {
@@ -123,7 +123,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
             <p className="pv-intro">Three kinds of client come to Private Advisory. Each has a decision that is expensive to get wrong.</p>
             <div className="pv-grid3">
               <article className="pv-card"><h3>Executives at a crossroads</h3><p>VPs, MDs and CXOs weighing a new role, a relocation, a board seat or leaving corporate life.</p><p className="pv-start">Usually start with a Decision Review, then the 90-day programme.</p></article>
-              <article className="pv-card"><h3>Founders and business owners</h3><p>Launch and signing dates, partner choice, a new venture’s name, and when to expand.</p><p className="pv-start">Usually start with a Venture Timing Blueprint.</p></article>
+              <article className="pv-card"><h3>Founders and business owners</h3><p>Launch and signing dates, partner choice, a new venture’s name, and when to expand.</p><p className="pv-start">Usually start with a Venture Timing Blueprint.</p>{(!market || market.slug === 'dubai') && <p><a href="#formula">See the Purpose-Driven Formula for Dubai businesses</a></p>}</article>
               <article className="pv-card"><h3>Couples and families</h3><p>Marriage, compatibility and big family moves, for Indian and NRI families abroad.</p><p className="pv-start">Usually start with a Couples Intensive.</p></article>
             </div>
             {market && (
@@ -135,6 +135,29 @@ export default function PremiumPage({ market }: { market?: Market }) {
             )}
           </div>
         </section>
+
+        {(!market || market.slug === 'dubai') && (
+        <section className="pv-sec pv-formula" id="formula">
+          <div className="pv-wrap">
+            <h2>The Purpose-Driven Formula for Dubai businesses</h2>
+            <p className="pv-intro">For owners and founders in four of Dubai’s busiest trades. Three steps turn a big business move into dates and actions you can plan around.</p>
+            <ol className="pv-formula-steps">
+              {FORMULA.map(([t, d], i) => <li key={t}><span className="pv-n">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
+            </ol>
+            <div className="pv-grid2 pv-segs">
+              {SEGMENTS.map(g => (
+                <article key={g.name} className="pv-card">
+                  <h3>{g.name}</h3>
+                  <ul>{g.decisions.map(d => <li key={d}>{d}</li>)}</ul>
+                  <p className="pv-start">Usually start with a {g.start}.</p>
+                </article>
+              ))}
+            </div>
+            <p className="pv-small pv-formula-note">These describe the kinds of decisions we help with. They are not client results or predictions. {FORMULA_LIMIT}</p>
+            <p><a className="pv-btn pv-btn-d" href="#fit">Book a fit call for your business</a></p>
+          </div>
+        </section>
+        )}
 
         <section className="pv-sec pv-alt" id="process">
           <div className="pv-wrap">
@@ -251,7 +274,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
               <label htmlFor="fc_kind">The decision</label>
               <select id="fc_kind" name="kind" defaultValue="" required>
                 <option value="" disabled>Choose one</option>
-                {['A new role or a career move', 'Leaving corporate life or starting a venture', 'Timing a launch, signing or partnership', 'A relocation', 'Marriage or a family decision', 'Something else'].map(k => <option key={k}>{k}</option>)}
+                {['A new role or a career move', 'Leaving corporate life or starting a venture', 'Timing a launch, signing or partnership', 'Choosing a business, brand or project name', 'A relocation', 'Marriage or a family decision', 'Something else'].map(k => <option key={k}>{k}</option>)}
               </select>
               <label htmlFor="fc_offer">Option you are interested in</label>
               <select id="fc_offer" name="offer" defaultValue="Not sure yet">

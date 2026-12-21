@@ -127,3 +127,18 @@ export const FAQ = (cur: PCur): [string, string][] => [
   ['Can I get a shorter reading instead?', `Yes. NAKSH369 readings start at ${PRICES[cur as keyof typeof PRICES]?.ask ?? PRICES.USD.ask}, and the birth chart is free.`],
 ];
 
+
+// "Purpose driven formula" (his words, 21 Dec 2026) for key Dubai business segments.
+// Describes the kinds of decisions we help with. Not client results or predictions.
+export const FORMULA: [string, string][] = [
+  ['Purpose', 'Why the business exists and who it serves, so every timing question starts from what you are building, not from a date on its own.'],
+  ['Name and timing', 'A numerology check of the business, brand or project name against the founder’s birth numbers, and the chart’s timing windows for the moves ahead.'],
+  ['Action', 'A written plan in plain business language: the dates to aim for, the steps before each one and what you would watch.'],
+];
+export const SEGMENTS: { name: string; decisions: string[]; start: string }[] = [
+  { name: 'Diamond and jewellery merchants', decisions: ['Dates for a collection launch or a new showroom', 'A name check for a new brand or collection', 'Timing for a new partnership or a move into a new market'], start: 'Venture Timing Blueprint' },
+  { name: 'Real estate developers', decisions: ['Dates for a project launch, groundbreaking or handover', 'A name check for a project, tower or community', 'Timing for a joint venture or a new partner'], start: 'Founder Annual Advisory' },
+  { name: 'Salons and beauty studios', decisions: ['An opening date for a salon or a new branch', 'A name check for the brand', 'When to expand, and what to have in place before you do'], start: 'Decision Review' },
+  { name: 'Fitness trainers and studios', decisions: ['When to move from freelance training to your own studio', 'A launch date for a studio or a new programme', 'A name check for your brand'], start: 'Decision Review' },
+];
+export const FORMULA_LIMIT = 'We do not predict prices, sales, property values or investment returns, and a session is not financial, legal or health advice.';

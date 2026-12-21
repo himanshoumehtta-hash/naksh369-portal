@@ -147,3 +147,13 @@
 .pv-foot .pv-small{color:#a9bbbd}
 .pv-logo-f{color:#fff}.pv-logo-f b{color:var(--pv-gold)}
 .pv-foot-b{padding-top:20px;font-size:13px;color:#a9bbbd;display:grid;gap:10px}
+/* purpose-driven formula */
+.pv-formula{background:#fff;border-top:1px solid var(--pv-line);border-bottom:1px solid var(--pv-line)}
+.pv-formula-steps{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pv-formula-steps li{display:flex;gap:14px;align-items:flex-start}
+.pv-formula-steps p{color:var(--pv-mut);margin:0}
+@media(max-width:860px){.pv-formula-steps{grid-template-columns:minmax(0,1fr)}}
+.pv-segs .pv-card{background:var(--pv-paper)}
+.pv-segs ul{margin:0 0 12px;padding-left:18px;color:var(--pv-text)}.pv-segs li{margin-bottom:6px}
+.pv-formula-note{margin-top:20px;max-width:80ch}
+.pv-btn-d{background:var(--pv-ink);color:#fff}.pv-btn-d:hover{background:var(--pv-teal)}
