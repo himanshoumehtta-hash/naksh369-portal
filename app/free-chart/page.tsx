@@ -22,7 +22,10 @@ const TIERS = [
   { id: 'spark', name: 'Spark', what: 'One focused reading with an Activation Stack, within 24 hours' },
   { id: 'bp', name: 'Blueprint', what: '15 pages with an Activation Stack, a follow-up call and voice notes' },
 ] as const;
-const TYPES = ['Vedic astrology', 'Numerology', 'Tarot', 'Palmistry', 'Face reading', 'Vastu'];
+const TYPES = ['Vedic astrology', 'Numerology', 'Tarot', 'Palmistry', 'Face reading', 'Vastu', 'Car numerology', 'Muhurat: property', 'Muhurat: marriage', 'Muhurat: interview'];
+/** Timing reports are one fixed product each, priced like Spark. */
+const TIMING = new Set(['Car numerology', 'Muhurat: property', 'Muhurat: marriage', 'Muhurat: interview']);
+const dmy = (iso: string) => { const [y, m, d] = iso.split('-'); return iso ? `${d}/${m}/${y}` : ''; };
 const LANGS = ['English', 'Hindi', 'Arabic (with translation support)', 'Spanish (with translation support)', 'French (with translation support)', 'German (with translation support)'];
 const ABBR: Record<string, string> = { Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me', Jupiter: 'Ju', Venus: 'Ve', Saturn: 'Sa', Rahu: 'Ra', Ketu: 'Ke' };
 const NUM_WORDS: Record<number, string> = {
@@ -112,6 +115,14 @@ export default function FreeChartPage() {
   const [rtype, setRtype] = useState(TYPES[0]);
   const [lang, setLang] = useState(LANGS[0]);
   const [question, setQuestion] = useState('');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const [eventPlace, setEventPlace] = useState('');
+  const [plates, setPlates] = useState('');
+  const [pName, setPName] = useState('');
+  const [pDob, setPDob] = useState('');
+  const [pTob, setPTob] = useState('');
+  const [pPlace, setPPlace] = useState('');
   const [payRef, setPayRef] = useState('');
   const [useUaeQr, setUseUaeQr] = useState(false);
   const [accepted, setAccepted] = useState(false);
@@ -161,15 +172,17 @@ export default function FreeChartPage() {
     }
   }
 
-  const price = PRICES[cur][tier];
-  const aedPrice = PRICES.AED[tier];
+  const timing = TIMING.has(rtype);
+  const effTier = timing ? 'spark' : tier;
+  const price = PRICES[cur][effTier];
+  const aedPrice = PRICES.AED[effTier];
   const method = PAY[cur] !== 'none' ? PAY[cur] : (useUaeQr ? 'aani' : 'none');
 
   function bookingText() {
     if (!chart || !place) return '';
     const [y, m, d] = dob.split('-');
-    const tierName = TIERS.find(t => t.id === tier)!.name;
-    const paid = method === 'aani' ? `Paid ${aedPrice} by UAE QR (Mehtta Nova FZCO)` : method === 'upi' ? `Paid ${PRICES.INR[tier]} by UPI` : 'Not paid yet: please tell me how to pay';
+    const tierName = TIERS.find(t => t.id === effTier)!.name;
+    const paid = method === 'aani' ? `Paid ${aedPrice} by UAE QR (Mehtta Nova FZCO)` : method === 'upi' ? `Paid ${PRICES.INR[effTier]} by UPI` : 'Not paid yet: please tell me how to pay';
     return [
       `*NAKSH369 · ${tierName} · ${rtype}*`, '',
       `*Name:* ${name || '-'}`,
@@ -178,7 +191,11 @@ export default function FreeChartPage() {
       `*Place of birth:* ${place.name}, ${countryName(place.cc)}`,
       `*Mobile:* ${phone}`,
       `*Language:* ${lang}`,
-      `*Price:* ${method === 'aani' ? aedPrice : method === 'upi' ? PRICES.INR[tier] : price}`,
+      ...(timing && from ? [`*From:* ${dmy(from)}`, `*To:* ${dmy(to || from)}`] : []),
+      ...(timing && eventPlace.trim() ? [`*Event place:* ${eventPlace.trim()}`] : []),
+      ...(rtype === 'Car numerology' && plates.trim() ? [`*Plates:* ${plates.trim()}`] : []),
+      ...(rtype === 'Muhurat: marriage' ? [`*Partner:* ${pName || '-'}`, `*Partner DOB:* ${dmy(pDob)}`, `*Partner time:* ${pTob || 'Not known'}`, `*Partner place:* ${pPlace}`] : []),
+      `*Price:* ${method === 'aani' ? aedPrice : method === 'upi' ? PRICES.INR[effTier] : price}`,
       `*Payment:* ${paid}${payRef.trim() ? ` · Ref ${payRef.trim()}` : ''}`,
       `*Consent:* ${consentLine(consentAt || acceptedAt)}`,
       `*Notice before payment:* read and accepted on the website (${acceptedAt})`,
@@ -328,6 +345,25 @@ export default function FreeChartPage() {
                 <div><label style={label} htmlFor="fc_type">Reading</label><select id="fc_type" style={input} value={rtype} onChange={e => setRtype(e.target.value)}>{TYPES.map(t => <option key={t}>{t}</option>)}</select></div>
                 <div><label style={label} htmlFor="fc_lang">Language</label><select id="fc_lang" style={input} value={lang} onChange={e => setLang(e.target.value)}>{LANGS.map(t => <option key={t}>{t}</option>)}</select></div>
               </div>
+              {timing && (
+                <div style={{ border: '1px solid var(--line)', padding: '16px', marginBottom: '16px', background: 'var(--cream-2)' }}>
+                  <p style={{ ...small, marginTop: 0 }}>{rtype === 'Car numerology' ? 'Your numbers, the plate numbers you are choosing between, good colours and, if you give dates, the best days to take delivery.' : 'The NAKSH369 engine checks every day in your range for weekday, nakshatra, tithi, Rahu Kaal and your own Tara bala, and lists the best windows. Up to 90 days.'} {PRICES[cur].spark}, written by the NAKSH369 AI system. A muhurat is a traditional aid for choosing a time, not a promise of any result.</p>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: '12px' }}>
+                    <div><label style={label} htmlFor="fc_from">{rtype === 'Muhurat: interview' ? 'Interview date (or first possible date)' : rtype === 'Car numerology' ? 'Delivery from (optional)' : 'From'}</label><input id="fc_from" type="date" style={input} value={from} onChange={e => setFrom(e.target.value)} /></div>
+                    <div><label style={label} htmlFor="fc_to">{rtype === 'Muhurat: interview' ? 'Last possible date' : rtype === 'Car numerology' ? 'Delivery to (optional)' : 'To'}</label><input id="fc_to" type="date" style={input} value={to} onChange={e => setTo(e.target.value)} /></div>
+                    <div><label style={label} htmlFor="fc_ev">{rtype === 'Muhurat: property' ? 'City of the registry office' : 'City where it happens'}</label><input id="fc_ev" style={input} value={eventPlace} onChange={e => setEventPlace(e.target.value)} placeholder="e.g. Dubai, UAE" /></div>
+                  </div>
+                  {rtype === 'Car numerology' && (<><label style={label} htmlFor="fc_plates">Plate numbers to check (optional, comma separated)</label><input id="fc_plates" style={input} value={plates} onChange={e => setPlates(e.target.value)} placeholder="e.g. Dubai T 55555, MH 02 AB 1234" /></>)}
+                  {rtype === 'Muhurat: marriage' && (
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: '12px', marginTop: '12px' }}>
+                      <div><label style={label} htmlFor="fc_pn">Partner&apos;s first name</label><input id="fc_pn" style={input} value={pName} onChange={e => setPName(e.target.value)} /></div>
+                      <div><label style={label} htmlFor="fc_pd">Partner&apos;s date of birth</label><input id="fc_pd" type="date" style={input} value={pDob} onChange={e => setPDob(e.target.value)} /></div>
+                      <div><label style={label} htmlFor="fc_pt">Partner&apos;s time of birth (if known)</label><input id="fc_pt" type="time" style={input} value={pTob} onChange={e => setPTob(e.target.value)} /></div>
+                      <div><label style={label} htmlFor="fc_pp">Partner&apos;s place of birth</label><input id="fc_pp" style={input} value={pPlace} onChange={e => setPPlace(e.target.value)} placeholder="City, country" /></div>
+                    </div>
+                  )}
+                </div>
+              )}
               <label style={label} htmlFor="fc_q">Your question (optional)</label>
               <textarea id="fc_q" rows={3} style={{ ...input, resize: 'vertical', marginBottom: '20px' }} value={question} onChange={e => setQuestion(e.target.value)} placeholder="Be specific: for example, should I take the job offer in Dubai this year?" />
 
@@ -349,8 +385,8 @@ export default function FreeChartPage() {
                   <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
                     <img src="/paytm-qr.jpg" alt="UPI payment QR code" style={{ width: '200px', maxWidth: '100%', border: '1px solid var(--line-soft)' }} />
                     <div style={{ flex: '1 1 220px', fontSize: '14px', lineHeight: 1.6, color: 'var(--warm-dark)' }}>
-                      <div style={label}>Pay {PRICES.INR[tier]} by UPI</div>
-                      Scan the code with any UPI app (GPay, PhonePe, Paytm, BHIM) and pay <strong>{PRICES.INR[tier]}</strong>.
+                      <div style={label}>Pay {PRICES.INR[effTier]} by UPI</div>
+                      Scan the code with any UPI app (GPay, PhonePe, Paytm, BHIM) and pay <strong>{PRICES.INR[effTier]}</strong>.
                     </div>
                   </div>
                 )}
@@ -370,7 +406,7 @@ export default function FreeChartPage() {
                   </div>
                 )}
               </div>
-              <a href={waHref} target="_blank" rel="noopener noreferrer" onClick={() => sendLead(tier === 'bp' ? 'blueprint' : tier)} style={{ ...btn, display: 'inline-block', textDecoration: 'none' }}>{method === 'none' ? 'Send my booking on WhatsApp →' : 'I’ve paid · send my booking on WhatsApp →'}</a>
+              <a href={waHref} target="_blank" rel="noopener noreferrer" onClick={() => sendLead(effTier === 'bp' ? 'blueprint' : effTier)} style={{ ...btn, display: 'inline-block', textDecoration: 'none' }}>{method === 'none' ? 'Send my booking on WhatsApp →' : 'I’ve paid · send my booking on WhatsApp →'}</a>
               </>)}
               <p style={{ ...small, marginTop: '12px' }}>Your booking opens in WhatsApp with your details filled in, ready for you to send. We confirm your payment and your reading time there. 7-day full refund assurance.</p>
             </section>

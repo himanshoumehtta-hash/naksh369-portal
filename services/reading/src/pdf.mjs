@@ -26,8 +26,9 @@ export async function readingPdf(o, r) {
   };
   newPage();
   y -= 60; write(r.title || `${o.tierName} reading`, bold, 24, INK, 10);
-  write(`Prepared for ${o.name} · Born ${o.dob}${o.tob ? ' at ' + o.tob : ''} · ${o.place}`, reg, 10, MUT, 4);
+  write(`Prepared for ${o.name} · Born ${o.dob}${o.tob ? ' at ' + o.tob : ''} · ${o.place}${o.eventPlace && o.eventPlace !== o.place ? ' · For ' + o.eventPlace : ''}`, reg, 10, MUT, 4);
   write('Written by the NAKSH369 AI system. Guidance for personal reflection, not a prediction.', reg, 10, MUT, 24);
+  if (r.table?.length) { write('Your dates and numbers (calculated)', bold, 14, INK, 4); for (const l of r.table) write(l, reg, 11, INK, 2); y -= 14; }
   for (const s of r.sections || []) { if (y < M + 80) newPage(); write(s.heading, bold, 14, INK, 4); write(s.body); }
   return Buffer.from(await doc.save());
 }

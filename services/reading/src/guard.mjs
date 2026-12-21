@@ -15,5 +15,9 @@ export function check(reading) {
   const problems = BANNED.filter(([re]) => re.test(text)).map(([, why]) => why);
   if (!/written by the NAKSH369 AI system/i.test(text)) problems.push('missing AI disclosure line');
   if (text.length < 400) problems.push('too short');
+  if (reading.allowedDates) {
+    const stray = (text.match(/\b\d{2}\/\d{2}\/\d{4}\b/g) || []).filter(d => !reading.allowedDates.includes(d));
+    if (stray.length) problems.push('dates not from the engine: ' + [...new Set(stray)].join(', '));
+  }
   return { ok: problems.length === 0, problems };
 }

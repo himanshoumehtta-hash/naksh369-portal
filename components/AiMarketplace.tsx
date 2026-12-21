@@ -7,6 +7,10 @@ const ITEMS: [string, string, string][] = [
   ['Palmistry hand scan', 'The main lines and shape of both hands.', 'Clear photos of both palms'],
   ['Face reading', 'Traditional face reading of your features, for reflection.', 'One clear front-facing photo'],
   ['Vastu floor plan', 'A Vastu look at your home or office layout, room by room.', 'A floor plan, with north marked'],
+  ['Car numerology', 'Your numbers, the plate numbers you are choosing between, colours and the best days to take delivery.', 'Birth date, plates, delivery dates'],
+  ['Property registration muhurat', 'The best windows to register or buy property, during office hours, in your date range.', 'Birth details, dates, city'],
+  ['Marriage muhurat', 'Wedding windows checked for both partners, to take to your family priest.', 'Both birth details, dates, city'],
+  ['Interview muhurat', 'The best hours on your interview day, or the best day in a range.', 'Birth details, dates, city'],
 ];
 
 export default function AiMarketplace({ price }: { price: string }) {
@@ -15,7 +19,7 @@ export default function AiMarketplace({ price }: { price: string }) {
       <div style={{ maxWidth: 'var(--max)', margin: '0 auto' }}>
         <h2 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(30px,4vw,52px)', lineHeight: 1.1, color: 'var(--teal-deep)', marginBottom: '12px' }}>The NAKSH369 AI marketplace</h2>
         <p style={{ fontFamily: 'var(--f-sans)', fontSize: '16px', lineHeight: 1.65, color: 'var(--warm-mid)', maxWidth: '680px', marginBottom: '28px' }}>
-          Six kinds of reading, written by the NAKSH369 AI system. Start with your free birth chart, pick the reading, and finish on WhatsApp: send what it asks for, pay by the link it sends, and your reading arrives there. No person reviews it and there is no call. From {price}.
+          Ten kinds of reading and timing report, written by the NAKSH369 AI system. Start with your free birth chart, pick the reading, and finish on WhatsApp: send what it asks for, pay by the link it sends, and your reading arrives there. No person reviews it and there is no call. From {price}.
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: '16px' }}>
           {ITEMS.map(([t, d, need]) => (

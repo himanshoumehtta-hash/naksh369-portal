@@ -4,6 +4,42 @@ import { computeChart, localToUtc, SIGNS, birthNumber, destinyNumber } from './j
 import { findPlace } from './places.mjs';
 import { TIERS } from './config.mjs';
 import { gemini } from './gcp.mjs';
+import { findWindows, moonOf, carNumerology, PURPOSES } from './muhurat.mjs';
+
+const TIMING_RULES = `Timing reports: the dates, times and numbers below were calculated by the NAKSH369 engine.
+- Use only those dates and times, written exactly as given (DD/MM/YYYY and 24-hour times). Never add, move or invent a date, time or number.
+- Explain each window in plain words: the weekday, nakshatra and tithi, and why they suit this purpose.
+- Say once that a muhurat is a traditional aid for choosing a time, not a promise of any result, and that practical matters (the registry office's hours, the venue, the employer, the car dealer, the law) come first.
+- For marriage, suggest the family also confirms the final time with their family priest or astrologer.
+- For a car: no advice on which car, loan, price or insurance to choose.`;
+
+/** Facts for timing products: computed windows and numbers, plus a table for the PDF. */
+export function timingFacts(o) {
+  const place = findPlace(o.eventPlace || o.place);
+  if (!place) return { error: 'place' };
+  const birthPlace = findPlace(o.place) || place;
+  const me = moonOf(o.dob, o.tob, birthPlace);
+  const lines = [], table = [];
+  const row = (w) => `${w.day}: ${w.from} to ${w.to} (${w.nakshatra}, ${w.tithi}; Rahu Kaal ${w.rahuKaal})`;
+  if (o.type === 'muhurat') {
+    const people = [me];
+    if (o.purpose === 'marriage' && o.partner) { const pp = findPlace(o.partner.place); if (!pp) return { error: 'place' }; people.push(moonOf(o.partner.dob, o.partner.tob, pp)); }
+    const res = findWindows(o.purpose, o.from, o.to, place, people, { max: 5 });
+    lines.push(`Purpose: ${res.purpose}. Place: ${place.name} (${place.tz}). Range searched: ${o.from.d}/${o.from.m}/${o.from.y} to ${o.to.d}/${o.to.m}/${o.to.y}.`,
+      `Birth nakshatra used for Tara bala: ${people.map(p => p.nakName).join(' and ')}.`,
+      res.windows.length ? 'Windows found, best first:\n' + res.windows.map((w, i) => `${i + 1}. ${w.date} ${row(w)}`).join('\n') : 'No window met every rule in this range.');
+    table.push(...res.windows.map((w, i) => `${i + 1}. ${row(w)}`));
+    return { facts: lines.join('\n'), table, found: res.windows.length };
+  }
+  const c = carNumerology(o, o.from && o.to ? place : null);
+  lines.push(`Buyer's birth number ${c.birthNumber}, destiny number ${c.destinyNumber}.`,
+    `Plate totals that suit the buyer: ${c.goodRoots.join(', ')}. Totals to avoid: ${c.avoidRoots.join(', ') || 'none'}.`,
+    `Colours that suit the buyer: ${c.colours.join(', ')}.`,
+    c.plates.length ? 'Plates checked: ' + c.plates.map(p => `${p.plate} totals ${p.root ?? '-'}, ${p.verdict}`).join('; ') : 'No plate numbers given: explain how to check one.',
+    c.delivery ? (c.delivery.windows.length ? 'Delivery windows, best first:\n' + c.delivery.windows.map((w, i) => `${i + 1}. ${w.date} ${row(w)}; date number ${w.dateNumber} (${w.dateVerdict})`).join('\n') : 'No delivery window met every rule in this range.') : 'No delivery dates asked for.');
+  table.push(...c.plates.map(p => `Plate ${p.plate}: total ${p.root ?? '-'}, ${p.verdict}`), ...(c.delivery?.windows || []).map((w, i) => `Delivery ${i + 1}. ${row(w)}`));
+  return { facts: lines.join('\n'), table, found: 1 };
+}
 
 const RULES = `You write NAKSH369 readings for Himanshou Mehtta's practice. You are an AI system, and the client has been told that.
 Voice: warm, plain, specific to this chart; short paragraphs; no fear, no flattery.
@@ -42,6 +78,15 @@ export function chartFacts(o) {
 }
 
 export async function writeReading(o, images = []) {
+  if (o.type === 'muhurat' || o.type === 'car') {
+    const tf = timingFacts(o);
+    if (tf.error) throw Object.assign(new Error('place not found'), { code: 'place' });
+    const what = o.type === 'car' ? 'a car numerology report: the buyer\'s numbers, the plates checked, colours, and the delivery windows' : `a muhurat report for ${PURPOSES[o.purpose].label.toLowerCase()}`;
+    const user = `Client first name: ${o.name.split(' ')[0]}\nWrite in: ${o.language}\nWrite ${what}, about 800 to 1,200 words.\n\nEngine results:\n${tf.facts}\n\nReturn JSON {"title":string,"sections":[{"heading":string,"body":string}]} with 4 to 6 sections. If no window was found, say so plainly and suggest a wider range.`;
+    const raw = await gemini(RULES + '\n' + TIMING_RULES, [{ text: user }], { json: true, maxTokens: 6144 });
+    const j = JSON.parse(raw);
+    return { title: j.title, sections: j.sections, table: tf.table, allowedDates: (tf.facts.match(/\d{2}\/\d{2}\/\d{4}/g) || []) };
+  }
   const cf = chartFacts(o);
   if (cf.error) throw Object.assign(new Error('place not found'), { code: 'place' });
   const t = TIERS[o.tier];
