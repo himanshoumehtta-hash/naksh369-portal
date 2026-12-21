@@ -221,15 +221,15 @@ export const HOME_HTML = `
             <div class="w-10 h-10 rounded-xl bg-ivorySoft border border-sand flex items-center justify-center text-goldDark mb-4">
               <i data-lucide="building-2" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">Founders &amp; Business Owners</h3>
-            <p class="text-sm text-muted leading-relaxed">Launch dates, contract signing windows, venture naming checks, leadership hires, and AI ops scaling.</p>
+            <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">Established Founders &amp; Business Owners</h3>
+            <p class="text-sm text-muted leading-relaxed">Running a business already: launch dates, contract signing windows, venture name checks, leadership hires, and scaling with AI.</p>
           </div>
           <div class="card-ivory rounded-2xl p-6">
             <div class="w-10 h-10 rounded-xl bg-ivorySoft border border-sand flex items-center justify-center text-goldDark mb-4">
               <i data-lucide="rocket" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">New Founders &amp; SMEs</h3>
-            <p class="text-sm text-muted leading-relaxed">Validating timing before committing capital, structuring a 3-year roadmap, and automating repetitive sales/admin.</p>
+            <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">First-Time Founders &amp; Small Businesses</h3>
+            <p class="text-sm text-muted leading-relaxed">Starting your first business: timing before you commit capital, a name check, a 3-year roadmap, and automating repetitive sales and admin.</p>
           </div>
           <div class="card-ivory rounded-2xl p-6">
             <div class="w-10 h-10 rounded-xl bg-ivorySoft border border-sand flex items-center justify-center text-goldDark mb-4">
