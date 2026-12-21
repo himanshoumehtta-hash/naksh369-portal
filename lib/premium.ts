@@ -94,7 +94,7 @@ export const PROOF: { q: string; who: string; r: string }[] = [
 export const ABOUT: string[] = [
   'Ten years building services businesses for global technology companies, leading major transformation deals for large banks',
   'President’s Club twice, and a Director who led a team of 30',
-  'Built his own business from zero to 500 people in 18 months',
+  'Founder of Annvika Process Outsourcing Private Limited, which he grew from zero to 500 people in 18 months, with ₹1 crore in revenue',
   'Eight years living and working in Singapore, serving Asia Pacific',
   'Second-year Jyotirvid student at Jyotisha Bharati, Bharatiya Vidya Bhavan, Mumbai',
   'AI for Future Leaders at the Indian School of Business; guest talks on AI at WeSchool, NMIMS and Somaiya',

@@ -1,0 +1,10 @@
+{
+  "name": "naksh369-reading-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "No-touch NAKSH369 readings: WhatsApp order, payment link, AI reading, delivery. Runs on Google Cloud Run.",
+  "scripts": { "start": "node src/server.mjs", "test": "node test/local-test.mjs" },
+  "dependencies": { "astronomy-engine": "^2.1.19", "pdf-lib": "^1.17.1" },
+  "engines": { "node": ">=20" }
+}
