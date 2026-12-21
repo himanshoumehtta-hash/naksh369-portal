@@ -4,6 +4,7 @@ module.exports = {
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './public/naksh-home.js',
   ],
   theme: {
     extend: {
@@ -14,7 +15,20 @@ module.exports = {
           800: '#1A1430',
           700: '#261D45',
         },
+        // Homepage palette (Gemini design, 21 Dec 2026)
+        obsidian: '#0D4A52',
+        charcoal: '#135B64',
+        slateDeep: '#1A6E78',
+        ivory: '#FDF8EF',
+        ivorySoft: '#F6EDE0',
+        sand: '#E4D5BC',
+        goldLight: '#F3C778',
+        goldDark: '#9A6E20',
+        sacredGold: '#C9A84C',
+        ink: '#0D3B42',
+        muted: '#3F6268',
         gold: {
+          DEFAULT: '#E07B2A',
           300: '#F0D080',
           400: '#E8C055',
           500: '#D4A820',

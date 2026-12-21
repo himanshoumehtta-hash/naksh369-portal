@@ -1,20 +1,29 @@
 import type { Metadata } from 'next';
-import './premium.css';
-import PremiumPage from '@/components/premium/PremiumPage';
+import Script from 'next/script';
+import './naksh-home.css';
+import { HOME_HTML } from '@/components/gemini/markup';
 import { premiumJsonLd } from '@/components/premium/jsonld';
 
 export const metadata: Metadata = {
-  title: 'NAKSH369 · Vedic astrology advisory for leaders and founders',
-  description: 'Himanshou Mehtta is a Vedic astrologer and numerologist who advises senior leaders, founders and families in Dubai, Singapore, Australia, London and the US on the timing of career and business decisions. Free 20-minute fit call.',
+  title: 'NAKSH369® · Vedic timing advisory, personal readings and AI automation',
+  description: 'Himanshou Mehtta is a Vedic astrologer in Dubai who advises executives, founders and families in Dubai, Singapore, Australia, London and the US on the timing of big decisions, and helps businesses with practical AI automation. Free 20-minute fit call.',
   alternates: { canonical: '/', languages: { en: '/', hi: '/hi', ar: '/ar', es: '/es', fr: '/fr', de: '/de' } },
-  openGraph: { title: 'NAKSH369 Private Advisory', description: 'Vedic astrology advice on decision timing for senior leaders, founders and families, online in your time zone.', url: 'https://www.naksh369.com/', siteName: 'NAKSH369', type: 'website' },
+  openGraph: { title: 'NAKSH369® · Know Your Moment®', description: 'Vedic timing advisory for leaders and founders, personal readings, and AI automation, from Dubai.', url: 'https://www.naksh369.com/', siteName: 'NAKSH369', type: 'website', images: ['/images/naksh-astrolabe.jpg'] },
 };
+
+/** Structured data for the business only: the FAQ shown on this page is drawn by script. */
+function homeJsonLd() {
+  const ld = premiumJsonLd() as unknown as { '@graph': { '@type': string }[] };
+  return { ...ld, '@graph': ld['@graph'].filter(n => n['@type'] !== 'FAQPage') };
+}
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(premiumJsonLd()) }} />
-      <PremiumPage />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()) }} />
+      <div className="gx antialiased" dangerouslySetInnerHTML={{ __html: HOME_HTML }} />
+      <Script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" strategy="afterInteractive" />
+      <Script src="/naksh-home.js" strategy="afterInteractive" />
     </>
   );
 }
