@@ -128,10 +128,11 @@ export default function PremiumPage({ market }: { market?: Market }) {
         <section className="pv-sec" id="who">
           <div className="pv-wrap">
             <h2>Who it is for</h2>
-            <p className="pv-intro">Three kinds of client come to Private Advisory. Each has a decision that is expensive to get wrong.</p>
-            <div className="pv-grid3">
+            <p className="pv-intro">Four kinds of client come to Private Advisory. Each has a decision that is expensive to get wrong.</p>
+            <div className="pv-grid2">
               <article className="pv-card"><h3>Executives at a crossroads</h3><p>VPs, MDs and CXOs weighing a new role, a relocation, a board seat or leaving corporate life.</p><p className="pv-start">Usually start with a Decision Review, then the 90-day programme.</p></article>
               <article className="pv-card"><h3>Founders and business owners</h3><p>Launch and signing dates, partner choice, a new venture’s name, and when to expand.</p><p className="pv-start">Usually start with a Venture Timing Blueprint.</p>{(!market || market.slug === 'dubai') && <p><a href="#formula">See the Purpose-Driven Formula for Dubai businesses</a></p>}</article>
+              <article className="pv-card"><h3>Small business owners and new founders</h3><p>Professionals leaving a job to start their own business, first-time founders, and owners going through a hard stretch: when to launch, what to call it, whether to expand, hold or change course, and who to partner with.</p><p className="pv-start">Usually start with a Decision Review, then the Venture Timing Blueprint.</p></article>
               <article className="pv-card"><h3>Couples and families</h3><p>Marriage, compatibility, parenting teenagers and big family moves, for Indian and NRI families abroad.</p><p className="pv-start">Usually start with a Couples Intensive.</p></article>
             </div>
             {market && (
@@ -283,7 +284,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
               <label htmlFor="fc_kind">The decision</label>
               <select id="fc_kind" name="kind" defaultValue="" required>
                 <option value="" disabled>Choose one</option>
-                {['A new role or a career move', 'Leaving corporate life or starting a venture', 'Timing a launch, signing or partnership', 'Choosing a business, brand or project name', 'A relocation', 'Marriage or a family decision', 'Parenting a teenager', 'Something else'].map(k => <option key={k}>{k}</option>)}
+                {['A new role or a career move', 'Leaving corporate life or starting a venture', 'Starting a small business', 'A hard stretch in my business', 'Timing a launch, signing or partnership', 'Choosing a business, brand or project name', 'A relocation', 'Marriage or a family decision', 'Parenting a teenager', 'Something else'].map(k => <option key={k}>{k}</option>)}
               </select>
               <label htmlFor="fc_offer">Option you are interested in</label>
               <select id="fc_offer" name="offer" defaultValue="Not sure yet">
