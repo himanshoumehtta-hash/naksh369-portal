@@ -22,7 +22,7 @@ export const DISCLAIMER: Record<DLang, { title: string; points: string[]; accept
       'This notice is governed by the laws of the United Arab Emirates as applied in Dubai, and the courts of Dubai have jurisdiction, except where the law of your country lets you bring a claim there.',
       'This notice is offered in several languages. If they differ, the English version applies.',
     ],
-    accept: 'I have read and accept this notice, and I agree to the use of my details as described.',
+    accept: 'I have read and accept this notice, the Legal Disclaimer, the Terms of Service and the Privacy Policy, and I agree to the use of my details as described.',
     needed: 'Please read and accept the notice before you pay.',
   },
   hi: {
@@ -41,7 +41,7 @@ export const DISCLAIMER: Record<DLang, { title: string; points: string[]; accept
       'यह सूचना संयुक्त अरब अमीरात के कानूनों के अनुसार, जैसे वे दुबई में लागू होते हैं, शासित है, और दुबई की अदालतों को अधिकार क्षेत्र है, सिवाय वहाँ जहाँ आपके देश का कानून आपको वहाँ दावा करने की अनुमति देता है।',
       'यह सूचना कई भाषाओं में दी गई है। किसी अंतर की स्थिति में अंग्रेज़ी संस्करण मान्य होगा।',
     ],
-    accept: 'मैंने यह सूचना पढ़ ली है, मैं इसे स्वीकार करता/करती हूँ, और ऊपर बताए अनुसार अपनी जानकारी के उपयोग से सहमत हूँ।',
+    accept: 'मैंने यह सूचना, कानूनी अस्वीकरण (Legal Disclaimer), सेवा की शर्तें (Terms of Service) और गोपनीयता नीति (Privacy Policy) पढ़ ली हैं, मैं इन्हें स्वीकार करता/करती हूँ, और ऊपर बताए अनुसार अपनी जानकारी के उपयोग से सहमत हूँ।',
     needed: 'भुगतान से पहले कृपया सूचना पढ़कर स्वीकार करें।',
   },
   ar: {
@@ -60,7 +60,7 @@ export const DISCLAIMER: Record<DLang, { title: string; points: string[]; accept
       'يخضع هذا الإشعار لقوانين دولة الإمارات العربية المتحدة كما تُطبَّق في دبي، وتختص محاكم دبي بالنظر في أي نزاع، إلا حيث يسمح لك قانون بلدك برفع دعوى هناك.',
       'هذا الإشعار متاح بعدة لغات. وفي حال وجود اختلاف، تُعتمد النسخة الإنجليزية.',
     ],
-    accept: 'قرأت هذا الإشعار وأوافق عليه، وأوافق على استخدام بياناتي كما هو موضح.',
+    accept: 'قرأت هذا الإشعار وإخلاء المسؤولية القانوني وشروط الخدمة وسياسة الخصوصية وأوافق عليها، وأوافق على استخدام بياناتي كما هو موضح.',
     needed: 'يرجى قراءة الإشعار والموافقة عليه قبل الدفع.',
   },
   es: {
@@ -79,7 +79,7 @@ export const DISCLAIMER: Record<DLang, { title: string; points: string[]; accept
       'Este aviso se rige por las leyes de los Emiratos Árabes Unidos aplicadas en Dubái, y los tribunales de Dubái son competentes, salvo cuando la ley de tu país te permita presentar una reclamación allí.',
       'Este aviso se ofrece en varios idiomas. Si hay diferencias, prevalece la versión en inglés.',
     ],
-    accept: 'He leído y acepto este aviso, y acepto el uso de mis datos como se describe.',
+    accept: 'He leído y acepto este aviso, el Aviso legal, los Términos del servicio y la Política de privacidad, y acepto el uso de mis datos como se describe.',
     needed: 'Lee y acepta el aviso antes de pagar.',
   },
   fr: {
@@ -98,7 +98,7 @@ export const DISCLAIMER: Record<DLang, { title: string; points: string[]; accept
       'Cet avis est régi par les lois des Émirats arabes unis telles qu’appliquées à Dubaï, et les tribunaux de Dubaï sont compétents, sauf lorsque la loi de votre pays vous permet d’y introduire une réclamation.',
       'Cet avis est proposé en plusieurs langues. En cas de différence, la version anglaise prévaut.',
     ],
-    accept: 'J’ai lu et j’accepte cet avis, et j’accepte l’utilisation de mes données comme indiqué.',
+    accept: 'J’ai lu et j’accepte cet avis, l’Avertissement juridique, les Conditions d’utilisation et la Politique de confidentialité, et j’accepte l’utilisation de mes données comme indiqué.',
     needed: 'Veuillez lire et accepter l’avis avant de payer.',
   },
   de: {
@@ -117,10 +117,33 @@ export const DISCLAIMER: Record<DLang, { title: string; points: string[]; accept
       'Dieser Hinweis unterliegt dem Recht der Vereinigten Arabischen Emirate, wie es in Dubai angewendet wird, und zuständig sind die Gerichte in Dubai, außer soweit das Recht Ihres Landes Ihnen erlaubt, dort zu klagen.',
       'Dieser Hinweis wird in mehreren Sprachen angeboten. Bei Abweichungen gilt die englische Fassung.',
     ],
-    accept: 'Ich habe diesen Hinweis gelesen und akzeptiere ihn und stimme der beschriebenen Verwendung meiner Daten zu.',
+    accept: 'Ich habe diesen Hinweis, den rechtlichen Haftungsausschluss, die Nutzungsbedingungen und die Datenschutzerklärung gelesen und akzeptiere sie, und ich stimme der beschriebenen Verwendung meiner Daten zu.',
     needed: 'Bitte lesen und akzeptieren Sie den Hinweis vor dem Bezahlen.',
   },
 };
+
+/** Version of the policy pages a visitor accepts. Change it whenever the terms, privacy policy or disclaimer change. */
+export const CONSENT_VERSION = '21 Dec 2026';
+
+/** One line for WhatsApp messages and records: what was accepted, which version, and when. */
+export function consentLine(at: string) {
+  return `Legal disclaimer, terms and privacy policy (version ${CONSENT_VERSION}): read and accepted on naksh369.com at ${at}`;
+}
+
+export function nowUtc() { return new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'; }
+
+const READ_FULL: Record<DLang, string> = { en: 'Read in full:', hi: 'पूरा पढ़ें:', ar: 'اقرأ النص الكامل:', es: 'Texto completo:', fr: 'Texte complet :', de: 'Vollständiger Text:' };
+
+/** Links to the full policy pages (English, which governs). */
+export function PolicyLinks({ lang = 'en' }: { lang?: DLang }) {
+  const a = { color: 'var(--saff-deep)', textDecoration: 'underline', marginInlineEnd: '12px' } as const;
+  return (
+    <div style={{ fontFamily: 'var(--f-sans)', fontSize: '12px', color: 'var(--warm-mid)', marginTop: '8px' }}>
+      {READ_FULL[lang]}{' '}
+      <span dir="ltr"><a href="/disclaimer" target="_blank" rel="noopener" style={a}>Legal Disclaimer</a><a href="/terms" target="_blank" rel="noopener" style={a}>Terms of Service</a><a href="/privacy" target="_blank" rel="noopener" style={a}>Privacy Policy</a></span>
+    </div>
+  );
+}
 
 const box: React.CSSProperties = { border: '1px solid var(--saffron)', background: 'var(--saff-soft)', padding: '16px 18px', margin: '0 0 16px' };
 
@@ -139,6 +162,7 @@ export default function PaymentDisclaimer({ lang = 'en', checked, onChange, id =
           <span>{d.accept}</span>
         </label>
       )}
+      <PolicyLinks lang={lang} />
     </div>
   );
 }

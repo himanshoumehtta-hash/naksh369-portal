@@ -42,12 +42,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, message: 'Password must contain both letters and numbers' }, { status: 400 });
     }
 
+    // Consent to the Legal Disclaimer, Terms of Service and Privacy Policy is required
+    if (body.consent !== true) {
+      return NextResponse.json({ success: false, message: 'Please accept the Legal Disclaimer, Terms of Service and Privacy Policy' }, { status: 400 });
+    }
+    const consentVersion = sanitizeString(String(body.consentVersion || '')).slice(0, 40);
+    const consentAt = new Date().toISOString();
+
     // Create auth user
     const { data: { user }, error: authError } = await supabaseAdmin.auth.admin.createUser({
       email,
       password,
       email_confirm: true,
-      user_metadata: { first_name: firstName },
+      user_metadata: { first_name: firstName, consent_version: consentVersion, consent_accepted_at: consentAt },
     });
 
     if (authError || !user) {

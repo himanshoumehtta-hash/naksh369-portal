@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/lib/currency';
 import { LANGS } from '@/lib/i18n';
-import PaymentDisclaimer, { DISCLAIMER } from '@/components/PaymentDisclaimer';
+import PaymentDisclaimer, { DISCLAIMER, consentLine, nowUtc } from '@/components/PaymentDisclaimer';
 import LegalLinks from '@/components/LegalLinks';
 
 export default function HomePage() {
@@ -97,7 +97,7 @@ export default function HomePage() {
     if (!askOk) { alert(DISCLAIMER.en.needed); return; }
     const [y, m, d] = dob.split('-');
     const labels: Record<string, string> = { career: 'Career', business: 'Business', money: 'Money', marriage: 'Marriage', family: 'Family', health: 'Health', travel: 'Travel', education: 'Education', spiritual: 'Spiritual' };
-    const msg = `*NAKSH369 · Ask · ${P.ask}*\n\n*Name:* ${name}\n*DOB:* ${d}/${m}/${y}\n*Time:* ${tob}\n*Place:* ${pob}\n*Area:* ${labels[area]}\n\n*Question:*\n${q}\n\n*Notice before payment:* read and accepted on the website (${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC)\n\nPlease share payment link.\n\n— naksh369.com`;
+    const msg = `*NAKSH369 · Ask · ${P.ask}*\n\n*Name:* ${name}\n*DOB:* ${d}/${m}/${y}\n*Time:* ${tob}\n*Place:* ${pob}\n*Area:* ${labels[area]}\n\n*Question:*\n${q}\n\n*Consent:* ${consentLine(nowUtc())}\n\nPlease share payment link.\n\n— naksh369.com`;
     window.open(`https://wa.me/918355904017?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
@@ -530,7 +530,7 @@ export default function HomePage() {
               <textarea id="ak_q" rows={3} style={{width:'100%',padding:'11px 13px',fontFamily:'var(--f-sans)',fontSize:'14px',color:'var(--warm-dark)',background:'var(--cream-2)',border:'1px solid var(--line-soft)',marginBottom:'8px',display:'block',outline:'none',resize:'none'}} placeholder="Be specific."/>
               <span style={{fontFamily:'var(--f-sans)',fontSize:'10px',fontStyle:'italic',color:'var(--warm-muted)',marginBottom:'14px',display:'block'}}>We don't predict death timing, third-party behaviour, or election outcomes.</span>
               <PaymentDisclaimer id="ak_disclaimer" checked={askOk} onChange={setAskOk} />
-              <button onClick={submitAsk} style={{width:'100%',padding:'14px',background:'linear-gradient(135deg,var(--saffron),var(--saff-deep))',color:'var(--cream)',border:'none',fontFamily:'var(--f-caps)',fontSize:'11px',fontWeight:500,letterSpacing:'2.5px',cursor:'pointer',boxShadow:'0 4px 18px rgba(184,93,16,0.3)'}}>SEND VIA WHATSAPP →</button>
+              <button onClick={submitAsk} disabled={!askOk} style={{opacity:askOk?1:0.45,width:'100%',padding:'14px',background:'linear-gradient(135deg,var(--saffron),var(--saff-deep))',color:'var(--cream)',border:'none',fontFamily:'var(--f-caps)',fontSize:'11px',fontWeight:500,letterSpacing:'2.5px',cursor:askOk?'pointer':'not-allowed',boxShadow:'0 4px 18px rgba(184,93,16,0.3)'}}>SEND VIA WHATSAPP →</button>
               <p style={{textAlign:'center',marginTop:'10px',fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'12px',color:'var(--warm-muted)',lineHeight:1.5}}>Opens in WhatsApp. Payment in chat. Answer within 2 hours.</p>
             </div>
           </div>

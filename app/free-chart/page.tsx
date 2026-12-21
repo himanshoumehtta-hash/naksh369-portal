@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/lib/currency';
-import PaymentDisclaimer from '@/components/PaymentDisclaimer';
+import PaymentDisclaimer, { consentLine, nowUtc, CONSENT_VERSION } from '@/components/PaymentDisclaimer';
+import ConsentCheck from '@/components/ConsentCheck';
 import LegalLinks from '@/components/LegalLinks';
 import { computeChart, localToUtc, SIGNS, SIGNS_HI, SIGN_LORDS, birthNumber, destinyNumber, type Chart } from '@/lib/jyotish';
 
@@ -103,6 +104,7 @@ export default function FreeChartPage() {
   const [options, setOptions] = useState<Place[]>([]);
   const [phone, setPhone] = useState('');
   const [consent, setConsent] = useState(false);
+  const [consentAt, setConsentAt] = useState('');
   const [err, setErr] = useState('');
   const [chart, setChart] = useState<Chart | null>(null);
 
@@ -133,7 +135,7 @@ export default function FreeChartPage() {
     if (!LEAD_WEBHOOK || !consent) return;
     fetch(LEAD_WEBHOOK, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, whatsapp: phone, country: CUR_COUNTRY[cur], topic: rtype, dob, tob: noTime ? '' : tob, pob: place ? `${place.name}, ${countryName(place.cc)}` : placeText, consent: true, offer, language: lang.split(' ')[0] }),
+      body: JSON.stringify({ name, whatsapp: phone, country: CUR_COUNTRY[cur], topic: rtype, dob, tob: noTime ? '' : tob, pob: place ? `${place.name}, ${countryName(place.cc)}` : placeText, consent: true, consent_version: CONSENT_VERSION, consent_at: consentAt, offer, language: lang.split(' ')[0] }),
     }).catch(() => {});
   }
 
@@ -145,7 +147,7 @@ export default function FreeChartPage() {
     if (!place) return setErr('Please choose your place of birth from the list. If your town isn’t there, choose the nearest city.');
     const digits = phone.replace(/[^0-9]/g, '');
     if (!phone.trim().startsWith('+') || digits.length < 8 || digits.length > 15) return setErr('Please enter your mobile number with the country code, for example +971 50 123 4567.');
-    if (!consent) return setErr('Please tick the consent box so we can use your details for your reading.');
+    if (!consent) return setErr('Please tick the box to accept the Legal Disclaimer, Terms of Service and Privacy Policy.');
     const [y, m, d] = dob.split('-').map(Number);
     const [hh, mm] = noTime ? [12, 0] : tob.split(':').map(Number);
     if (y < 1900 || y > new Date().getFullYear()) return setErr('Please check the year of birth.');
@@ -178,6 +180,7 @@ export default function FreeChartPage() {
       `*Language:* ${lang}`,
       `*Price:* ${method === 'aani' ? aedPrice : method === 'upi' ? PRICES.INR[tier] : price}`,
       `*Payment:* ${paid}${payRef.trim() ? ` · Ref ${payRef.trim()}` : ''}`,
+      `*Consent:* ${consentLine(consentAt || acceptedAt)}`,
       `*Notice before payment:* read and accepted on the website (${acceptedAt})`,
       '', question.trim() ? `*Question:*\n${question.trim()}` : '',
       '', `Free chart: ${chart.lagna ? `Lagna ${SIGNS[chart.lagna.sign]}, ` : ''}Moon ${SIGNS[chart.moon.sign]}, ${chart.nakshatra.name} pada ${chart.nakshatra.pada}`,
@@ -231,17 +234,14 @@ export default function FreeChartPage() {
           <label style={label} htmlFor="fc_phone">Mobile number (WhatsApp)</label>
           <input id="fc_phone" type="tel" style={{ ...input, marginBottom: '16px' }} value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" placeholder="+971 50 123 4567" />
 
-          <label style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '13px', lineHeight: 1.55, color: 'var(--warm-dark)', marginBottom: '10px' }}>
-            <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} style={{ marginTop: '3px' }} />
-            <span>I agree that NAKSH369, a brand of Mehtta Nova FZCO, may use my birth details and mobile number to prepare my reading and to contact me about it on WhatsApp.</span>
-          </label>
+          <ConsentCheck id="fc_consent" checked={consent} onChange={v => { setConsent(v); setConsentAt(v ? nowUtc() : ''); }} />
           <p style={{ ...small, marginBottom: '18px' }}>
             <strong>How your details are used.</strong> Your free chart is worked out on your own device. {LEAD_WEBHOOK
               ? 'When you tick the box above and press the button, your name, birth details and mobile number are saved in NAKSH369’s private client records.'
-              : 'NAKSH369 receives your details only if you send a booking on WhatsApp.'} They are used only to prepare your reading and contact you about it, and are never sold or shared. To have them deleted, message us on WhatsApp at +91 83559 04017. See also our <Link href="/#privacy" style={{ color: 'var(--gold-deep)' }}>privacy note</Link>.
+              : 'NAKSH369 receives your details only if you send a booking on WhatsApp.'} They are used only to prepare your reading and contact you about it, and are never sold or shared. To have them deleted, message us on WhatsApp at +91 83559 04017. See also our <Link href="/privacy" style={{ color: 'var(--gold-deep)' }}>Privacy Policy</Link>.
           </p>
           {err && <p role="alert" style={{ fontSize: '13px', color: 'var(--saff-deep)', marginBottom: '12px' }}>{err}</p>}
-          <button type="submit" style={btn}>Show my free chart →</button>
+          <button type="submit" disabled={!consent} style={{ ...btn, opacity: consent ? 1 : 0.45, cursor: consent ? 'pointer' : 'not-allowed' }}>Show my free chart →</button>
         </form>
 
         {/* ── Step 2: result ── */}

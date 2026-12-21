@@ -3,10 +3,9 @@ import { useEffect, useState } from 'react';
 import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/lib/currency';
 import { LANGS, type Lang } from '@/lib/i18n';
 import { DICTS } from '@/lib/dicts';
-import PaymentDisclaimer, { type DLang } from '@/components/PaymentDisclaimer';
+import PaymentDisclaimer, { type DLang, consentLine, nowUtc } from '@/components/PaymentDisclaimer';
 import LegalLinks from '@/components/LegalLinks';
 
-const WA = 'https://wa.me/918355904017?text=MOMENT';
 const SOCIAL: [string, string][] = [
   ['https://instagram.com/naksh3692026', 'Instagram @naksh3692026'],
   ['https://instagram.com/hims_mehta', 'Instagram @hims_mehta'],
@@ -19,6 +18,9 @@ const SOCIAL: [string, string][] = [
 export default function LocalHome({ lang }: { lang: Lang }) {
   const t = DICTS[lang];
   const [cur, setCur] = useState<Cur>(t.defaultCur as Cur);
+  const [ok, setOk] = useState(false);
+  const [okAt, setOkAt] = useState('');
+  const waHref = `https://wa.me/918355904017?text=${encodeURIComponent(`MOMENT\n${consentLine(okAt)}`)}`;
   useEffect(() => { setCur(detectCurrency()); }, []);
   const P = PRICES[cur];
   const fill = (s: string) => s.replace('{ask}', P.ask);
@@ -45,7 +47,7 @@ export default function LocalHome({ lang }: { lang: Lang }) {
         <div lang="en" style={{ fontFamily: 'var(--f-display)', fontStyle: 'italic', color: 'var(--gold-deep)', marginBottom: '10px' }}>Know Your Moment.®</div>
         <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(30px,5vw,54px)', lineHeight: 1.2, color: 'var(--teal-deep)', margin: '0 0 18px' }}>{t.h1}</h1>
         <p style={{ fontSize: '17px', lineHeight: 1.8, maxWidth: '680px', margin: '0 auto 26px' }}>{t.intro}</p>
-        <a href={WA} style={{ display: 'inline-block', background: 'var(--teal-deep)', color: 'var(--cream)', padding: '13px 26px', textDecoration: 'none', fontSize: '15px' }}>{t.cta}</a>
+        <a href={ok ? waHref : '#consent'} style={{ display: 'inline-block', background: 'var(--teal-deep)', color: 'var(--cream)', padding: '13px 26px', textDecoration: 'none', fontSize: '15px' }}>{t.cta}</a>
       </section>
 
       <div style={band}><section style={sec}>
@@ -71,7 +73,8 @@ export default function LocalHome({ lang }: { lang: Lang }) {
           {t.steps.map(([a, b]) => <li key={a}><strong style={{ color: 'var(--teal-deep)' }}>{fill(a)}:</strong> {b}</li>)}
         </ol>
         <p style={{ marginTop: '18px', fontSize: '15px' }}>{t.refund}</p>
-        <div style={{ marginTop: '22px' }}><PaymentDisclaimer lang={lang as DLang} /></div>
+        <div id="consent" style={{ marginTop: '22px', scrollMarginTop: '20px' }}><PaymentDisclaimer id="lh_consent" lang={lang as DLang} checked={ok} onChange={v => { setOk(v); setOkAt(v ? nowUtc() : ''); }} /></div>
+        <a href={ok ? waHref : undefined} aria-disabled={!ok} style={{ display: 'inline-block', background: 'var(--teal-deep)', color: 'var(--cream)', padding: '13px 26px', textDecoration: 'none', fontSize: '15px', opacity: ok ? 1 : 0.45, pointerEvents: ok ? 'auto' : 'none' }}>{t.cta}</a>
       </section>
 
       <div style={band}><section style={sec}>

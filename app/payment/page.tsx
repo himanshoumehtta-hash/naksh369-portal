@@ -3,7 +3,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import PaymentDisclaimer from '@/components/PaymentDisclaimer';
+import PaymentDisclaimer, { CONSENT_VERSION } from '@/components/PaymentDisclaimer';
 import LegalLinks from '@/components/LegalLinks';
 import { PRICES } from '@/lib/currency';
 
@@ -34,7 +34,7 @@ function PaymentContent() {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ readingId, name }),
+        body: JSON.stringify({ readingId, name, consent: accepted, consentVersion: CONSENT_VERSION }),
       });
       setSubmitted(true);
     } catch (err) {

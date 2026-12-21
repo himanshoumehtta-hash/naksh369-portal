@@ -4,21 +4,25 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import ConsentCheck from '@/components/ConsentCheck';
+import { CONSENT_VERSION } from '@/components/PaymentDisclaimer';
 
 export default function SignupPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [form, setForm] = useState({ firstName: '', email: '', password: '', whatsappNumber: '' });
+  const [consent, setConsent] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!consent) { setError('Please tick the box to accept the Legal Disclaimer, Terms of Service and Privacy Policy.'); return; }
     setLoading(true); setError('');
     try {
       const res = await fetch('/api/auth/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, consent: true, consentVersion: CONSENT_VERSION }),
       });
       const data = await res.json();
       if (!data.success) { setError(data.message || 'Signup failed'); return; }
@@ -75,7 +79,8 @@ export default function SignupPage() {
 
               {error && <div className="naksh-error">{error}</div>}
 
-              <button type="submit" disabled={loading} className="btn-naksh btn-saffron btn-full">
+              <ConsentCheck id="su_consent" checked={consent} onChange={setConsent} />
+              <button type="submit" disabled={loading || !consent} style={{ opacity: consent ? 1 : 0.45 }} className="btn-naksh btn-saffron btn-full">
                 {loading ? 'Creating Account...' : 'Create Account →'}
               </button>
             </form>

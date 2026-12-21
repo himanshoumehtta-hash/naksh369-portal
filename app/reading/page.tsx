@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import ConsentCheck from '@/components/ConsentCheck';
+import { CONSENT_VERSION } from '@/components/PaymentDisclaimer';
 
 export default function ReadingPage() {
   const router = useRouter();
@@ -11,6 +13,7 @@ export default function ReadingPage() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<any>(null);
+  const [consent, setConsent] = useState(false);
   const [form, setForm] = useState({ firstName: '', dob: '', birthTime: '', birthPlace: '', gender: '', questions: '', readingType: 'blueprint' });
 
   useEffect(() => {
@@ -23,12 +26,13 @@ export default function ReadingPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!consent) { setError('Please tick the box to accept the Legal Disclaimer, Terms of Service and Privacy Policy.'); return; }
     setLoading(true); setError('');
     try {
       const res = await fetch('/api/readings/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, consent: true, consentVersion: CONSENT_VERSION }),
       });
       const data = await res.json();
       if (!data.success) { setError(data.message || 'Submission failed'); return; }
@@ -113,7 +117,8 @@ export default function ReadingPage() {
 
               {error && <div className="naksh-error">{error}</div>}
 
-              <button type="submit" disabled={loading} className="btn-naksh btn-saffron btn-full">
+              <ConsentCheck id="rd_consent" checked={consent} onChange={setConsent} />
+              <button type="submit" disabled={loading || !consent} style={{ opacity: consent ? 1 : 0.45 }} className="btn-naksh btn-saffron btn-full">
                 {loading ? 'Submitting...' : 'Submit for Reading →'}
               </button>
               <p style={{ textAlign: 'center', fontFamily: 'var(--f-display)', fontStyle: 'italic', fontSize: '12px', color: 'var(--warm-muted)', marginTop: '12px', lineHeight: 1.5 }}>
