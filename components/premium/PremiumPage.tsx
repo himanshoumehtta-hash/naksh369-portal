@@ -121,7 +121,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
           <div className="pv-wrap pv-grid3">
             <div><h2 className="pv-h3">What he is</h2><p>A Vedic astrologer and numerologist, using the KP system, who works one to one.</p></div>
             <div><h2 className="pv-h3">What he brings</h2><p>Years of leading enterprise teams, so every reading ends in options you can act on.</p></div>
-            <div><h2 className="pv-h3">What he is not</h2><p>Not a life coach, therapist, healer or financial adviser.</p></div>
+            <div><h2 className="pv-h3">What he is not</h2><p>Not a doctor, life coach, therapist, healer or financial adviser.</p></div>
           </div>
         </section>
 
@@ -149,7 +149,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
         <section className="pv-sec pv-formula" id="formula">
           <div className="pv-wrap">
             <h2>The Purpose-Driven Formula for Dubai businesses</h2>
-            <p className="pv-intro">For owners and founders in four of Dubai’s busiest trades. Three steps turn a big business move into dates and actions you can plan around.</p>
+            <p className="pv-intro">For owners and founders in five of Dubai’s busiest trades. Three steps turn a big business move into dates and actions you can plan around.</p>
             <ol className="pv-formula-steps">
               {FORMULA.map(([t, d], i) => <li key={t}><span className="pv-n">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
             </ol>
@@ -158,6 +158,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
                 <article key={g.name} className="pv-card">
                   <h3>{g.name}</h3>
                   <ul>{g.decisions.map(d => <li key={d}>{d}</li>)}</ul>
+                  <p><strong>How he helps:</strong> {g.how}</p>
                   <p className="pv-start">Usually start with a {g.start}.</p>
                 </article>
               ))}
@@ -284,7 +285,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
               <label htmlFor="fc_kind">The decision</label>
               <select id="fc_kind" name="kind" defaultValue="" required>
                 <option value="" disabled>Choose one</option>
-                {['A new role or a career move', 'Leaving corporate life or starting a venture', 'Starting a small business', 'A hard stretch in my business', 'Timing a launch, signing or partnership', 'Choosing a business, brand or project name', 'A relocation', 'Marriage or a family decision', 'Parenting a teenager', 'Something else'].map(k => <option key={k}>{k}</option>)}
+                {['A new role or a career move', 'Leaving corporate life or starting a venture', 'Starting a small business', 'A hard stretch in my business', 'Timing a launch, signing or partnership', 'Choosing a business, brand or project name', 'Opening or growing a restaurant', 'A relocation', 'Marriage or a family decision', 'Parenting a teenager', 'Something else'].map(k => <option key={k}>{k}</option>)}
               </select>
               <label htmlFor="fc_offer">Option you are interested in</label>
               <select id="fc_offer" name="offer" defaultValue="Not sure yet">

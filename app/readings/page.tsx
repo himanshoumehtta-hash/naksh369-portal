@@ -41,7 +41,7 @@ export default function ReadingsPage() {
     if (q.length < 15) { alert('Please write a more specific question (15+ chars).'); return; }
     if (!askOk) { alert(DISCLAIMER.en.needed); return; }
     const [y, m, d] = dob.split('-');
-    const labels: Record<string, string> = { career: 'Career', business: 'Business', money: 'Money', marriage: 'Marriage', family: 'Family', health: 'Health', travel: 'Travel', education: 'Education', spiritual: 'Spiritual' };
+    const labels: Record<string, string> = { career: 'Career', business: 'Business', money: 'Money', marriage: 'Marriage', family: 'Family', health: 'Wellbeing (not medical)', travel: 'Travel', education: 'Education', spiritual: 'Spiritual' };
     const msg = `*NAKSH369 · Ask · ${P.ask}*\n\n*Name:* ${name}\n*DOB:* ${d}/${m}/${y}\n*Time:* ${tob}\n*Place:* ${pob}\n*Area:* ${labels[area]}\n\n*Question:*\n${q}\n\n*Consent:* ${consentLine(nowUtc())}\n\nPlease share payment link.\n\n— naksh369.com`;
     window.open(`https://wa.me/918355904017?text=${encodeURIComponent(msg)}`, '_blank');
   }
@@ -403,7 +403,7 @@ export default function ReadingsPage() {
               <input type="text" id="ak_pob" style={{width:'100%',padding:'11px 13px',fontFamily:'var(--f-sans)',fontSize:'14px',color:'var(--warm-dark)',background:'var(--cream-2)',border:'1px solid var(--line-soft)',marginBottom:'14px',display:'block',outline:'none'}} placeholder="City, Country"/>
               <label style={{fontFamily:'var(--f-sans)',fontSize:'9px',fontWeight:500,letterSpacing:'2px',textTransform:'uppercase',color:'var(--warm-mid)',display:'block',marginBottom:'6px'}} htmlFor="ak_area">Area</label>
               <select id="ak_area" style={{width:'100%',padding:'11px 13px',fontFamily:'var(--f-sans)',fontSize:'14px',color:'var(--warm-dark)',background:'var(--cream-2)',border:'1px solid var(--line-soft)',marginBottom:'14px',display:'block',outline:'none'}}>
-                {['career','business','money','marriage','family','health','travel','education','spiritual'].map(v=><option key={v} value={v}>{v.charAt(0).toUpperCase()+v.slice(1)}</option>)}
+                {['career','business','money','marriage','family','health','travel','education','spiritual'].map(v=><option key={v} value={v}>{v==='health'?'Wellbeing (not medical)':v.charAt(0).toUpperCase()+v.slice(1)}</option>)}
               </select>
               <label style={{fontFamily:'var(--f-sans)',fontSize:'9px',fontWeight:500,letterSpacing:'2px',textTransform:'uppercase',color:'var(--warm-mid)',display:'block',marginBottom:'6px'}} htmlFor="ak_q">Your Question</label>
               <textarea id="ak_q" rows={3} style={{width:'100%',padding:'11px 13px',fontFamily:'var(--f-sans)',fontSize:'14px',color:'var(--warm-dark)',background:'var(--cream-2)',border:'1px solid var(--line-soft)',marginBottom:'8px',display:'block',outline:'none',resize:'none'}} placeholder="Be specific."/>
@@ -445,7 +445,7 @@ export default function ReadingsPage() {
             <div style={{fontFamily:'var(--f-caps)',fontSize:'10px',letterSpacing:'2px',color:'var(--gold-deep)',marginBottom:'8px'}}>PRIVACY · DPDP 2023</div>
             <p style={{fontFamily:'var(--f-sans)',fontSize:'12px',color:'var(--warm-mid)',lineHeight:1.6}}>Your birth details are used solely to prepare your reading. Data is encrypted, never sold or shared. Stored under DPDP Act 2023 (India). For data deletion: WhatsApp +91 83559 04017. <a href="/privacy" style={{color:'var(--teal-deep)'}}>Read our full Privacy Policy</a>.</p>
           </div>
-          <p style={{marginTop:'18px',fontFamily:'var(--f-sans)',fontSize:'11px',color:'var(--warm-muted)',lineHeight:1.6}}>NAKSH369 readings are for spiritual guidance and personal reflection only. Not professional financial, medical, legal, or investment advice.</p>
+          <p style={{marginTop:'18px',fontFamily:'var(--f-sans)',fontSize:'11px',color:'var(--warm-muted)',lineHeight:1.6}}>NAKSH369 readings are for spiritual guidance and personal reflection only. Not professional financial, medical, legal, or investment advice. Himanshou is not a doctor. For any health concern, please see a qualified doctor.</p>
         </div>
       </section>
 
