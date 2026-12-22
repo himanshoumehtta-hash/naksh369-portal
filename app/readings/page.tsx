@@ -494,7 +494,7 @@ export default function ReadingsPage() {
                 {[['https://wa.me/918355904017','WhatsApp · +91 83559 04017'],['https://instagram.com/naksh3692026','Instagram · @naksh3692026'],['https://instagram.com/hims_mehta','Instagram · @hims_mehta'],['https://www.facebook.com/share/1GmnRFiq7t/','Facebook · NAKSH369'],['https://www.youtube.com/@HimanshouMehtta-y5r','YouTube · @HimanshouMehtta-y5r'],['https://www.linkedin.com/in/himanshou-m-165b7a5','LinkedIn · Himanshou Mehtta'],['https://x.com/himanshouMehtta','X · @himanshouMehtta']].map(([href,label])=>(
                   <li key={label} style={{marginBottom:'8px'}}><a href={href} style={{fontFamily:'var(--f-sans)',fontSize:'12px',color:'rgba(253,248,239,0.65)',textDecoration:'none'}}>{label}</a></li>
                 ))}
-                <li style={{marginBottom:'8px',fontFamily:'var(--f-sans)',fontSize:'12px',color:'rgba(253,248,239,0.65)'}}>Dubai · Mumbai · Available Worldwide</li>
+                <li style={{marginBottom:'8px',fontFamily:'var(--f-sans)',fontSize:'12px',color:'rgba(253,248,239,0.65)'}}>Dubai · Available Worldwide</li>
               </ul>
             </div>
           </div>
