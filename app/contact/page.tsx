@@ -15,7 +15,6 @@ const sections: Section[] = [
       'Free zone: IFZA (International Free Zone Authority), Dubai',
       'Address: Premises 92937-001, IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, United Arab Emirates',
       'Trade Licence No.: 92937',
-      'Licensed activities: Natural Science Research; Innovation and AI Research and Consultancy; Cyber Risk Management',
     ] },
   ] },
   { h: 'How to reach us', body: [

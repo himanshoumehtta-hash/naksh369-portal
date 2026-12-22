@@ -172,6 +172,27 @@ export const HOME_HTML = `
       </div>
     </section>
 
+    <!-- Free tools -->
+    <section class="bg-charcoal border-b border-gold/15 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-xs uppercase tracking-[0.2em] text-goldLight font-semibold mb-4">Start free</div>
+        <div class="grid md:grid-cols-2 gap-5">
+          <a href="/discovery" class="block rounded-2xl p-6 border border-gold/40 bg-obsidian hover:border-gold transition">
+            <div class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">Free · 5 minutes</div>
+            <h3 class="font-editorial text-2xl font-semibold text-ivory mt-1">MOMENT Discovery</h3>
+            <p class="text-sm text-ivorySoft mt-2 leading-relaxed">Score your Mindset, Objectives, Market, Execution, Navigation and Technology, and get three actions for this week. No birth details needed.</p>
+            <span class="inline-block mt-4 text-xs font-semibold text-gold">Take the Discovery →</span>
+          </a>
+          <a href="/free-chart" class="block rounded-2xl p-6 border border-white/10 bg-obsidian hover:border-gold transition">
+            <div class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">Free · instant</div>
+            <h3 class="font-editorial text-2xl font-semibold text-ivory mt-1">Free Vedic birth chart</h3>
+            <p class="text-sm text-ivorySoft mt-2 leading-relaxed">Your Lagna, Moon sign, nakshatra, current dasha and numerology numbers, calculated in seconds from your date, time and place of birth.</p>
+            <span class="inline-block mt-4 text-xs font-semibold text-gold">Make my free chart →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Stat Proof Bar -->
     <section class="bg-charcoal border-b border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
@@ -430,7 +451,7 @@ export const HOME_HTML = `
           <div class="lg:col-span-7 space-y-5">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-gold/30 text-xs text-goldLight">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
-              IFZA Licensed: Innovation &amp; AI Research and Consultancy · Trade Licence #92937
+              Mehtta Nova FZCO · IFZA, Dubai · Trade Licence #92937
             </div>
             <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-ivory leading-[1.08]">
               AI Automation Use Cases: <span class="gold-gradient-text italic">How NAKSH369 Creates Measurable Value</span>
@@ -751,9 +772,6 @@ export const HOME_HTML = `
           </div>
           <p class="text-xs leading-relaxed text-ivorySoft/80">
             Operated by <strong class="text-ivory">Mehtta Nova FZCO</strong> (IFZA — International Free Zone Authority, Dubai). Premises 92937-001, IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, UAE. Trade Licence No. <strong class="text-ivory">92937</strong>.
-          </p>
-          <p class="text-[11px] text-ivorySoft/70">
-            Licensed Activities: Natural Science Research · Innovation and AI Research and Consultancy · Cyber Risk Management.
           </p>
         </div>
 

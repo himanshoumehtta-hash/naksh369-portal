@@ -301,8 +301,8 @@
       },
       { q: 'Who runs NAKSH369?', a: 'NAKSH369 is a brand of Mehtta Nova FZCO, a company licensed in the International Free Zone Authority (IFZA), Dubai, under licence 92937. Himanshou Mehtta founded it.' },
       {
-        q: 'How do Vedic Timing Advisory and AI Automation work together?',
-        a: 'Timing advisory helps you decide what to do and when. AI automation—offered under Mehtta Nova FZCO’s IFZA Innovation & AI Consultancy licence (#92937)—builds the WhatsApp, CRM, and reporting workflows that help your team execute consistently.'
+        q: 'How do Vedic timing and growth strategy work together?',
+        a: 'Timing advisory helps you decide what to do and when. On the growth side, Himanshou builds your sales and AI strategy with you and hand-holds while you and your team put it in place.'
       },
       { q: 'Can you help restaurant and café owners?', a: 'Yes. Himanshou reads the owner’s chart for opening, relaunch and second-branch windows and checks the restaurant or concept name with numerology. Separately, Mehtta Nova FZCO can set up WhatsApp reservations, reminders and review requests. A reading does not replace licensing, food-safety or financial advice, and no result is guaranteed.' },
       {
@@ -342,7 +342,7 @@
           },
           {
             heading: 'Human-in-the-Loop Governance & Client Responsibility',
-            body: 'AI workflows, WhatsApp concierges, and drafting co-pilots designed under Mehtta Nova FZCO’s Innovation and AI Research and Consultancy licence are decision-support tools. Clients retain full responsibility for reviewing AI-generated outputs, ensuring lawful customer opt-ins under the telemarketing and privacy rules that apply to them, and preventing automated systems from making unverified legal, medical, or financial commitments.'
+            body: 'AI workflows, WhatsApp concierges, and drafting co-pilots recommended by Mehtta Nova FZCO are decision-support tools. Clients retain full responsibility for reviewing AI-generated outputs, ensuring lawful customer opt-ins under the telemarketing and privacy rules that apply to them, and preventing automated systems from making unverified legal, medical, or financial commitments.'
           },
           {
             heading: 'Third-Party Platforms & Cyber Risk Scope',

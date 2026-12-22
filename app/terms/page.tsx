@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 const sections: Section[] = [
   { h: 'Who we are', body: [
     'NAKSH369® is a brand of Mehtta Nova FZCO, a company registered in IFZA Free Zone, Dubai, with its address at Premises 92937-001, IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, United Arab Emirates, Trade Licence No. 92937 ("we", "us", "the Company").',
-    'Mehtta Nova FZCO’s licensed activities are Natural Science Research, Innovation and AI Research and Consultancy, and Cyber Risk Management.',
     'When you buy a reading or consultation on naksh369.com, on WhatsApp or through any of our social media accounts, your contract is with Mehtta Nova FZCO and not with any individual.',
   ] },
   { h: 'Agreeing to these terms', body: [
