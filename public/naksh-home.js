@@ -54,14 +54,15 @@
       {
         id: 'decision-review',
         badge: 'Start Here',
-        title: 'Strategy Session',
+        title: 'Free Fit Inquiry',
         usdBase: 205,
+        free: true,
         unit: '90 minutes',
         featured: false,
         bullets: [
-          'One 90-minute live video session',
+          'One 90-minute live video conversation',
           'A written plan the same day, with dates and three next steps',
-          'Fee credited if you join the 90-day programme within 7 days'
+          'No fee: the struck price is what this session is worth'
         ]
       },
       {
@@ -460,6 +461,8 @@
       const grid = document.getElementById('advisoryOffersGrid');
       grid.innerHTML = ADVISORY_OFFERS.map(offer => {
         const cur = state.currency === 'INR' ? 'USD' : state.currency; const ex = OFFER_EXACT[offer.id]; const priceStr = (offer.prefix || '') + (ex ? CURRENCIES[cur].symbol + ex[cur].toLocaleString('en-US') : formatMoney(offer.usdBase, offer.id === 'decision-review'));
+        const priceHtml = offer.free ? `<span class="line-through opacity-60 text-2xl mr-2">${priceStr}</span>Free` : priceStr;
+        const bookLabel = offer.free ? `${offer.title} (free, valued at ${priceStr})` : `${offer.title} (${priceStr})`;
         const subPrice = offer.monthlyUsd ? `or ${CURRENCIES[cur].symbol + OFFER_EXACT['timing-blueprint'][cur].toLocaleString('en-US')} / mo` : offer.unit;
         const borderClass = offer.featured ? 'border-gold shadow-xl shadow-gold/10 bg-charcoal' : 'border-white/10 bg-charcoal/75';
         return `
@@ -471,14 +474,14 @@
               </div>
               <h3 class="font-editorial text-2xl font-semibold text-ivory">${offer.title}</h3>
               <div class="mt-3 flex items-baseline gap-2">
-                <span class="font-editorial text-3xl sm:text-4xl font-semibold text-goldLight">${priceStr}</span>
+                <span class="font-editorial text-3xl sm:text-4xl font-semibold text-goldLight">${priceHtml}</span>
                 <span class="text-xs text-ivorySoft/80">${subPrice}</span>
               </div>
               <ul class="mt-5 space-y-2.5 text-xs text-ivorySoft">
                 ${offer.bullets.map(b => `<li class="flex items-start gap-2"><span class="text-gold mt-0.5">•</span><span>${b}</span></li>`).join('')}
               </ul>
             </div>
-            <button type="button" data-open-booking="${offer.title} (${priceStr})" class="mt-6 w-full py-2.5 rounded-full text-xs font-semibold transition ${offer.featured ? 'bg-gold hover:bg-goldDark text-ivory' : 'bg-obsidian hover:bg-gold hover:text-ivory text-ivory border border-gold/40'}">
+            <button type="button" data-open-booking="${bookLabel}" class="mt-6 w-full py-2.5 rounded-full text-xs font-semibold transition ${offer.featured ? 'bg-gold hover:bg-goldDark text-ivory' : 'bg-obsidian hover:bg-gold hover:text-ivory text-ivory border border-gold/40'}">
               Discuss on Free 20-Min Fit Call
             </button>
           </div>

@@ -15,6 +15,15 @@ const SOCIAL: [string, string][] = [
   ['https://x.com/himanshouMehtta', 'X @himanshouMehtta'],
 ];
 
+
+const VM: Record<string, { vt: string; v: string; mt: string; m: string }> = {
+  ar: { vt: 'رؤيتنا', v: 'لا ينبغي لأحد أن يواجه قراراً مصيرياً وحده. أن تصبح NAKSH369 المرشد الأكثر ثقة في العالم للّحظات الفاصلة في الحياة، بالجمع بين حكمة الهند القديمة والاستراتيجية الحديثة.', mt: 'رسالتنا', m: 'نساعد المهنيين والقادة ورواد الأعمال الطموحين على اتخاذ قراراتهم المصيرية بوضوح وهدوء، من خلال الجمع بين الحكمة الفيدية واستراتيجيات الأعمال المجرَّبة والذكاء الاصطناعي العملي، ونحافظ على هذه الحكمة ونعلّمها للأجيال القادمة.' },
+  es: { vt: 'Visión', v: 'Nadie debería enfrentar solo una decisión decisiva. Que NAKSH369 sea la guía más confiable del mundo para los momentos decisivos de la vida, uniendo la sabiduría ancestral de la India con la estrategia moderna.', mt: 'Misión', m: 'Ayudamos a profesionales, líderes y fundadores ambiciosos a tomar sus decisiones clave con claridad y calma, uniendo la sabiduría védica, una estrategia empresarial probada y la IA práctica, y preservamos y enseñamos esa sabiduría para la próxima generación.' },
+  fr: { vt: 'Vision', v: 'Personne ne devrait affronter seul une décision déterminante. Faire de NAKSH369 le guide le plus fiable au monde pour les moments décisifs de la vie, en alliant la sagesse ancestrale de l’Inde et la stratégie moderne.', mt: 'Mission', m: 'Nous aidons les professionnels, les dirigeants et les fondateurs ambitieux à prendre leurs décisions déterminantes avec clarté et sérénité, en alliant la sagesse védique, une stratégie d’entreprise éprouvée et une IA pratique, et nous préservons et transmettons cette sagesse à la prochaine génération.' },
+  de: { vt: 'Vision', v: 'Niemand sollte eine entscheidende Weichenstellung allein treffen müssen. NAKSH369 soll der vertrauenswürdigste Begleiter der Welt für die entscheidenden Momente des Lebens werden und Indiens alte Weisheit mit moderner Strategie verbinden.', mt: 'Mission', m: 'Wir helfen ambitionierten Fachleuten, Führungskräften und Gründern, ihre entscheidenden Entscheidungen mit Klarheit und Ruhe zu treffen, indem wir vedische Weisheit, bewährte Geschäftsstrategie und praktische KI verbinden, und wir bewahren und vermitteln dieses Wissen für die nächste Generation.' },
+  hi: { vt: 'विज़न', v: 'किसी को भी अपने जीवन का निर्णायक फ़ैसला अकेले नहीं लेना चाहिए। NAKSH369 जीवन के निर्णायक पलों के लिए दुनिया का सबसे भरोसेमंद मार्गदर्शक बने, जो भारत के प्राचीन ज्ञान को आधुनिक रणनीति से जोड़ता है।', mt: 'मिशन', m: 'हम महत्वाकांक्षी प्रोफ़ेशनल्स, लीडर्स और फ़ाउंडर्स को स्पष्टता और शांति के साथ अपने निर्णायक फ़ैसले लेने में मदद करते हैं, वैदिक ज्ञान, आज़माई हुई बिज़नेस रणनीति और व्यावहारिक AI को जोड़कर, और हम इस ज्ञान को अगली पीढ़ी के लिए संजोते और सिखाते हैं।' },
+};
+
 export default function LocalHome({ lang }: { lang: Lang }) {
   const t = DICTS[lang];
   const [cur, setCur] = useState<Cur>(t.defaultCur as Cur);
@@ -49,6 +58,13 @@ export default function LocalHome({ lang }: { lang: Lang }) {
         <p style={{ fontSize: '17px', lineHeight: 1.8, maxWidth: '680px', margin: '0 auto 26px' }}>{t.intro}</p>
         <a href={ok ? waHref : '#consent'} style={{ display: 'inline-block', background: 'var(--teal-deep)', color: 'var(--cream)', padding: '13px 26px', textDecoration: 'none', fontSize: '15px' }}>{t.cta}</a>
       </section>
+
+      {VM[lang] && (
+        <section style={{ ...sec, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: '16px', paddingTop: 0 }}>
+          <div style={{ borderInlineStart: '3px solid var(--gold-deep)', padding: '4px 16px' }}><h2 style={{ ...h2, fontSize: '22px' }}>{VM[lang].vt}</h2><p style={{ fontSize: '15px', lineHeight: 1.8, margin: 0 }}>{VM[lang].v}</p></div>
+          <div style={{ borderInlineStart: '3px solid var(--gold-deep)', padding: '4px 16px' }}><h2 style={{ ...h2, fontSize: '22px' }}>{VM[lang].mt}</h2><p style={{ fontSize: '15px', lineHeight: 1.8, margin: 0 }}>{VM[lang].m}</p></div>
+        </section>
+      )}
 
       <div style={band}><section style={sec}>
         <h2 style={h2}>{t.offersTitle}</h2>

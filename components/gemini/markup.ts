@@ -309,10 +309,10 @@ export const HOME_HTML = `
             <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ivory">
               Structured engagements with written clarity.
             </h2>
-            <p class="text-sm text-ivorySoft mt-3 max-w-2xl leading-relaxed">Start with a <strong class="text-ivory">Strategy Session, AED 750</strong> for 90 minutes. If you join the <strong class="text-ivory">90-Day Mentoring Programme, AED 7,500</strong> for 12 weekly sessions, within 7 days, the session fee is credited.</p>
+            <p class="text-sm text-ivorySoft mt-3 max-w-2xl leading-relaxed">Start with a <strong class="text-ivory">free fit inquiry</strong> (<span class="line-through opacity-70">AED 750</span> free), a 90-minute strategy conversation with a written plan. Then, if it fits, the <strong class="text-ivory">90-Day Mentoring Programme, AED 7,500</strong> for 12 weekly sessions.</p>
           </div>
           <div class="text-xs text-ivorySoft/80 bg-charcoal border border-white/10 rounded-xl px-4 py-2.5">
-            Showing fees in <strong id="activeCurrencyLabel" class="text-goldLight">USD ($)</strong> · Regional Strategy Session rates set for AED, USD, GBP, SGD, AUD.
+            Showing fees in <strong id="activeCurrencyLabel" class="text-goldLight">USD ($)</strong> · Regional rates set for AED, USD, GBP, SGD, AUD.
           </div>
         </div>
 
@@ -385,6 +385,10 @@ export const HOME_HTML = `
                 <div class="card-ivory rounded-xl p-4"><div class="text-sm text-ink font-semibold">Vedic Wisdom</div><div class="text-xs text-muted mt-1 leading-relaxed">Astrology, mythology, karma, Indian philosophy</div></div>
                 <div class="card-ivory rounded-xl p-4"><div class="text-sm text-ink font-semibold">AI &amp; Business Growth</div><div class="text-xs text-muted mt-1 leading-relaxed">AI automation, sales transformation, productivity, business strategy</div></div>
               </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3 pt-2">
+              <div class="rounded-xl p-4 border-l-4 border-l-goldDark bg-ivorySoft"><div class="text-xs uppercase tracking-wider text-goldDark font-semibold">Vision</div><p class="text-sm text-ink mt-1 leading-relaxed">No one should face a defining decision alone. NAKSH369 becomes the world’s most trusted guide for life’s defining moments, joining India’s ancient wisdom with modern strategy.</p></div>
+              <div class="rounded-xl p-4 border-l-4 border-l-goldDark bg-ivorySoft"><div class="text-xs uppercase tracking-wider text-goldDark font-semibold">Mission</div><p class="text-sm text-ink mt-1 leading-relaxed">We help ambitious professionals, leaders and founders make their defining decisions with clarity and calm, by joining Vedic wisdom, proven business strategy and practical AI, and we preserve and teach that wisdom for the next generation.</p></div>
             </div>
           </div>
 
