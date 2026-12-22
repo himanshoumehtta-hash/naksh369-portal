@@ -123,7 +123,7 @@ export const HOME_HTML = `
             </h1>
 
             <p id="heroSubhead" class="text-base sm:text-lg text-ivorySoft leading-relaxed max-w-2xl">
-              Led by Himanshou Mehtta, a Life &amp; Growth Strategist in Dubai, NAKSH369® pairs KP Vedic astrology and numerology in plain business language with a practical growth strategy, so executives and founders know <strong class="text-ivory font-medium">when to act</strong>, with Himanshou alongside to <strong class="text-ivory font-medium">hand-hold the follow-through</strong>. He strategises and guides; you and your team carry it out.
+              Led by Himanshou Mehtta, a Life &amp; Growth Strategist in Dubai, NAKSH369® pairs KP Vedic astrology and numerology in plain business language with a practical growth strategy, so executives and founders know <strong class="text-ivory font-medium">when to act</strong>, with Himanshou alongside to <strong class="text-ivory font-medium">hand-hold the follow-through</strong>. He strategises and hand-holds. You lead the change.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -202,7 +202,7 @@ export const HOME_HTML = `
         <div class="max-w-3xl mb-12">
           <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">Who We Advise</div>
           <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink leading-tight">
-            Clear timing perspective for high-stakes decisions — zero mysticism.
+            Clear timing perspective for high-stakes decisions, in plain language.
           </h2>
           <p class="text-muted mt-3 text-base leading-relaxed">
             Every engagement translates your birth chart (KP Vedic system + numerology) into structured reflection on timing, risk windows, and next steps—backed by written notes and optional AI reminders.
@@ -288,6 +288,7 @@ export const HOME_HTML = `
             <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ivory">
               Structured engagements with written clarity.
             </h2>
+            <p class="text-sm text-ivorySoft mt-3 max-w-2xl leading-relaxed">Start with a <strong class="text-ivory">Strategy Session, AED 750</strong> for 90 minutes. If you join the <strong class="text-ivory">90-Day Mentoring Programme, AED 7,500</strong> for 12 weekly sessions, within 7 days, the session fee is credited.</p>
           </div>
           <div class="text-xs text-ivorySoft/80 bg-charcoal border border-white/10 rounded-xl px-4 py-2.5">
             Showing fees in <strong id="activeCurrencyLabel" class="text-goldLight">USD ($)</strong> · Regional Strategy Session rates set for AED, USD, GBP, SGD, AUD.

@@ -86,7 +86,7 @@
         featured: false,
         bullets: [
           '12 weekly one-to-one sessions over 90 days',
-          'Himanshou builds the strategy with you and hand-holds you through it; you and your team carry it out',
+          'Himanshou strategises and hand-holds. You lead the change.',
           'Timing windows & WhatsApp check-ins between sessions'
         ]
       },
