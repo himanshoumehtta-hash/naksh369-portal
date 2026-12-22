@@ -616,7 +616,7 @@ export const HOME_HTML = `
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl space-y-5">
           <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-gold/30 text-xs text-goldLight">
-            <span>Personal Blueprint Platform</span>
+            <span>Life &amp; Growth Strategy with Himanshou Mehtta</span>
             <span class="text-white/30">·</span>
             <span>7-Day Refund Policy</span>
             <span class="text-white/30">·</span>

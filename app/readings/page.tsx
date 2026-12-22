@@ -181,8 +181,9 @@ export default function ReadingsPage() {
         <div style={{maxWidth:'var(--max)',margin:'0 auto',position:'relative',zIndex:2}}>
           <div className="reveal" style={{display:'inline-flex',alignItems:'center',gap:'10px',background:'var(--saff-soft)',border:'1px solid var(--gold)',padding:'7px 16px',borderRadius:'100px',marginBottom:'24px'}}>
             <span style={{width:'6px',height:'6px',borderRadius:'50%',background:'var(--saffron)',display:'inline-block'}}/>
-            <span style={{fontFamily:'var(--f-sans)',fontSize:'10px',fontWeight:500,letterSpacing:'2px',textTransform:'uppercase',color:'var(--saff-deep)'}}>Personal Blueprint Platform · Not Another Astrology App</span>
+            <span style={{fontFamily:'var(--f-sans)',fontSize:'10px',fontWeight:500,letterSpacing:'2px',textTransform:'uppercase',color:'var(--saff-deep)'}}>NAKSH369® · Life & Growth Strategy with Himanshou Mehtta</span>
           </div>
+          <p className="reveal" style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'clamp(16px,1.8vw,20px)',color:'var(--gold-deep)',margin:'0 0 18px'}}>Ancient Wisdom. Modern Strategy.</p>
           <h1 className="reveal" style={{fontFamily:'var(--f-display)',fontWeight:300,fontSize:'clamp(48px,7vw,100px)',lineHeight:0.96,letterSpacing:'-0.02em',color:'var(--teal-deep)',marginBottom:'24px',maxWidth:'780px'}}>
             <span style={{fontStyle:'italic',color:'var(--saff-deep)'}}>Know</span>
             <span style={{display:'block',background:'linear-gradient(135deg,var(--gold-deep),var(--saffron))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>Your Moment.®</span>
@@ -199,7 +200,7 @@ export default function ReadingsPage() {
             </a>
           </div>
           <div className="reveal" style={{display:'flex',gap:'clamp(12px,2vw,24px)',flexWrap:'wrap'}}>
-            {['Verified Charts','Activation Framework™','7-Day Refund','Mumbai · Worldwide'].map(t=>(
+            {['Verified Charts','Activation Framework™','7-Day Refund','Dubai · Worldwide'].map(t=>(
               <span key={t} style={{display:'inline-flex',alignItems:'center',gap:'6px',fontFamily:'var(--f-sans)',fontSize:'10px',fontWeight:500,letterSpacing:'1.5px',textTransform:'uppercase',color:'var(--warm-muted)'}}>
                 <span style={{color:'var(--gold)',fontSize:'8px'}}>✦</span>{t}
               </span>
@@ -248,7 +249,7 @@ export default function ReadingsPage() {
               <h3 style={{fontFamily:'var(--f-display)',fontWeight:300,fontSize:'clamp(24px,3vw,38px)',lineHeight:1.1,color:'var(--teal-deep)'}}>The Activation <em style={{fontStyle:'italic',color:'var(--saff-deep)'}}>Stack™</em></h3>
             </div>
             <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'16px'}}>
-              {[['Stabilisation Stack','MANTRA + BREATH + COLOUR','For steadier daily routines and a calmer start to the day.'],['Acceleration Stack','GEMSTONE + TIMING + COLOUR','For career moves, money decisions, business launches.'],['Karmic Release Stack','SEVA + FASTING + MANTRA','For delays, stuck patterns, repeated blockages.']].map(([name,formula,purpose])=>(
+              {[['Stabilisation Stack','MANTRA + BREATH + COLOUR','For calm and focus: steadier daily routines and a calmer start to the day.'],['Acceleration Stack','GEMSTONE + TIMING + COLOUR','For career moves, money decisions, business launches.'],['Karmic Release Stack','SEVA + FASTING + MANTRA','For delays, stuck patterns, repeated blockages.']].map(([name,formula,purpose])=>(
                 <div key={name} className="reveal" style={{background:'linear-gradient(180deg,var(--cream) 0%,var(--gold-pale) 100%)',border:'1px solid var(--gold)',padding:'24px 22px',position:'relative'}}>
                   <div style={{position:'absolute',top:0,left:0,right:0,height:'3px',background:'linear-gradient(90deg,var(--saffron),var(--gold))'}}/>
                   <div style={{fontFamily:'var(--f-display)',fontSize:'22px',fontWeight:500,color:'var(--teal-deep)',marginBottom:'6px'}}>{name}</div>
@@ -465,7 +466,7 @@ export default function ReadingsPage() {
             <div>
               <div style={{fontFamily:'var(--f-caps)',fontSize:'24px',fontWeight:600,letterSpacing:'2px',marginBottom:'4px',color:'var(--gold-pale)'}}>NAKSH<span style={{color:'var(--gold)'}}>369</span>®</div>
               <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'14px',color:'rgba(253,248,239,0.7)',marginBottom:'12px'}}>Know Your Moment.®</div>
-              <div style={{fontFamily:'var(--f-sans)',fontSize:'12px',lineHeight:1.65,color:'rgba(253,248,239,0.55)',maxWidth:'280px'}}>Personal Blueprint Platform. Vedic intelligence, verified charts, NAKSH Activation Framework™. Dubai · Mumbai · Worldwide.</div>
+              <div style={{fontFamily:'var(--f-sans)',fontSize:'12px',lineHeight:1.65,color:'rgba(253,248,239,0.55)',maxWidth:'280px'}}>Life & Growth Strategy with Himanshou Mehtta. Ancient Wisdom. Modern Strategy. Dubai · Worldwide.</div>
               <div style={{fontFamily:'var(--f-sans)',fontSize:'11px',lineHeight:1.6,color:'rgba(253,248,239,0.55)',marginTop:'10px'}}>A brand of Mehtta Nova FZCO<br/>Premises 92937-001, IFZA Business Park, Building A1, Dubai Digital Park<br/>Dubai Silicon Oasis, Dubai, UAE<br/>Trade Licence No. 92937</div>
               <div style={{display:'flex',gap:'12px',alignItems:'center',flexWrap:'wrap',marginTop:'14px',fontFamily:'var(--f-sans)',fontSize:'10px',color:'rgba(253,248,239,0.55)',letterSpacing:'1px'}}>
                 <span>India · UPI</span><span>·</span><span>UAE · Mashreq QR</span>

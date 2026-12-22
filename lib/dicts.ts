@@ -40,6 +40,22 @@ export const DICTS: Record<Lang, Dict> = {
   "faqTitle": "أسئلة شائعة",
   "faq": [
    [
+    "من هو هيمانشو ميهتا، ولماذا أثق به في قرار كبير؟",
+    "هيمانشو هو Life & Growth Strategist. أمضى عقدًا في بناء أعمال الخدمات لشركات تقنية عالمية وقيادة صفقات تحوّل كبرى لبنوك كبيرة، ونال عضوية President’s Club مرتين، وقاد فريقًا من 30 شخصًا بصفته مديرًا. وبصفته مؤسسًا، نمّى شركته الخاصة من الصفر إلى 500 موظف خلال 18 شهرًا. عمل في لندن وسنغافورة والولايات المتحدة والهند، ويدير اليوم NAKSH369 من دبي."
+   ],
+   [
+    "مع من يعمل؟",
+    "مع المهنيين الكبار وقادة المبيعات والمديرين التنفيذيين والمؤسسين الذين يواجهون قرارًا مصيريًا، في بلدهم أو عبر الحدود: تغيير مسار مهني أو انتقال إلى الخارج، أو إطلاق أو توسّع، أو عرض كبير أو شراكة، أو كيفية النمو مع الحفاظ على الرفاه والسعادة في العمل."
+   ],
+   [
+    "هل سيقوم بالعمل نيابةً عني؟",
+    "لا، وهذا مقصود. هو يضع الاستراتيجية ويرافقك خطوة بخطوة، وأنت من يقود التغيير. يضع هيمانشو معك الخطة والتوقيت والخطوات التالية، ثم يبقى إلى جانبك بينما تنفّذها أنت وفريقك."
+   ],
+   [
+    "ماذا يحدث في مكالمة التعارف المجانية لمدة 20 دقيقة؟",
+    "المكالمة مجانية، وقيمتها 750 درهمًا. تتحدث عن القرار الذي أمامك، ويتحقق هيمانشو بصدق مما إذا كانت NAKSH369 مناسبة لك، وتخرج بخطوة تالية واضحة، دون أي التزام. يخصّص هذه المكالمات لمن هم مستعدون للتصرف خلال الأيام التسعين القادمة."
+   ],
+   [
     "ما هي NAKSH369؟",
     "NAKSH369 ممارسة في التنجيم الفيدي وعلم الأرقام والتاروت وقراءة الكف، وهي علامة تجارية لشركة Mehtta Nova FZCO في دبي، أسسها هيمانشو ميهتا، ومتاحة حول العالم."
    ],
@@ -114,6 +130,22 @@ export const DICTS: Record<Lang, Dict> = {
   "refund": "Garantía de reembolso total de 7 días. El reembolso vuelve a tu método de pago original en 48 horas, sin preguntas.",
   "faqTitle": "Preguntas frecuentes",
   "faq": [
+   [
+    "¿Quién es Himanshou Mehtta y por qué confiarle una gran decisión?",
+    "Himanshou es Life & Growth Strategist. Pasó una década creando negocios de servicios para empresas tecnológicas globales y liderando grandes acuerdos de transformación para bancos importantes, logró el President’s Club dos veces y dirigió un equipo de 30 personas como Director. Como fundador, hizo crecer su propia empresa de cero a 500 personas en 18 meses. Ha trabajado en Londres, Singapur, Estados Unidos e India, y hoy dirige NAKSH369 desde Dubái."
+   ],
+   [
+    "¿Con quién trabaja?",
+    "Con profesionales sénior, líderes comerciales, directivos y fundadores ante una decisión decisiva, en su país o entre fronteras: un cambio de carrera o una mudanza al extranjero, un lanzamiento o una expansión, una gran propuesta o alianza, o cómo crecer cuidando el bienestar y la felicidad en el trabajo."
+   ],
+   [
+    "¿Hará el trabajo por mí?",
+    "No, y es a propósito. Él diseña la estrategia y te acompaña. Tú lideras el cambio. Himanshou define contigo el plan, el momento y los próximos pasos, y te acompaña mientras tú y tu equipo los ponéis en marcha."
+   ],
+   [
+    "¿Qué pasa en la llamada gratuita de 20 minutos?",
+    "La llamada es gratuita, valorada en AED 750. Hablas de la decisión que tienes delante, Himanshou comprueba con honestidad si NAKSH369 es lo adecuado para ti y te vas con un próximo paso claro, sin compromiso. Reserva estas llamadas para quienes están listos para actuar en los próximos 90 días."
+   ],
    [
     "¿Qué es NAKSH369?",
     "NAKSH369 es una práctica de astrología védica, numerología, tarot y quiromancia, marca de Mehtta Nova FZCO en Dubái, fundada por Himanshou Mehtta y disponible en todo el mundo."
@@ -190,6 +222,22 @@ export const DICTS: Record<Lang, Dict> = {
   "faqTitle": "Questions fréquentes",
   "faq": [
    [
+    "Qui est Himanshou Mehtta, et pourquoi lui confier une grande décision ?",
+    "Himanshou est Life & Growth Strategist. Il a passé dix ans à bâtir des activités de services pour des entreprises technologiques mondiales et à mener de grands contrats de transformation pour de grandes banques, a obtenu deux fois le President’s Club et a dirigé une équipe de 30 personnes en tant que Director. En tant que fondateur, il a fait passer sa propre entreprise de zéro à 500 personnes en 18 mois. Il a travaillé à Londres, Singapour, aux États-Unis et en Inde, et dirige aujourd’hui NAKSH369 depuis Dubaï."
+   ],
+   [
+    "Avec qui travaille-t-il ?",
+    "Avec des cadres dirigeants, des responsables commerciaux, des membres de direction et des fondateurs face à une décision déterminante, chez eux ou à l’international : un changement de carrière ou une expatriation, un lancement ou une expansion, une grande proposition ou un partenariat, ou comment grandir en préservant son bien-être et son bonheur au travail."
+   ],
+   [
+    "Va-t-il faire le travail à ma place ?",
+    "Non, et c’est voulu. Il définit la stratégie et vous accompagne. C’est vous qui menez le changement. Himanshou établit avec vous le plan, le bon moment et les prochaines étapes, puis reste à vos côtés pendant que vous et votre équipe les mettez en œuvre."
+   ],
+   [
+    "Que se passe-t-il lors de l’appel gratuit de 20 minutes ?",
+    "L’appel est gratuit, d’une valeur de 750 AED. Vous parlez de la décision qui vous attend, Himanshou vérifie honnêtement si NAKSH369 vous convient, et vous repartez avec une prochaine étape claire, sans engagement. Il réserve ces appels aux personnes prêtes à agir dans les 90 prochains jours."
+   ],
+   [
     "Qu’est-ce que NAKSH369 ?",
     "NAKSH369 est une pratique d’astrologie védique, de numérologie, de tarot et de chiromancie, marque de Mehtta Nova FZCO à Dubaï, fondée par Himanshou Mehtta et accessible dans le monde entier."
    ],
@@ -265,6 +313,22 @@ export const DICTS: Record<Lang, Dict> = {
   "faqTitle": "Häufige Fragen",
   "faq": [
    [
+    "Wer ist Himanshou Mehtta, und warum sollte ich ihm eine große Entscheidung anvertrauen?",
+    "Himanshou ist Life & Growth Strategist. Er hat zehn Jahre lang Servicegeschäfte für globale Technologieunternehmen aufgebaut und große Transformationsprojekte für Großbanken geleitet, zweimal den President’s Club erreicht und als Director ein Team von 30 Personen geführt. Als Gründer hat er sein eigenes Unternehmen in 18 Monaten von null auf 500 Mitarbeitende gebracht. Er hat in London, Singapur, den USA und Indien gearbeitet und führt NAKSH369 heute von Dubai aus."
+   ],
+   [
+    "Mit wem arbeitet er?",
+    "Mit erfahrenen Fach- und Führungskräften, Vertriebsleitern, Vorständen und Gründern, die vor einer prägenden Entscheidung stehen, im eigenen Land oder über Grenzen hinweg: ein Karrierewechsel oder ein Umzug ins Ausland, ein Start oder eine Expansion, ein großes Angebot oder eine Partnerschaft, oder wie man wächst und dabei Wohlbefinden und Freude an der Arbeit behält."
+   ],
+   [
+    "Erledigt er die Arbeit für mich?",
+    "Nein, und das ist Absicht. Er entwickelt die Strategie und begleitet Sie. Sie führen die Veränderung. Himanshou legt mit Ihnen den Plan, den richtigen Zeitpunkt und die nächsten Schritte fest und bleibt an Ihrer Seite, während Sie und Ihr Team sie umsetzen."
+   ],
+   [
+    "Was passiert im kostenlosen 20-Minuten-Gespräch?",
+    "Das Gespräch ist kostenlos, im Wert von 750 AED. Sie sprechen über die Entscheidung, die vor Ihnen liegt, Himanshou prüft ehrlich, ob NAKSH369 zu Ihnen passt, und Sie gehen mit einem klaren nächsten Schritt, ohne Verpflichtung. Er hält diese Gespräche für Menschen frei, die in den nächsten 90 Tagen handeln wollen."
+   ],
+   [
     "Was ist NAKSH369?",
     "NAKSH369 ist eine Praxis für vedische Astrologie, Numerologie, Tarot und Handlesen, eine Marke der Mehtta Nova FZCO in Dubai, gegründet von Himanshou Mehtta und weltweit verfügbar."
    ],
@@ -339,6 +403,22 @@ export const DICTS: Record<Lang, Dict> = {
   "refund": "7 दिन की पूरी रिफ़ंड गारंटी। 48 घंटे में आपके मूल भुगतान माध्यम पर पैसा वापस, बिना कोई सवाल।",
   "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
   "faq": [
+   [
+    "हिमांशु मेहता कौन हैं, और बड़े फ़ैसले के लिए उन पर भरोसा क्यों करें?",
+    "हिमांशु एक Life & Growth Strategist हैं। उन्होंने दस साल तक वैश्विक टेक्नोलॉजी कंपनियों के लिए सर्विसेज़ बिज़नेस खड़े किए और बड़े बैंकों के लिए बड़े ट्रांसफ़ॉर्मेशन डील्स का नेतृत्व किया, दो बार President’s Club में जगह पाई और Director के रूप में 30 लोगों की टीम संभाली। एक संस्थापक के रूप में उन्होंने अपनी कंपनी को 18 महीनों में शून्य से 500 लोगों तक पहुँचाया। उन्होंने लंदन, सिंगापुर, अमेरिका और भारत में काम किया है, और आज NAKSH369 को दुबई से चलाते हैं।"
+   ],
+   [
+    "वे किसके साथ काम करते हैं?",
+    "वरिष्ठ प्रोफ़ेशनल्स, सेल्स लीडर्स, CXO और संस्थापकों के साथ, जो अपने देश में या सीमाओं के पार किसी निर्णायक फ़ैसले के सामने हैं: करियर बदलना या विदेश जाना, लॉन्च या विस्तार, कोई बड़ी पिच या साझेदारी, या काम में ख़ुशहाली और सुकून बनाए रखते हुए आगे बढ़ना।"
+   ],
+   [
+    "क्या वे मेरा काम मेरे लिए करेंगे?",
+    "नहीं, और ऐसा जानबूझकर है। वे रणनीति बनाते हैं और हर कदम पर साथ रहते हैं। बदलाव का नेतृत्व आप करते हैं। हिमांशु आपके साथ योजना, सही समय और अगले कदम तय करते हैं, और जब आप और आपकी टीम उन्हें लागू करते हैं, तब आपके साथ रहते हैं।"
+   ],
+   [
+    "मुफ़्त 20 मिनट की फ़िट कॉल में क्या होता है?",
+    "कॉल मुफ़्त है, जिसकी क़ीमत AED 750 है। आप अपने सामने के फ़ैसले के बारे में बात करते हैं, हिमांशु ईमानदारी से देखते हैं कि NAKSH369 आपके लिए सही है या नहीं, और आपको बिना किसी बाध्यता के एक साफ़ अगला कदम मिलता है। ये कॉल उन लोगों के लिए हैं जो अगले 90 दिनों में कदम उठाने को तैयार हैं।"
+   ],
    [
     "NAKSH369 क्या है?",
     "NAKSH369 वैदिक ज्योतिष, अंकशास्त्र, टैरो और हस्तरेखा की प्रैक्टिस है, दुबई की Mehtta Nova FZCO का ब्रांड, जिसकी स्थापना हिमांशु मेहता ने की है और जो पूरी दुनिया में उपलब्ध है।"

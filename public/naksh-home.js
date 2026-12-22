@@ -269,9 +269,9 @@
     const ACTIVATION_STACKS = {
       stabilisation: {
         title: 'Stabilisation Stack',
-        subtitle: 'For high-stress transitions, uncertainty, or consolidating a foundation.',
+        subtitle: 'For calm and focus through a big transition, a time of uncertainty or building a foundation.',
         desc: 'Designed when your chart signals heightened volatility or heavy decision load. Focuses on grounding routines, risk containment, and calm reflection before committing capital or making irreversible moves.',
-        levers: ['Mantra: Daily grounding cadence', 'Yoga: Nervous-system reset', 'Colour: Stabilising workspace palette', 'AI Support: Weekly reflection check-in']
+        levers: ['Mantra: Daily grounding cadence', 'Yoga: A calm, focused daily reset', 'Colour: Stabilising workspace palette', 'AI Support: Weekly reflection check-in']
       },
       acceleration: {
         title: 'Acceleration Stack',
@@ -288,7 +288,15 @@
     };
 
         const FAQS = [
-      { q: 'Is Himanshou an astrologer, a mentor or a coach?', a: 'He is a Life & Growth Strategist and a student of Vedic astrology, not a coach. He reads your birth chart, using Vedic astrology and the KP system, and numerology, for the timing of a decision, then turns it into a practical plan from his years in corporate leadership, sales and AI. Sessions are not coaching, therapy, medical or financial advice. Himanshou is not a doctor, and a reading never replaces one.' },
+      { q: "Who is Himanshou Mehtta, and why trust him with a big decision?", a: "Himanshou is a Life & Growth Strategist. He spent a decade building services businesses for global technology companies and leading major transformation deals for large banks, earned President’s Club twice and led a 30-person team as a Director. As a founder, he grew his own company from zero to 500 people in 18 months. He has worked in London, Singapore, the USA and India, and now runs NAKSH369 from Dubai." },
+      { q: "Who does he work with?", a: "Senior professionals, sales leaders, CXOs and founders facing a defining decision, at home or across borders: a career move or a move abroad, a launch or an expansion, a big pitch or partnership, or how to grow while keeping your well-being and happiness at work." },
+      { q: "Is Himanshou an astrologer, a mentor or a coach?", a: "He brings you three things in one person that you would usually find in three: a proven business strategist, a calm lens from Vedic astrology, and hands-on know-how in technology and AI. He is a student of Vedic astrology, in his second year as a Jyotirvid student at Jyotisha Bharati, Bharatiya Vidya Bhavan, Mumbai. He is not a coach, a therapist or a doctor, and a reading never replaces one." },
+      { q: "Will he do the work for me?", a: "No, and that is by design. He strategises and hand-holds. You lead the change. Himanshou sets out the plan, the timing and the next steps with you, then stays beside you while you and your team carry them out, the way he has held big commitments together from the deal to the delivery." },
+      { q: "How do Vedic timing and growth strategy work together?", a: "Timing helps you see when to move. Strategy decides what to do and how. Himanshou reads your chart, using Vedic astrology, the KP system and numerology, for the windows ahead, then turns them into a practical plan drawn from his years in corporate leadership, sales, building a business and AI." },
+      { q: "Is NAKSH369® predicting my future?", a: "No. Every session is guidance for reflection, never a prediction, and no outcome is guaranteed. The chart frames the conversation, and the plan is written in plain language. Your decisions remain your own." },
+      { q: "Do I need to believe in astrology?", a: "No. The plan is in plain business language, so it is useful either way." },
+      { q: "What happens on the free 20-minute fit call?", a: "The call is free, valued at AED 750. You talk through the decision in front of you, Himanshou checks honestly whether NAKSH369 is the right fit, and you leave with a clear next step, with no obligation. He keeps these calls for people ready to act on a decision in the next 90 days. If it isn’t the right time, he will point you to the free MOMENT Discovery or a reading instead." },
+      { q: "What is the 90-Day Mentoring Programme?", a: "For one defining decision or change, Himanshou works beside you for 90 days: a plan in plain language, the timing for each step and his guidance while you put it in place. It is AED 7,500, and the scope and fee are confirmed in writing after the fit call, before anything is booked." },
       { q: 'I live outside India. Can I still book a session?', a: 'Yes. Every session is an online video call, so you can join from Dubai, Singapore, London, Sydney, the US or anywhere else. Himanshou has lived and worked in London, Singapore, the USA and India, and NAKSH369 is run from Dubai. Your written decision note comes the same day.' },
       { q: 'How do time zones work?', a: 'Tell us your city when you book, and we agree a session time that suits you. Your chart is calculated for your exact place of birth and its time zone, wherever in the world you were born.' },
       { q: 'How do I pay from outside India?', a: 'Prices show in USD, AED, GBP, EUR, SGD, AUD or INR. Today you can pay by the UAE QR code to Mehtta Nova FZCO in Dubai, or by UPI in India. Card payment for other countries is not open yet, so if neither works for you, message us on WhatsApp before you book.' },
@@ -296,20 +304,8 @@
         q: 'Which currencies and languages are supported?',
         a: 'Fees can be viewed in USD, AED, INR, GBP, EUR, SGD, and AUD. Live sessions are held in English or Hindi, with translation support available for Arabic, Spanish, French, and German.'
       },
-      {
-        q: 'Is NAKSH369® predicting my future?',
-        a: 'No. Every session is framed strictly as guidance for reflection, never a prediction. We use the KP Vedic astrology system and numerology to examine timing windows and risk patterns in plain business terms—all decisions remain yours.'
-      },
-      { q: 'Who runs NAKSH369?', a: 'NAKSH369 is a brand of Mehtta Nova FZCO, a company licensed in the International Free Zone Authority (IFZA), Dubai, under licence 92937. Himanshou Mehtta founded it.' },
-      {
-        q: 'How do Vedic timing and growth strategy work together?',
-        a: 'Timing advisory helps you decide what to do and when. On the growth side, Himanshou builds your sales and AI strategy with you and hand-holds while you and your team put it in place.'
-      },
       { q: 'Can you help restaurant and café owners?', a: 'Yes. Himanshou reads the owner’s chart for opening, relaunch and second-branch windows and checks the restaurant or concept name with numerology. Separately, Mehtta Nova FZCO can set up WhatsApp reservations, reminders and review requests. A reading does not replace licensing, food-safety or financial advice, and no result is guaranteed.' },
-      {
-        q: 'What happens on the free 20-minute fit call?',
-        a: 'We clarify your decision context or automation bottleneck, confirm whether NAKSH369® is the right fit, and recommend the exact engagement tier—with zero obligation to proceed.'
-      },
+      { q: 'Who runs NAKSH369?', a: 'NAKSH369 is a brand of Mehtta Nova FZCO, a company licensed in the International Free Zone Authority (IFZA), Dubai, under licence 92937. Himanshou Mehtta founded it.' },
       {
         q: 'What is the refund and privacy policy for Personal Readings?',
         a: 'Personal Blueprint Readings carry a 7-Day Refund policy and follow DPDP 2023 privacy standards. All birth charts and business discussions are kept strictly confidential.'
