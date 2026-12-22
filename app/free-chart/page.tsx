@@ -5,6 +5,7 @@ import { CURRENCIES, PRICES, detectCurrency, saveCurrency, type Cur } from '@/li
 import PaymentDisclaimer, { consentLine, nowUtc, CONSENT_VERSION } from '@/components/PaymentDisclaimer';
 import ConsentCheck from '@/components/ConsentCheck';
 import LegalLinks from '@/components/LegalLinks';
+import { localClockInfo, fixedOffsetToUtc } from '@/lib/localTime';
 import { computeChart, localToUtc, SIGNS, SIGNS_HI, SIGN_LORDS, birthNumber, destinyNumber, type Chart } from '@/lib/jyotish';
 
 // ── Settings ────────────────────────────────────────────────────────────────
@@ -110,6 +111,8 @@ export default function FreeChartPage() {
   const [consentAt, setConsentAt] = useState('');
   const [err, setErr] = useState('');
   const [chart, setChart] = useState<Chart | null>(null);
+  const [clockPick, setClockPick] = useState('');
+  const [clockUsed, setClockUsed] = useState('');
 
   const [tier, setTier] = useState<'ask' | 'spark' | 'bp'>('ask');
   const [rtype, setRtype] = useState(TYPES[0]);
@@ -142,6 +145,10 @@ export default function FreeChartPage() {
     return { birth: birthNumber(d), destiny: destinyNumber(y, m, d) };
   }, [dob]);
 
+  // Mumbai and Kolkata kept their own clock time after IST began; offer that choice for those births.
+  const clockInfo = useMemo(() => (place ? localClockInfo(place.cc, place.lat, place.lon, dob) : null), [place, dob]);
+  const clockId = clockInfo ? (clockInfo.choices.some(c => c.id === clockPick) ? clockPick : clockInfo.defaultId) : '';
+
   function sendLead(offer: string) {
     if (!LEAD_WEBHOOK || !consent) return;
     fetch(LEAD_WEBHOOK, {
@@ -163,7 +170,9 @@ export default function FreeChartPage() {
     const [hh, mm] = noTime ? [12, 0] : tob.split(':').map(Number);
     if (y < 1900 || y > new Date().getFullYear()) return setErr('Please check the year of birth.');
     try {
-      const utc = localToUtc(y, m, d, hh, mm, place.tz);
+      const pick = noTime ? undefined : clockInfo?.choices.find(c => c.id === clockId);
+      const utc = pick && pick.offsetMin !== null ? fixedOffsetToUtc(y, m, d, hh, mm, pick.offsetMin) : localToUtc(y, m, d, hh, mm, place.tz);
+      setClockUsed(pick ? pick.label : '');
       setChart(computeChart(utc, place.lat, place.lon, !noTime));
       sendLead('free_moment');
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth' }), 50);
@@ -187,7 +196,7 @@ export default function FreeChartPage() {
       `*NAKSH369 · ${tierName} · ${rtype}*`, '',
       `*Name:* ${name || '-'}`,
       `*Date of birth:* ${d}/${m}/${y}`,
-      `*Time of birth:* ${noTime ? 'Not known' : tob}`,
+      `*Time of birth:* ${noTime ? 'Not known' : tob}${!noTime && clockUsed ? ` (${clockUsed})` : ''}`,
       `*Place of birth:* ${place.name}, ${countryName(place.cc)}`,
       `*Mobile:* ${phone}`,
       `*Language:* ${lang}`,
@@ -248,6 +257,15 @@ export default function FreeChartPage() {
               </ul>
             )}
           </div>
+          {clockInfo && !noTime && (
+            <div style={{ marginBottom: '14px' }}>
+              <label style={label} htmlFor="fc_clock">Clock time on your birth record</label>
+              <select id="fc_clock" style={input} value={clockId} onChange={e => setClockPick(e.target.value)}>
+                {clockInfo.choices.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+              </select>
+              <p style={{ ...small, marginTop: '6px' }}>{clockInfo.note}</p>
+            </div>
+          )}
           <label style={label} htmlFor="fc_phone">Mobile number (WhatsApp)</label>
           <input id="fc_phone" type="tel" style={{ ...input, marginBottom: '16px' }} value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" placeholder="+971 50 123 4567" />
 
@@ -267,7 +285,7 @@ export default function FreeChartPage() {
             <section style={card}>
               <h2 style={h2}>2 · Your chart{name ? `, ${name.split(' ')[0]}` : ''}</h2>
               <p style={{ ...small, marginTop: '-6px', marginBottom: '18px' }}>
-                Born {fmtDate(new Date(dob + 'T00:00:00'))}{noTime ? '' : ` at ${tob}`}, {place.name}, {countryName(place.cc)} ({place.tz}). Sidereal zodiac, Lahiri ayanamsa {dms(chart.ayanamsa)}, whole-sign houses.
+                Born {fmtDate(new Date(dob + 'T00:00:00'))}{noTime ? '' : ` at ${tob}`}, {place.name}, {countryName(place.cc)} ({clockUsed || place.tz}). Sidereal zodiac, Lahiri ayanamsa {dms(chart.ayanamsa)}, whole-sign houses.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '12px', marginBottom: '22px' }}>
                 {[
