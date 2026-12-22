@@ -54,15 +54,15 @@
       {
         id: 'decision-review',
         badge: 'Start Here',
-        title: 'Free Fit Inquiry',
+        title: 'Free 20-Min Fit Call',
         usdBase: 205,
         free: true,
-        unit: '90 minutes',
+        unit: '20 minutes',
         featured: false,
         bullets: [
-          'One 90-minute live video conversation',
-          'A written plan the same day, with dates and three next steps',
-          'No fee: the struck price is what this session is worth'
+          'A 20-minute video call on your decision or goal',
+          'A clear answer on whether the 90-day programme fits, and your next step',
+          'No fee: the struck price is what this call is worth'
         ]
       },
       {
@@ -482,7 +482,7 @@
               </ul>
             </div>
             <button type="button" data-open-booking="${bookLabel}" class="mt-6 w-full py-2.5 rounded-full text-xs font-semibold transition ${offer.featured ? 'bg-gold hover:bg-goldDark text-ivory' : 'bg-obsidian hover:bg-gold hover:text-ivory text-ivory border border-gold/40'}">
-              Discuss on Free 20-Min Fit Call
+              ${offer.free ? 'Book the Free Call' : 'Discuss on Free 20-Min Fit Call'}
             </button>
           </div>
         `;

@@ -68,7 +68,7 @@ export default function Discovery() {
   function reset() { setTrack(null); setAns(Array(6).fill(0)); setDone(false); }
 
   const waApp = `https://wa.me/${WA}?text=${encodeURIComponent('Hello NAKSH369, I took the MOMENT Discovery. Please tell me when the NAKSH369 app launches.')}`;
-  const waSession = `https://wa.me/${WA}?text=${encodeURIComponent('Hello NAKSH369, I took the MOMENT Discovery and would like a free fit inquiry with Himanshou.')}`;
+  const waSession = `https://wa.me/${WA}?text=${encodeURIComponent('Hello NAKSH369, I took the MOMENT Discovery and would like a free 20-minute fit call with Himanshou.')}`;
 
   return (
     <main style={{ maxWidth: '760px', margin: '0 auto', padding: 'clamp(40px,6vw,80px) 20px', fontFamily: 'var(--f-sans)', color: 'var(--warm-mid)' }}>
@@ -129,7 +129,7 @@ export default function Discovery() {
           <section style={box}>
             <h2 style={h2}>Two ways to go on</h2>
             <p style={{ lineHeight: 1.6, margin: '0 0 6px' }}><strong>On your own:</strong> the NAKSH369 app, coming soon, for self-guided growth. <a href={waApp} style={{ color: 'var(--gold-deep)' }}>Tell me when it launches</a>.</p>
-            <p style={{ lineHeight: 1.6, margin: 0 }}><strong>With Himanshou:</strong> a free 90-minute fit inquiry (valued at <s>AED 750</s>), then the 90-Day Mentoring Programme if it fits. He strategises and hand-holds. You lead the change. <a href={waSession} style={{ color: 'var(--gold-deep)' }}>Ask on WhatsApp</a>.</p>
+            <p style={{ lineHeight: 1.6, margin: 0 }}><strong>With Himanshou:</strong> a free 20-minute fit call (valued at <s>AED 750</s>), then the 90-Day Mentoring Programme if it fits. He strategises and hand-holds. You lead the change. <a href={waSession} style={{ color: 'var(--gold-deep)' }}>Ask on WhatsApp</a>.</p>
           </section>
           <p style={{ fontSize: '13px' }}>Want your free Vedic birth chart as well? <Link href="/free-chart" style={{ color: 'var(--gold-deep)' }}>Make it here</Link>.</p>
           <button type="button" onClick={reset} style={btn(false)}>Take it again</button>
