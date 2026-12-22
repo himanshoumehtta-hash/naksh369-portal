@@ -47,7 +47,7 @@ globalThis.fetch = async (url, init) => {
 };
 await srv.onWhatsApp({ id: 'm1', from: '971501234567', type: 'text', text: { body: askMsg } });
 const ord = await S.load((await S.list('orders/'))[0]);
-assert.equal(ord.state, 'awaiting_payment'); assert.equal(ord.cur, 'AED'); assert.equal(ord.amount, 19);
+assert.equal(ord.state, 'awaiting_payment'); assert.equal(ord.cur, 'AED'); assert.equal(ord.amount, 9);
 assert.ok(WA.sent.at(-1).text.body.includes('written by the NAKSH369 AI system'));
 await srv.onWhatsApp({ id: 'm1', from: '971501234567', type: 'text', text: { body: askMsg } }); // duplicate webhook
 assert.equal((await S.list('orders/')).length, 1);

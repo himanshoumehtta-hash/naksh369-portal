@@ -21,7 +21,7 @@ export function currencyFor(phone) {
   const cc = hit ? hit[1] : '';
   return CC_CUR[cc] || (EURO.has(cc) ? 'EUR' : 'USD');
 }
-const money = (cur, n) => `${cur} ${n}`;
+const money = (cur, n) => `${cur} ${Number.isInteger(n) ? n : n.toFixed(2)}`;
 const T = {
   fix: e => `Thank you. To write your reading I still need: ${e.join(', ')}. Please send the form again from naksh369.com, or reply with the missing details.`,
   photos: 'Thank you. For palmistry, please send two clear photos: your left palm and your right palm, in good light, fingers together.',

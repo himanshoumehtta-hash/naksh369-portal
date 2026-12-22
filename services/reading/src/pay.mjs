@@ -9,7 +9,7 @@ export async function paymentLink(order) {
   const p = new URLSearchParams({
     mode: 'payment', 'line_items[0][quantity]': '1',
     'line_items[0][price_data][currency]': order.cur.toLowerCase(),
-    'line_items[0][price_data][unit_amount]': String(amount * 100),
+    'line_items[0][price_data][unit_amount]': String(Math.round(amount * 100)),
     'line_items[0][price_data][product_data][name]': `NAKSH369 ${order.tierName} reading (${order.type}, AI-generated)`,
     'metadata[order_id]': order.id, client_reference_id: order.id,
     success_url: `${CFG.publicUrl}/paid`, cancel_url: `${CFG.publicUrl}/cancelled`,

@@ -22,15 +22,15 @@ export const CFG = {
   retentionDays: Number(E.RETENTION_DAYS || 30),
 };
 
-// Prices approved on 20 Dec 2026 (lib/currency.ts on the website). Stripe charges in the smallest unit.
+// Prices approved on 22 Dec 2026 ("Far below Align27") (lib/currency.ts on the website). Stripe charges in the smallest unit.
 export const TIERS = {
   ask: { name: 'Ask', words: '300 to 450', pdf: false },
   spark: { name: 'Spark', words: '1,000 to 1,400', pdf: true },
   blueprint: { name: 'Blueprint', words: '5,000 to 6,500', pdf: true },
 };
 export const PRICE = {
-  AED: { ask: 19, spark: 35, blueprint: 149 }, USD: { ask: 5, spark: 9, blueprint: 39 }, GBP: { ask: 4, spark: 7, blueprint: 32 },
-  EUR: { ask: 5, spark: 9, blueprint: 37 }, AUD: { ask: 8, spark: 14, blueprint: 60 }, SGD: { ask: 7, spark: 12, blueprint: 52 }, INR: { ask: 500, spark: 999, blueprint: 2499 },
+  AED: { ask: 9, spark: 25, blueprint: 69 }, USD: { ask: 2.49, spark: 6.99, blueprint: 18.99 }, GBP: { ask: 1.99, spark: 5.49, blueprint: 14.99 },
+  EUR: { ask: 2.29, spark: 6.49, blueprint: 17.99 }, AUD: { ask: 3.99, spark: 10.99, blueprint: 28.99 }, SGD: { ask: 3.29, spark: 8.99, blueprint: 24.99 }, INR: { ask: 199, spark: 499, blueprint: 1499 },
 };
 export const CC_CUR = { AE: 'AED', IN: 'INR', GB: 'GBP', AU: 'AUD', SG: 'SGD', US: 'USD' };
 export const EURO = new Set(['AT','BE','HR','CY','EE','FI','FR','DE','GR','IE','IT','LV','LT','LU','MT','NL','PT','SK','SI','ES']);
