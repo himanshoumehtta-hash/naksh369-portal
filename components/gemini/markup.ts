@@ -591,11 +591,11 @@ export const HOME_HTML = `
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <a href="/readings" class="inline-flex items-center gap-2 bg-gold hover:bg-goldDark text-ivory font-semibold px-6 py-3.5 rounded-full text-sm transition shadow-lg shadow-gold/15">
-              <span>Begin Featured Reading · <span id="featuredReadingPrice">₹2,499</span></span>
+              <span>Begin Featured Reading · <span id="featuredReadingPrice">₹1,499</span></span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
             <a href="/readings" class="inline-flex items-center gap-2 bg-charcoal hover:bg-white/10 text-ivory border border-gold/40 font-medium px-6 py-3.5 rounded-full text-sm transition">
-              Entry Readings from <span id="entryReadingPrice" class="text-goldLight font-semibold ml-1">US$5</span>
+              Entry Readings from <span id="entryReadingPrice" class="text-goldLight font-semibold ml-1">US$2.49</span>
             </a>
           </div>
         </div>
@@ -606,7 +606,7 @@ export const HOME_HTML = `
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
           <div>
             <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">New · Timing reports</div>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink">Muhurat and car numerology, ₹999 / US$9 each.</h2>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink">Muhurat and car numerology, ₹499 / US$6.99 each.</h2>
             <p class="text-sm text-muted mt-2 max-w-2xl">Every day in your range is checked for weekday, nakshatra, tithi, Rahu Kaal and your own Tara bala. Fill in the form, tick the consent box, pay, and your PDF report arrives on WhatsApp. A muhurat is a traditional aid for choosing a time, not a promise of any result.</p>
           </div>
           <a href="/free-chart" class="inline-flex items-center gap-2 bg-gold hover:bg-goldDark text-ivory font-semibold px-6 py-3 rounded-full text-sm transition self-start lg:self-auto">Order a report <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
@@ -701,7 +701,8 @@ export const HOME_HTML = `
           <p class="text-sm text-ivorySoft leading-relaxed">Himanshou uses the same engine in his own sessions, so the timing and transits he talks you through are the ones you can follow in the app between sessions.</p>
           <div class="grid sm:grid-cols-2 gap-3">
             <div class="bg-charcoal border border-white/10 rounded-2xl p-4"><div class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">Free</div><div class="font-editorial text-2xl font-semibold text-ivory mt-1">AED 0</div><p class="text-xs text-ivorySoft/80 mt-1 leading-relaxed">AI reports for astrology, tarot, Vastu and palmistry, and your birth chart.</p></div>
-            <div class="bg-charcoal border border-gold/40 rounded-2xl p-4"><div class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">Premium</div><div class="font-editorial text-2xl font-semibold text-ivory mt-1">AED 500 <span class="text-sm font-sans font-normal text-ivorySoft">a month</span></div><p class="text-xs text-ivorySoft/80 mt-1 leading-relaxed">Or AED 3,000 a year. Personal daily, weekly, monthly and yearly horoscopes, and every premium feature.</p></div>
+            <div class="bg-charcoal border border-gold/40 rounded-2xl p-4"><div class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">Plus</div><div class="font-editorial text-2xl font-semibold text-ivory mt-1">AED 9.99 <span class="text-sm font-sans font-normal text-ivorySoft">a month</span></div><p class="text-xs text-ivorySoft/80 mt-1 leading-relaxed">Or AED 59 a year (₹199 a month or ₹999 a year in India). Personal daily, weekly, monthly and yearly horoscopes, and every Plus feature.</p></div>
+            <div class="bg-charcoal border border-white/10 rounded-2xl p-4 sm:col-span-2"><div class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">Inner Circle</div><div class="font-editorial text-2xl font-semibold text-ivory mt-1">AED 500 <span class="text-sm font-sans font-normal text-ivorySoft">a month</span></div><p class="text-xs text-ivorySoft/80 mt-1 leading-relaxed">Or AED 3,000 a year. Everything in Plus, and a 30-minute session with Himanshou every month.</p></div>
             <div class="bg-charcoal border border-white/10 rounded-2xl p-4 sm:col-span-2"><div class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">AI plus an astrologer</div><div class="font-editorial text-2xl font-semibold text-ivory mt-1">AED 199 <span class="text-sm font-sans font-normal text-ivorySoft">per session</span></div><p class="text-xs text-ivorySoft/80 mt-1 leading-relaxed">Your AI report, then a 30-minute video session with a NAKSH369 astrologer to talk it through.</p></div>
           </div>
           <p class="text-[11px] text-ivorySoft/60 -mt-2">App prices apply when the app launches.</p>

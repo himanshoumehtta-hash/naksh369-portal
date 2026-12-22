@@ -47,8 +47,8 @@
       }
     };
 
-    const READING_ASK = { USD: 'US$5', AED: 'AED 19', INR: '₹500', GBP: '£4', EUR: '€5', SGD: 'S$7', AUD: 'A$8' };
-    const READING_BP = { USD: 'US$39', AED: 'AED 149', INR: '₹2,499', GBP: '£32', EUR: '€37', SGD: 'S$52', AUD: 'A$60' };
+    const READING_ASK = { USD: 'US$2.49', AED: 'AED 9', INR: '₹199', GBP: '£1.99', EUR: '€2.29', SGD: 'S$3.29', AUD: 'A$3.99' };
+    const READING_BP = { USD: 'US$18.99', AED: 'AED 69', INR: '₹1,499', GBP: '£14.99', EUR: '€17.99', SGD: 'S$24.99', AUD: 'A$28.99' };
     const OFFER_EXACT = { 'timing-blueprint': { AED: 4500, USD: 1250, GBP: 950, EUR: 1150, SGD: 1600, AUD: 1900 }, 'leadership-90': { AED: 15000, USD: 4100, GBP: 3150, EUR: 3800, SGD: 5300, AUD: 6300 }, 'founder-annual': { AED: 48000, USD: 13100, GBP: 10100, EUR: 12200, SGD: 17000, AUD: 20200 }, 'couples-family': { AED: 12500, USD: 3400, GBP: 2650, EUR: 3150, SGD: 4400, AUD: 5250 } };
     const ADVISORY_OFFERS = [
       {
@@ -223,7 +223,7 @@
         verticalLabel: 'Lead Funnel · /free-chart',
         tier: 'Priority #1',
         title: 'Free Birth Chart → Automated Qualification & Routing',
-        problem: 'Visitors who request a free birth chart have vastly different needs—some want a ₹2,499 reading while others are Dubai founders needing US$4,100+ advisory.',
+        problem: 'Visitors who request a free birth chart have vastly different needs—some want a ₹1,499 reading while others are Dubai founders needing US$4,100+ advisory.',
         workflow: ['User submits birth details on /free-chart', 'AI scores intent (executive decision vs. personal blueprint)', 'Routes to either /readings checkout or 20-min Fit Call'],
         value: 'Monetises entry-level traffic automatically while protecting Himanshou’s calendar for high-ticket advisory.'
       },
@@ -483,9 +483,9 @@
 
       // Update readings prices too
       const featuredInr = 2499;
-      const featuredUsd = 39;
-      document.getElementById('featuredReadingPrice').textContent = state.currency === 'INR' ? '₹2,499' : (READING_BP[state.currency] || formatMoney(featuredUsd));
-      document.getElementById('entryReadingPrice').textContent = READING_ASK[state.currency] || 'US$5';
+      const featuredUsd = 18.99;
+      document.getElementById('featuredReadingPrice').textContent = state.currency === 'INR' ? '₹1,499' : (READING_BP[state.currency] || formatMoney(featuredUsd));
+      document.getElementById('entryReadingPrice').textContent = READING_ASK[state.currency] || 'US$2.49';
     }
 
     function renderUseCases() {
