@@ -847,6 +847,7 @@ export const HOME_HTML = `
           <button type="button" data-view="advisory" class="hover:text-goldLight transition">Advisory</button>
           <button type="button" data-view="automation" class="hover:text-goldLight transition">AI Automation</button>
           <button type="button" data-view="readings" class="hover:text-goldLight transition">Readings</button>
+          <a href="/blog" class="hover:text-goldLight transition">Guides</a>
         </div>
       </div>
     </div>
