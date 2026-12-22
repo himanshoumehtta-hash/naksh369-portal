@@ -1,5 +1,6 @@
 import { lifePathDescriptions } from './numerology';
 import { fetchAstrologyChart, BirthData } from './astrology';
+import { escapeHtml } from '@/lib/escape';
 
 export interface BlueprintInput {
   name: string;
@@ -29,8 +30,8 @@ export async function generateBlueprintWithClaude(input: BlueprintInput): Promis
   } catch (err) { console.error('Chart fetch error:', err); }
 
   let html = `<div class="blueprint">`;
-  html += `<h2>Life Blueprint for ${input.name}</h2>`;
-  html += `<p><strong>Date of Birth:</strong> ${input.dob} | <strong>Time:</strong> ${input.birthTime || 'Not provided'} | <strong>Place:</strong> ${input.birthPlace}</p>`;
+  html += `<h2>Life Blueprint for ${escapeHtml(input.name)}</h2>`;
+  html += `<p><strong>Date of Birth:</strong> ${escapeHtml(input.dob)} | <strong>Time:</strong> ${escapeHtml(input.birthTime || 'Not provided')} | <strong>Place:</strong> ${escapeHtml(input.birthPlace)}</p>`;
 
   // 1. Numerology
   html += `<h2>1. Numerology Profile</h2>`;
@@ -117,7 +118,7 @@ export async function generateBlueprintWithClaude(input: BlueprintInput): Promis
 
   // Questions
   if (input.questions) {
-    html += `<h2>Your Questions</h2><p><em>"${input.questions}"</em></p>`;
+    html += `<h2>Your Questions</h2><p><em>"${escapeHtml(input.questions)}"</em></p>`;
     html += `<p>These areas can be explored through the planetary positions and dasha periods above.</p>`;
   }
 

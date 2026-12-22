@@ -15,9 +15,11 @@ function isRateLimited(ip: string, limit: number, windowMs: number): boolean {
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 
-             request.headers.get('x-real-ip') || 
-             '127.0.0.1';
+  // Netlify's own client IP header cannot be faked by the visitor; X-Forwarded-For can.
+  const ip = request.headers.get('x-nf-client-connection-ip') ||
+             request.headers.get('cf-connecting-ip') ||
+             request.headers.get('x-forwarded-for')?.split(',').pop()?.trim() ||
+             'unknown';
 
   const response = NextResponse.next();
 
@@ -28,6 +30,27 @@ export function middleware(request: NextRequest) {
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  response.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  // Content Security Policy. Starts in REPORT-ONLY mode so nothing breaks; after a week with no
+  // problems in the browser console, rename the header to 'Content-Security-Policy'.
+  response.headers.set('Content-Security-Policy-Report-Only', [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://unpkg.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    "img-src 'self' data: blob: https:",
+    "connect-src 'self' https://*.supabase.co",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "form-action 'self' https://wa.me https://api.whatsapp.com",
+    "upgrade-insecure-requests",
+  ].join('; '));
+
+  // Test and debug endpoints are never public.
+  if (pathname.startsWith('/api/test-')) {
+    return new NextResponse('Not found', { status: 404 });
+  }
 
   // ── Rate Limiting for API routes ──────────────────────────────────────────
   if (pathname.startsWith('/api/')) {

@@ -4,6 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase';
 import { getAuthUser } from '@/lib/auth';
 import { calculateLifePath, calculateBirthdayNumber, calculatePersonalYear } from '@/lib/numerology';
 import { sanitizeString, validateDate, getClientIP, rateLimit, rateLimitResponse, logSecurityEvent } from '@/lib/security';
+import { escapeHtml } from '@/lib/escape';
 
 async function notifyAdmin(params: {
   customerName: string;
@@ -20,10 +21,10 @@ async function notifyAdmin(params: {
   try {
     const apiKey = process.env.SENDGRID_API_KEY;
     const fromEmail = process.env.SENDGRID_FROM_EMAIL;
-    const adminEmail = process.env.ADMIN_EMAIL || 'himanshoumehtta@gmail.com';
+    const adminEmail = process.env.ADMIN_EMAIL;
     const adminUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://naksh369.netlify.app';
 
-    if (!apiKey || !fromEmail) return;
+    if (!apiKey || !fromEmail || !adminEmail) return;
 
     await fetch('https://api.sendgrid.com/v3/mail/send', {
       method: 'POST',
@@ -31,7 +32,7 @@ async function notifyAdmin(params: {
       body: JSON.stringify({
         personalizations: [{ to: [{ email: adminEmail }] }],
         from: { email: fromEmail, name: 'NAKSH369 Platform' },
-        subject: `🔔 New Reading Request — ${params.customerName} (Life Path ${params.lifePathNumber})`,
+        subject: `🔔 New Reading Request — ${escapeHtml(params.customerName)} (Life Path ${escapeHtml(params.lifePathNumber)})`,
         content: [{
           type: 'text/html',
           value: `
@@ -41,16 +42,16 @@ async function notifyAdmin(params: {
     <p style="color:#A0A0C0;font-size:13px;margin:4px 0 0;">🔔 New Reading Request</p>
   </div>
   <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
-    <tr><td style="color:#808098;font-size:12px;padding:6px 0;width:140px;">Name</td><td style="color:#E8E8F0;font-size:13px;font-weight:500;">${params.customerName}</td></tr>
-    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Email</td><td style="color:#E8E8F0;font-size:13px;">${params.customerEmail}</td></tr>
-    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">DOB</td><td style="color:#E8E8F0;font-size:13px;">${params.dob}</td></tr>
-    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Birth Time</td><td style="color:#E8E8F0;font-size:13px;">${params.birthTime || 'Not provided'}</td></tr>
-    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Birth Place</td><td style="color:#E8E8F0;font-size:13px;">${params.birthPlace}</td></tr>
-    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Gender</td><td style="color:#E8E8F0;font-size:13px;text-transform:capitalize;">${params.gender}</td></tr>
-    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Life Path</td><td style="color:#D4A820;font-size:20px;font-weight:bold;">${params.lifePathNumber}</td></tr>
-    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Personal Year</td><td style="color:#D4A820;font-size:16px;">${params.personalYear}</td></tr>
+    <tr><td style="color:#808098;font-size:12px;padding:6px 0;width:140px;">Name</td><td style="color:#E8E8F0;font-size:13px;font-weight:500;">${escapeHtml(params.customerName)}</td></tr>
+    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Email</td><td style="color:#E8E8F0;font-size:13px;">${escapeHtml(params.customerEmail)}</td></tr>
+    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">DOB</td><td style="color:#E8E8F0;font-size:13px;">${escapeHtml(params.dob)}</td></tr>
+    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Birth Time</td><td style="color:#E8E8F0;font-size:13px;">${escapeHtml(params.birthTime || 'Not provided')}</td></tr>
+    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Birth Place</td><td style="color:#E8E8F0;font-size:13px;">${escapeHtml(params.birthPlace)}</td></tr>
+    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Gender</td><td style="color:#E8E8F0;font-size:13px;text-transform:capitalize;">${escapeHtml(params.gender)}</td></tr>
+    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Life Path</td><td style="color:#D4A820;font-size:20px;font-weight:bold;">${escapeHtml(params.lifePathNumber)}</td></tr>
+    <tr><td style="color:#808098;font-size:12px;padding:6px 0;">Personal Year</td><td style="color:#D4A820;font-size:16px;">${escapeHtml(params.personalYear)}</td></tr>
   </table>
-  ${params.questions ? `<div style="background:#1A1430;border:1px solid #261D45;border-radius:4px;padding:16px;margin-bottom:20px;"><p style="color:#A0A0C0;font-size:11px;margin:0 0 8px;">CLIENT QUESTIONS</p><p style="color:#C8C8E0;font-size:13px;margin:0;">${params.questions}</p></div>` : ''}
+  ${params.questions ? `<div style="background:#1A1430;border:1px solid #261D45;border-radius:4px;padding:16px;margin-bottom:20px;"><p style="color:#A0A0C0;font-size:11px;margin:0 0 8px;">CLIENT QUESTIONS</p><p style="color:#C8C8E0;font-size:13px;margin:0;">${escapeHtml(params.questions)}</p></div>` : ''}
   <div style="text-align:center;margin-top:24px;">
     <a href="${adminUrl}/admin" style="display:inline-block;background:linear-gradient(135deg,#D4A820,#F0D080);color:#0A0612;text-decoration:none;padding:14px 40px;font-weight:bold;font-size:14px;border-radius:2px;">Open Admin Panel →</a>
   </div>
@@ -85,7 +86,7 @@ export async function POST(request: Request) {
     const birthPlace = sanitizeString(body.birthPlace || '');
     const gender = sanitizeString(body.gender || '');
     const questions = sanitizeString(body.questions || '').substring(0, 500);
-    const readingType = sanitizeString(body.readingType || 'blueprint');
+    const readingType = 'blueprint'; // only reading type this route creates
 
     // Validate required fields
     if (!dob || !validateDate(dob)) {

@@ -29,6 +29,6 @@ export async function POST(request: Request) {
       pdf_url: blueprint.pdf_url,
     });
   } catch (error: any) {
-    return NextResponse.json({ success: false, message: error.message || 'Server error' }, { status: 500 });
+    return NextResponse.json({ success: false, message: 'Server error' }, { status: 500 });
   }
 }

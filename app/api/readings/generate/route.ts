@@ -94,7 +94,7 @@ export async function POST(request: Request) {
     console.error('Generate blueprint error:', error);
     return NextResponse.json({
       success: false,
-      message: `Blueprint generation failed — ${error.message}`,
+      message: 'Blueprint generation failed. Please try again later.',
     }, { status: 500 });
   }
 }
