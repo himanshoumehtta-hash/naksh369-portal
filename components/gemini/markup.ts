@@ -115,15 +115,15 @@ export const HOME_HTML = `
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-gold/30 text-xs text-goldLight">
               <span class="w-2 h-2 rounded-full bg-gold"></span>
-              <span id="heroEyebrow">Life &amp; Leadership Mentor · Ancient Wisdom. Modern Strategy. · Dubai · Singapore · Australia · London · US</span>
+              <span id="heroEyebrow">Life &amp; Growth Strategist · Ancient Wisdom. Modern Strategy. · Dubai · Singapore · Australia · London · US</span>
             </div>
 
             <h1 id="heroHeadline" class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-ivory leading-[1.08] tracking-tight">
-              Make your biggest decisions <span class="gold-gradient-text italic">at the right time</span> — and automate execution.
+              Make your biggest decisions <span class="gold-gradient-text italic">at the right time</span> — with a strategy and a guide beside you.
             </h1>
 
             <p id="heroSubhead" class="text-base sm:text-lg text-ivorySoft leading-relaxed max-w-2xl">
-              Led by Himanshou Mehtta, a Life &amp; Leadership Mentor in Dubai, NAKSH369® pairs KP Vedic astrology and numerology in plain business language with practical AI automation workflows—so executives and founders know <strong class="text-ivory font-medium">when to act</strong> and have systems to <strong class="text-ivory font-medium">follow through</strong>.
+              Led by Himanshou Mehtta, a Life &amp; Growth Strategist in Dubai, NAKSH369® pairs KP Vedic astrology and numerology in plain business language with a practical growth strategy, so executives and founders know <strong class="text-ivory font-medium">when to act</strong>, with Himanshou alongside to <strong class="text-ivory font-medium">hand-hold the follow-through</strong>. He strategises and guides; you and your team carry it out.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -290,7 +290,7 @@ export const HOME_HTML = `
             </h2>
           </div>
           <div class="text-xs text-ivorySoft/80 bg-charcoal border border-white/10 rounded-xl px-4 py-2.5">
-            Showing fees in <strong id="activeCurrencyLabel" class="text-goldLight">USD ($)</strong> · Regional Decision Review base rates verified for AED, USD, GBP, SGD, AUD.
+            Showing fees in <strong id="activeCurrencyLabel" class="text-goldLight">USD ($)</strong> · Regional Strategy Session rates set for AED, USD, GBP, SGD, AUD.
           </div>
         </div>
 
@@ -334,10 +334,10 @@ export const HOME_HTML = `
           <div class="lg:col-span-7 space-y-5">
             <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold">About Himanshou</div>
             <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink leading-tight">
-              Himanshou Mehtta: Life &amp; Leadership Mentor. Ancient Wisdom. Modern Strategy.
+              Himanshou Mehtta: Life &amp; Growth Strategist. Ancient Wisdom. Modern Strategy.
             </h2>
             <p class="text-sm sm:text-base text-ink leading-relaxed">
-              For years Himanshou sat in boardrooms helping banks and enterprises make big technology decisions. He learned that the best plan fails at the wrong time, and the right time needs a calm mind. Today he is a Life &amp; Leadership Mentor: he uses Vedic astrology to read the moment, ancient stories to explain it, and his sales and AI experience to turn it into growth.
+              For years Himanshou sat in boardrooms helping banks and enterprises make big technology decisions. He learned that the best plan fails at the wrong time, and the right time needs a calm mind. Today he is a Life &amp; Growth Strategist: he uses Vedic astrology to read the moment, ancient stories to explain it, and his sales and AI experience to turn it into growth.
             </p>
             <p class="text-sm sm:text-base text-muted leading-relaxed">
               Based in Dubai after working across London, Singapore (8 years), the US, and India, Himanshou spent a decade building services businesses for global technology companies and leading major transformation deals for large banks—earning President’s Club twice and leading a 30-person organisation as Director.
@@ -359,7 +359,7 @@ export const HOME_HTML = `
               <div class="text-xs uppercase tracking-wider text-goldDark font-semibold mb-2">Four pillars, and the difference is where they meet</div>
               <div class="grid sm:grid-cols-2 gap-3">
                 <div class="card-ivory rounded-xl p-4"><div class="text-sm text-ink font-semibold">Life &amp; Purpose</div><div class="text-xs text-muted mt-1 leading-relaxed">Relationships, self-awareness, midlife transitions, personal clarity</div></div>
-                <div class="card-ivory rounded-xl p-4"><div class="text-sm text-ink font-semibold">Leadership &amp; Success</div><div class="text-xs text-muted mt-1 leading-relaxed">Corporate politics, sales excellence, career growth, entrepreneurship</div></div>
+                <div class="card-ivory rounded-xl p-4"><div class="text-sm text-ink font-semibold">Leadership &amp; Success</div><div class="text-xs text-muted mt-1 leading-relaxed">Corporate politics, well-being and happiness at work, sales excellence, career growth, entrepreneurship</div></div>
                 <div class="card-ivory rounded-xl p-4"><div class="text-sm text-ink font-semibold">Vedic Wisdom</div><div class="text-xs text-muted mt-1 leading-relaxed">Astrology, mythology, karma, Indian philosophy</div></div>
                 <div class="card-ivory rounded-xl p-4"><div class="text-sm text-ink font-semibold">AI &amp; Business Growth</div><div class="text-xs text-muted mt-1 leading-relaxed">AI automation, sales transformation, productivity, business strategy</div></div>
               </div>
@@ -395,7 +395,7 @@ export const HOME_HTML = `
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-ivorySoft text-goldDark border border-sand">18+ Only</span>
               </div>
               <p class="text-xs text-muted leading-relaxed">
-                Himanshou is a <strong class="text-ink">Life &amp; Leadership Mentor and student of Vedic astrology, not a doctor, therapist, life coach or financial adviser</strong>. Readings are guidance for personal reflection, never fortune-telling, supernatural prediction or guaranteed outcomes. It does <strong class="text-ink">not</strong> constitute regulated legal, medical, psychological, tax, or financial advice (DFSA/SCA, SEBI, FCA, SEC, MAS, ASIC).
+                Himanshou is a <strong class="text-ink">Life &amp; Growth Strategist and student of Vedic astrology, not a doctor, therapist, life coach or financial adviser</strong>. Readings are guidance for personal reflection, never fortune-telling, supernatural prediction or guaranteed outcomes. It does <strong class="text-ink">not</strong> constitute regulated legal, medical, psychological, tax, or financial advice (DFSA/SCA, SEBI, FCA, SEC, MAS, ASIC).
               </p>
               <button type="button" data-open-legal="advisory" class="text-xs font-semibold text-goldDark hover:text-ink underline underline-offset-2 transition">
                 Read Full Legal Disclaimers, Privacy &amp; Consumer Rights →

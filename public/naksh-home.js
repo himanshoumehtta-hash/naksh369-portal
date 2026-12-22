@@ -17,7 +17,7 @@
     const LANGUAGES = {
       en: {
         cta: 'Book Free Fit Call',
-        headline: 'Make your biggest decisions <span class="gold-gradient-text italic">at the right time</span> — and automate execution.',
+        headline: 'Make your biggest decisions <span class="gold-gradient-text italic">at the right time</span> — with a strategy and a guide beside you.',
         notice: ''
       },
       hi: {
@@ -27,41 +27,41 @@
       },
       ar: {
         cta: 'احجز مكالمة مجانية (20 دقيقة)',
-        headline: 'اتخذ أهم قراراتك <span class="gold-gradient-text italic">في الوقت المناسب</span> — وأتمت التنفيذ بالذكاء الاصطناعي.',
+        headline: 'اتخذ أهم قراراتك <span class="gold-gradient-text italic">في الوقت المناسب</span> — باستراتيجية ومرشد إلى جانبك.',
         notice: 'Arabic sessions are conducted with live translation support alongside English/Hindi.'
       },
       es: {
         cta: 'Reserva llamada gratuita (20 min)',
-        headline: 'Toma tus decisiones más importantes <span class="gold-gradient-text italic">en el momento adecuado</span> — con automatización IA.',
+        headline: 'Toma tus decisiones más importantes <span class="gold-gradient-text italic">en el momento adecuado</span> — con una estrategia y un guía a tu lado.',
         notice: 'Spanish sessions are supported with live translation alongside English/Hindi.'
       },
       fr: {
         cta: 'Réserver un appel gratuit (20 min)',
-        headline: 'Prenez vos grandes décisions <span class="gold-gradient-text italic">au bon moment</span> — et automatisez l’exécution.',
+        headline: 'Prenez vos grandes décisions <span class="gold-gradient-text italic">au bon moment</span> — avec une stratégie et un guide à vos côtés.',
         notice: 'French sessions are supported with live translation alongside English/Hindi.'
       },
       de: {
         cta: 'Kostenloses 20-Min-Gespräch buchen',
-        headline: 'Treffen Sie Ihre wichtigsten Entscheidungen <span class="gold-gradient-text italic">zur richtigen Zeit</span> — mit KI-Automatisierung.',
+        headline: 'Treffen Sie Ihre wichtigsten Entscheidungen <span class="gold-gradient-text italic">zur richtigen Zeit</span> — mit einer Strategie und einem Begleiter an Ihrer Seite.',
         notice: 'German sessions are supported with live translation alongside English/Hindi.'
       }
     };
 
     const READING_ASK = { USD: 'US$2.49', AED: 'AED 9', INR: '₹199', GBP: '£1.99', EUR: '€2.29', SGD: 'S$3.29', AUD: 'A$3.99' };
     const READING_BP = { USD: 'US$18.99', AED: 'AED 69', INR: '₹1,499', GBP: '£14.99', EUR: '€17.99', SGD: 'S$24.99', AUD: 'A$28.99' };
-    const OFFER_EXACT = { 'timing-blueprint': { AED: 4500, USD: 1250, GBP: 950, EUR: 1150, SGD: 1600, AUD: 1900 }, 'leadership-90': { AED: 15000, USD: 4100, GBP: 3150, EUR: 3800, SGD: 5300, AUD: 6300 }, 'founder-annual': { AED: 48000, USD: 13100, GBP: 10100, EUR: 12200, SGD: 17000, AUD: 20200 }, 'couples-family': { AED: 12500, USD: 3400, GBP: 2650, EUR: 3150, SGD: 4400, AUD: 5250 } };
+    const OFFER_EXACT = { 'decision-review': { AED: 750, USD: 205, GBP: 160, EUR: 190, SGD: 265, AUD: 315 }, 'timing-blueprint': { AED: 4500, USD: 1250, GBP: 950, EUR: 1150, SGD: 1600, AUD: 1900 }, 'leadership-90': { AED: 7500, USD: 2050, GBP: 1575, EUR: 1900, SGD: 2650, AUD: 3150 }, 'founder-annual': { AED: 48000, USD: 13100, GBP: 10100, EUR: 12200, SGD: 17000, AUD: 20200 }, 'couples-family': { AED: 12500, USD: 3400, GBP: 2650, EUR: 3150, SGD: 4400, AUD: 5250 } };
     const ADVISORY_OFFERS = [
       {
         id: 'decision-review',
         badge: 'Start Here',
-        title: 'Decision Review',
-        usdBase: 410,
-        unit: 'one session',
+        title: 'Strategy Session',
+        usdBase: 205,
+        unit: '90 minutes',
         featured: false,
         bullets: [
-          'One 60-minute live video advisory session',
-          'Same-day 1-page written decision note',
-          'KP Vedic & numerology timing clarity in plain business language'
+          'One 90-minute live video session',
+          'A written plan the same day, with dates and three next steps',
+          'Fee credited if you join the 90-day programme within 7 days'
         ]
       },
       {
@@ -80,14 +80,14 @@
       {
         id: 'leadership-90',
         badge: 'Programme',
-        title: 'Leadership Transition, 90 Days',
-        usdBase: 4100,
-        unit: '90 days',
+        title: '90-Day Mentoring Programme',
+        usdBase: 2050,
+        unit: '12 weekly sessions',
         featured: false,
         bullets: [
-          '6 advisory sessions over 90 days',
-          'Written decision memo & stakeholder map',
-          'Ongoing WhatsApp check-ins & timing reminders'
+          '12 weekly one-to-one sessions over 90 days',
+          'Himanshou builds the strategy with you and hand-holds you through it; you and your team carry it out',
+          'Timing windows & WhatsApp check-ins between sessions'
         ]
       },
       {
@@ -287,7 +287,7 @@
     };
 
         const FAQS = [
-      { q: 'Is Himanshou an astrologer, a mentor or a coach?', a: 'He is a Life & Leadership Mentor and a student of Vedic astrology, not a coach. He reads your birth chart, using Vedic astrology and the KP system, and numerology, for the timing of a decision, then turns it into a practical plan from his years in corporate leadership, sales and AI. Sessions are not coaching, therapy, medical or financial advice. Himanshou is not a doctor, and a reading never replaces one.' },
+      { q: 'Is Himanshou an astrologer, a mentor or a coach?', a: 'He is a Life & Growth Strategist and a student of Vedic astrology, not a coach. He reads your birth chart, using Vedic astrology and the KP system, and numerology, for the timing of a decision, then turns it into a practical plan from his years in corporate leadership, sales and AI. Sessions are not coaching, therapy, medical or financial advice. Himanshou is not a doctor, and a reading never replaces one.' },
       { q: 'I live outside India. Can I still book a session?', a: 'Yes. Every session is an online video call, so you can join from Dubai, Singapore, London, Sydney, the US or anywhere else. Himanshou has lived and worked in London, Singapore, the USA and India, and NAKSH369 is run from Dubai. Your written decision note comes the same day.' },
       { q: 'How do time zones work?', a: 'Tell us your city when you book, and we agree a session time that suits you. Your chart is calculated for your exact place of birth and its time zone, wherever in the world you were born.' },
       { q: 'How do I pay from outside India?', a: 'Prices show in USD, AED, GBP, EUR, SGD, AUD or INR. Today you can pay by the UAE QR code to Mehtta Nova FZCO in Dubai, or by UPI in India. Card payment for other countries is not open yet, so if neither works for you, message us on WhatsApp before you book.' },

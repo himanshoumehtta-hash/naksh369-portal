@@ -1,6 +1,6 @@
 import { PRICES } from '@/lib/currency';
 // NAKSH369 Private Advisory: offers, prices, markets and copy for the premium pages.
-// Prices are AED (proposed in the "Positioning and high-ticket client plan", 20 Dec 2026)
+// Prices are AED (proposed in the "Positioning and high-ticket client plan", 20 Dec 2026; Strategy Session and 90-day programme set by Himanshou on 22 Dec 2026)
 // converted at the UAE Central Bank rates of 14 Dec 2026 and rounded. Edit here to change them.
 
 export type PCur = 'AED' | 'USD' | 'GBP' | 'EUR' | 'SGD' | 'AUD';
@@ -9,9 +9,9 @@ const SIGN: Record<PCur, string> = { AED: 'AED ', USD: 'US$', GBP: '£', EUR: '�
 
 export type OfferId = 'dr' | 'tb' | 'lt' | 'fa' | 'cf';
 export const PRICE: Record<OfferId, Record<PCur, number>> = {
-  dr: { AED: 1500, USD: 410, GBP: 320, EUR: 380, SGD: 530, AUD: 630 },
+  dr: { AED: 750, USD: 205, GBP: 160, EUR: 190, SGD: 265, AUD: 315 },
   tb: { AED: 4500, USD: 1250, GBP: 950, EUR: 1150, SGD: 1600, AUD: 1900 },
-  lt: { AED: 15000, USD: 4100, GBP: 3150, EUR: 3800, SGD: 5300, AUD: 6300 },
+  lt: { AED: 7500, USD: 2050, GBP: 1575, EUR: 1900, SGD: 2650, AUD: 3150 },
   fa: { AED: 48000, USD: 13100, GBP: 10100, EUR: 12200, SGD: 17000, AUD: 20200 },
   cf: { AED: 12500, USD: 3400, GBP: 2650, EUR: 3150, SGD: 4400, AUD: 5250 },
 };
@@ -23,9 +23,9 @@ export function toPCur(c: string): PCur { return (PCURS as string[]).includes(c)
 
 export type Offer = { id: OfferId; step: string; name: string; who: string; gets: string[]; unit: string; note?: string };
 export const OFFERS: Offer[] = [
-  { id: 'dr', step: 'Start here', name: 'Decision Review', who: 'One live decision you want to think through properly.', gets: ['One 60-minute video session', 'A one-page written decision note the same day', 'Your chart read for the question, in plain language'], unit: 'one session' },
+  { id: 'dr', step: 'Start here', name: 'Strategy Session', who: 'One decision or crossroads you want a clear plan for.', gets: ['One 90-minute video session', 'A written plan the same day, with dates and three next steps', 'The fee is credited if you join the 90-day programme within 7 days'], unit: 'one session' },
   { id: 'tb', step: 'Core', name: 'Career or Venture Timing Blueprint', who: 'The next three years of your career or business.', gets: ['A written three-year timing view', 'Two 45-minute video sessions', 'The windows to watch for moves, launches and signings'], unit: 'one engagement' },
-  { id: 'lt', step: 'Programme', name: 'Leadership Transition, 90 days', who: 'A new role, a relocation, a board seat or leaving corporate life.', gets: ['Six sessions over 90 days', 'A decision memo and a stakeholder map', 'Timing windows and WhatsApp check-ins between sessions'], unit: '90 days' },
+  { id: 'lt', step: 'Programme', name: '90-Day Mentoring Programme', who: 'A career or leadership move, a business that needs to grow, or a new chapter after 40.', gets: ['12 weekly one-to-one sessions', 'Himanshou builds the strategy with you and hand-holds you through it; you and your team carry it out', 'Timing windows and WhatsApp check-ins between sessions'], unit: '90 days' },
   { id: 'fa', step: 'By application', name: 'Founder Annual Advisory', who: 'Founders and owners who want a standing sounding board.', gets: ['A 60-minute call every month', 'Dates for launches, signings and big announcements', 'Name checks for new ventures, priority WhatsApp'], unit: 'a year', note: 'or the Blueprint fee each month' },
 ];
 export const COUPLES = { id: 'cf' as OfferId, name: 'Couples and family', text: 'Marriage, compatibility, parenting teenagers and big family moves, read from the family’s birth charts, in a Couples Intensive or an Extended Couples Programme.' };
@@ -122,11 +122,11 @@ export const FAQ = (cur: PCur): [string, string][] => [
   ['What is NAKSH369 Private Advisory?', 'One-to-one Vedic astrology and numerology advice from Himanshou Mehtta on the timing of big decisions, for senior leaders, founders and families. He reads your chart, then sets out your options in plain business terms. It is guidance for reflection and does not predict outcomes.'],
   ['Can you help with parenting a teenager?', 'Yes, as part of a family reading. Himanshou reads the parent’s and the teenager’s charts for temperament, the current periods each is in and the timing of choices like a school change or a move, and suggests practical ways to talk. It is not counselling or therapy: if a teenager’s health, safety or wellbeing is at risk, please speak to a qualified counsellor or doctor first.'],
   ['I am starting a small business, or mine is going through a hard stretch. Can you help?', 'Yes. Himanshou has been there himself: he built his own business from zero to 500 people. He reads the founder’s chart and numerology for the timing of the launch, the name and the next big moves, and sets out your options in plain business terms. It does not replace an accountant, lawyer or banker, and no result is guaranteed.'],
-  ['Is Himanshou an astrologer or a coach?', 'An astrologer. He reads your birth chart, using Vedic astrology and the KP system, and numerology, for the timing of a decision, and talks it through with you as an advisor would. Sessions are not coaching, therapy, medical or financial advice. Himanshou is not a doctor, and a reading never replaces one.'],
+  ['Is Himanshou an astrologer, a mentor or a coach?', 'He is a Life & Growth Strategist and a student of Vedic astrology, not a coach. He reads your birth chart, using Vedic astrology and the KP system, and numerology, for the timing of a decision, then turns it into a practical plan from his years in corporate leadership, sales and AI. Sessions are not coaching, therapy, medical or financial advice. Himanshou is not a doctor, and a reading never replaces one.'],
   ['Do I need to believe in astrology?', 'No. The chart frames the conversation, and the written decision note is in plain business language, so it is useful either way.'],
   ['How do sessions work across time zones?', 'Sessions are online video calls, and times are offered in your own time zone, whether you are in Dubai, Singapore, Australia, the UK or the US.'],
   ['Which languages can I use?', 'English or Hindi, or Arabic, Spanish, French or German with translation support.'],
-  ['How much does it cost, and how do I pay?', `A Decision Review is ${price('dr', cur)} and the 90-day programme is ${price('lt', cur)}. After the fit call we confirm the fee, the scope and how to pay in writing, before anything is booked.`],
+  ['How much does it cost, and how do I pay?', `A Strategy Session is ${price('dr', cur)}, credited if you join the 90-day programme (${price('lt', cur)}) within 7 days. After the fit call we confirm the fee, the scope and how to pay in writing, before anything is booked.`],
   ['What will you never do?', 'We never predict death or lifespan, shares or the stock market, gambling, elections or anything to do with drugs, and a session is not legal, financial, medical or investment advice.'],
   ['Is my information private?', 'We use your details only to prepare your sessions and to contact you about them. We never sell or share them, and we delete them when you ask.'],
   ['Can I get a shorter reading instead?', `Yes. NAKSH369 readings start at ${PRICES[cur as keyof typeof PRICES]?.ask ?? PRICES.USD.ask}, and the birth chart is free.`],
@@ -143,8 +143,8 @@ export const FORMULA: [string, string][] = [
 export const SEGMENTS: { name: string; decisions: string[]; how: string; start: string }[] = [
   { name: 'Diamond and jewellery merchants', decisions: ['Dates for a collection launch or a new showroom', 'A name check for a new brand or collection', 'Timing for a new partnership or a move into a new market'], how: 'He reads the founder’s chart for launch windows and checks the collection or brand name with numerology.', start: 'Venture Timing Blueprint' },
   { name: 'Real estate developers', decisions: ['Dates for a project launch, groundbreaking or handover', 'A name check for a project, tower or community', 'Timing for a joint venture or a new partner'], how: 'He maps the year’s timing windows across your project calendar and checks project names before they go to print.', start: 'Founder Annual Advisory' },
-  { name: 'Salons and beauty studios', decisions: ['An opening date for a salon or a new branch', 'A name check for the brand', 'When to expand, and what to have in place before you do'], how: 'He gives you an opening window and a name check, then a written plan for the weeks before you open.', start: 'Decision Review' },
-  { name: 'Fitness trainers and studios', decisions: ['When to move from freelance training to your own studio', 'A launch date for a studio or a new programme', 'A name check for your brand'], how: 'He reads your chart for the right time to make the move, and checks your brand name before you build on it.', start: 'Decision Review' },
-  { name: 'Restaurant and café owners', decisions: ['An opening or relaunch date for a restaurant, café or cloud kitchen', 'A name check for the restaurant, a new concept or a second brand', 'When to open a second branch, change the concept or bring in a partner'], how: 'He reads the owner’s chart for opening and expansion windows, checks names with numerology, and gives you a written plan you can share with your partners and team.', start: 'Decision Review' },
+  { name: 'Salons and beauty studios', decisions: ['An opening date for a salon or a new branch', 'A name check for the brand', 'When to expand, and what to have in place before you do'], how: 'He gives you an opening window and a name check, then a written plan for the weeks before you open.', start: 'Strategy Session' },
+  { name: 'Fitness trainers and studios', decisions: ['When to move from freelance training to your own studio', 'A launch date for a studio or a new programme', 'A name check for your brand'], how: 'He reads your chart for the right time to make the move, and checks your brand name before you build on it.', start: 'Strategy Session' },
+  { name: 'Restaurant and café owners', decisions: ['An opening or relaunch date for a restaurant, café or cloud kitchen', 'A name check for the restaurant, a new concept or a second brand', 'When to open a second branch, change the concept or bring in a partner'], how: 'He reads the owner’s chart for opening and expansion windows, checks names with numerology, and gives you a written plan you can share with your partners and team.', start: 'Strategy Session' },
 ];
 export const FORMULA_LIMIT = 'We do not predict prices, sales, property values or investment returns, and a session is not financial, legal or health advice.';
