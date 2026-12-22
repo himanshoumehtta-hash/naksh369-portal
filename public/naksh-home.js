@@ -288,19 +288,23 @@
 
         const FAQS = [
       { q: 'Is Himanshou an astrologer or a coach?', a: 'An astrologer. He reads your birth chart, using Vedic astrology and the KP system, and numerology, for the timing of a decision, and talks it through with you as an advisor would. Sessions are not coaching, therapy, medical or financial advice. Himanshou is not a doctor, and a reading never replaces one.' },
-      { q: 'Can you help restaurant and café owners?', a: 'Yes. Himanshou reads the owner’s chart for opening, relaunch and second-branch windows and checks the restaurant or concept name with numerology. Separately, Mehtta Nova FZCO can set up WhatsApp reservations, reminders and review requests. A reading does not replace licensing, food-safety or financial advice, and no result is guaranteed.' },
-      {
-        q: 'Is NAKSH369® predicting my future?',
-        a: 'No. Every session is framed strictly as guidance for reflection, never a prediction. We use the KP Vedic astrology system and numerology to examine timing windows and risk patterns in plain business terms—all decisions remain yours.'
-      },
-      {
-        q: 'How do Vedic Timing Advisory and AI Automation work together?',
-        a: 'Timing advisory helps you decide what to do and when. AI automation—offered under Mehtta Nova FZCO’s IFZA Innovation & AI Consultancy licence (#92937)—builds the WhatsApp, CRM, and reporting workflows that help your team execute consistently.'
-      },
+      { q: 'I live outside India. Can I still book a session?', a: 'Yes. Every session is an online video call, so you can join from Dubai, Singapore, London, Sydney, the US or anywhere else. Himanshou has lived and worked in London, Singapore, the USA and India, and NAKSH369 is run from Dubai. Your written decision note comes the same day.' },
+      { q: 'How do time zones work?', a: 'Tell us your city when you book, and we agree a session time that suits you. Your chart is calculated for your exact place of birth and its time zone, wherever in the world you were born.' },
+      { q: 'How do I pay from outside India?', a: 'Prices show in USD, AED, GBP, EUR, SGD, AUD or INR. Today you can pay by the UAE QR code to Mehtta Nova FZCO in Dubai, or by UPI in India. Card payment for other countries is not open yet, so if neither works for you, message us on WhatsApp before you book.' },
       {
         q: 'Which currencies and languages are supported?',
         a: 'Fees can be viewed in USD, AED, INR, GBP, EUR, SGD, and AUD. Live sessions are held in English or Hindi, with translation support available for Arabic, Spanish, French, and German.'
       },
+      {
+        q: 'Is NAKSH369® predicting my future?',
+        a: 'No. Every session is framed strictly as guidance for reflection, never a prediction. We use the KP Vedic astrology system and numerology to examine timing windows and risk patterns in plain business terms—all decisions remain yours.'
+      },
+      { q: 'Who runs NAKSH369?', a: 'NAKSH369 is a brand of Mehtta Nova FZCO, a company licensed in the International Free Zone Authority (IFZA), Dubai, under licence 92937. Himanshou Mehtta founded it.' },
+      {
+        q: 'How do Vedic Timing Advisory and AI Automation work together?',
+        a: 'Timing advisory helps you decide what to do and when. AI automation—offered under Mehtta Nova FZCO’s IFZA Innovation & AI Consultancy licence (#92937)—builds the WhatsApp, CRM, and reporting workflows that help your team execute consistently.'
+      },
+      { q: 'Can you help restaurant and café owners?', a: 'Yes. Himanshou reads the owner’s chart for opening, relaunch and second-branch windows and checks the restaurant or concept name with numerology. Separately, Mehtta Nova FZCO can set up WhatsApp reservations, reminders and review requests. A reading does not replace licensing, food-safety or financial advice, and no result is guaranteed.' },
       {
         q: 'What happens on the free 20-minute fit call?',
         a: 'We clarify your decision context or automation bottleneck, confirm whether NAKSH369® is the right fit, and recommend the exact engagement tier—with zero obligation to proceed.'

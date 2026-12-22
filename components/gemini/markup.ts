@@ -357,7 +357,7 @@ export const HOME_HTML = `
           <div class="lg:col-span-5 space-y-5">
             <div class="rounded-2xl bg-obsidian text-ivory p-6 border border-gold/25">
               <div class="flex items-center justify-between mb-4">
-                <span class="text-xs uppercase tracking-[0.18em] text-goldLight font-semibold">Client Feedback</span>
+                <span class="text-xs uppercase tracking-[0.18em] text-goldLight font-semibold">What clients say</span>
                 <span class="text-xs font-semibold bg-gold/20 text-goldLight px-2.5 py-1 rounded-full">Rated 9 / 10</span>
               </div>
               <div class="space-y-4">
@@ -374,6 +374,7 @@ export const HOME_HTML = `
                   <div class="text-xs text-goldLight mt-2.5 font-medium">— Technology Director, Bangalore (Anonymised)</div>
                 </div>
               </div>
+              <p class="text-xs text-ivorySoft/80 mt-4 leading-relaxed">Every session is an online video call, so a client in Dubai, Singapore, London, Sydney or New York gets the same reading and the same written note, at a time set for their time zone.</p>
             </div>
 
             <div class="card-ivory rounded-2xl p-5 border-l-4 border-l-goldDark space-y-2.5">
