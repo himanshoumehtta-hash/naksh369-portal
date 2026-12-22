@@ -6,14 +6,16 @@ import LegalLinks from '@/components/LegalLinks';
 
 export function generateStaticParams() { return QUESTION_PAGES.map(p => ({ slug: p.slug })); }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = QUESTION_PAGES.find(x => x.slug === params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = QUESTION_PAGES.find(x => x.slug === slug);
   if (!p) return {};
   return { title: `${p.q} · NAKSH369`, description: p.short, alternates: { canonical: `/q/${p.slug}` } };
 }
 
-export default function QuestionPage({ params }: { params: { slug: string } }) {
-  const p = QUESTION_PAGES.find(x => x.slug === params.slug);
+export default async function QuestionPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = QUESTION_PAGES.find(x => x.slug === slug);
   if (!p) notFound();
   const ar = p.lang === 'ar';
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [[p.q, p.short], ...p.faq].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };

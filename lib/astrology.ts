@@ -102,8 +102,8 @@ async function fetchFromAstrologyAPI(birth: BirthData): Promise<AstrologyChart> 
 
 // ─── BACKUP: Prokerala ──────────────────────────────────────────────────────
 async function fetchFromProkerala(birth: BirthData): Promise<AstrologyChart> {
-  const clientId = process.env.PROKERALA_CLIENT_ID || '1c1bd1d6-025a-4692-a691-5201ecaabed4';
-  const clientSecret = process.env.PROKERALA_CLIENT_SECRET || 'tjm944xvm0cmYRb2r81nBN621w7zz32rxJ2fbFKp';
+  const clientId = process.env.PROKERALA_CLIENT_ID || '';
+  const clientSecret = process.env.PROKERALA_CLIENT_SECRET || '';
   const coords = await getCoordinates(birth.birthPlace);
   const { year, month, day, hour, minute } = parseDOB(birth.dob, birth.birthTime);
 
