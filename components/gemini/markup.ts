@@ -115,7 +115,7 @@ export const HOME_HTML = `
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-gold/30 text-xs text-goldLight">
               <span class="w-2 h-2 rounded-full bg-gold"></span>
-              <span id="heroEyebrow">Vedic Timing Advisory &amp; AI Systems · Dubai · Singapore · Australia · London · US</span>
+              <span id="heroEyebrow">Life &amp; Leadership Mentor · Ancient Wisdom. Modern Strategy. · Dubai · Singapore · Australia · London · US</span>
             </div>
 
             <h1 id="heroHeadline" class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-ivory leading-[1.08] tracking-tight">
@@ -123,7 +123,7 @@ export const HOME_HTML = `
             </h1>
 
             <p id="heroSubhead" class="text-base sm:text-lg text-ivorySoft leading-relaxed max-w-2xl">
-              Led by Himanshou Mehtta in Dubai, NAKSH369® pairs KP Vedic astrology and numerology in plain business language with practical AI automation workflows—so executives and founders know <strong class="text-ivory font-medium">when to act</strong> and have systems to <strong class="text-ivory font-medium">follow through</strong>.
+              Led by Himanshou Mehtta, a Life &amp; Leadership Mentor in Dubai, NAKSH369® pairs KP Vedic astrology and numerology in plain business language with practical AI automation workflows—so executives and founders know <strong class="text-ivory font-medium">when to act</strong> and have systems to <strong class="text-ivory font-medium">follow through</strong>.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -332,10 +332,13 @@ export const HOME_HTML = `
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-7 space-y-5">
-            <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold">About the Founder</div>
+            <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold">About Himanshou</div>
             <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink leading-tight">
-              Himanshou Mehtta: a Vedic astrologer with a boardroom career, who also builds AI automation.
+              Himanshou Mehtta: Life &amp; Leadership Mentor. Ancient Wisdom. Modern Strategy.
             </h2>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              For years Himanshou sat in boardrooms helping banks and enterprises make big technology decisions. He learned that the best plan fails at the wrong time, and the right time needs a calm mind. Today he is a Life &amp; Leadership Mentor: he uses Vedic astrology to read the moment, ancient stories to explain it, and his sales and AI experience to turn it into growth.
+            </p>
             <p class="text-sm sm:text-base text-muted leading-relaxed">
               Based in Dubai after working across London, Singapore (8 years), the US, and India, Himanshou spent a decade building services businesses for global technology companies and leading major transformation deals for large banks—earning President’s Club twice and leading a 30-person organisation as Director.
             </p>
@@ -349,7 +352,16 @@ export const HOME_HTML = `
               </div>
               <div class="card-ivory rounded-xl p-4">
                 <div class="text-xs uppercase tracking-wider text-goldDark font-semibold">Jyotish &amp; AI Credentials</div>
-                <div class="text-sm text-ink mt-1 font-medium">Second-year Jyotirvid student (Bharatiya Vidya Bhavan) · ISB AI for Future Leaders · Future Agents student, AI automation</div>
+                <div class="text-sm text-ink mt-1 font-medium">Student of Vedic Astrology: second-year Jyotirvid (Bharatiya Vidya Bhavan) · ISB AI for Future Leaders · Future Agents student, AI automation</div>
+              </div>
+            </div>
+            <div class="pt-2">
+              <div class="text-xs uppercase tracking-wider text-goldDark font-semibold mb-2">Four pillars, and the difference is where they meet</div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div class="card-ivory rounded-xl p-4"><div class="text-sm text-ink font-semibold">Life &amp; Purpose</div><div class="text-xs text-muted mt-1 leading-relaxed">Relationships, self-awareness, midlife transitions, personal clarity</div></div>
+                <div class="card-ivory rounded-xl p-4"><div class="text-sm text-ink font-semibold">Leadership &amp; Success</div><div class="text-xs text-muted mt-1 leading-relaxed">Corporate politics, sales excellence, career growth, entrepreneurship</div></div>
+                <div class="card-ivory rounded-xl p-4"><div class="text-sm text-ink font-semibold">Vedic Wisdom</div><div class="text-xs text-muted mt-1 leading-relaxed">Astrology, mythology, karma, Indian philosophy</div></div>
+                <div class="card-ivory rounded-xl p-4"><div class="text-sm text-ink font-semibold">AI &amp; Business Growth</div><div class="text-xs text-muted mt-1 leading-relaxed">AI automation, sales transformation, productivity, business strategy</div></div>
               </div>
             </div>
           </div>
@@ -383,7 +395,7 @@ export const HOME_HTML = `
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-ivorySoft text-goldDark border border-sand">18+ Only</span>
               </div>
               <p class="text-xs text-muted leading-relaxed">
-                Himanshou is an <strong class="text-ink">astrologer, not a doctor, therapist, life coach or financial adviser</strong>. Readings are guidance for personal reflection, never fortune-telling, supernatural prediction or guaranteed outcomes. It does <strong class="text-ink">not</strong> constitute regulated legal, medical, psychological, tax, or financial advice (DFSA/SCA, SEBI, FCA, SEC, MAS, ASIC).
+                Himanshou is a <strong class="text-ink">Life &amp; Leadership Mentor and student of Vedic astrology, not a doctor, therapist, life coach or financial adviser</strong>. Readings are guidance for personal reflection, never fortune-telling, supernatural prediction or guaranteed outcomes. It does <strong class="text-ink">not</strong> constitute regulated legal, medical, psychological, tax, or financial advice (DFSA/SCA, SEBI, FCA, SEC, MAS, ASIC).
               </p>
               <button type="button" data-open-legal="advisory" class="text-xs font-semibold text-goldDark hover:text-ink underline underline-offset-2 transition">
                 Read Full Legal Disclaimers, Privacy &amp; Consumer Rights →

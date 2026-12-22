@@ -25,7 +25,7 @@ export function premiumJsonLd(market?: Market) {
           { '@type': 'Review', author: { '@type': 'Person', name: 'Stock Market Professional, Mumbai' }, reviewRating: { '@type': 'Rating', ratingValue: 9, bestRating: 10, worstRating: 1 } },
         ],
       },
-      { '@type': 'Person', '@id': 'https://www.naksh369.com/#founder', name: 'Himanshou Mehtta', jobTitle: 'Vedic astrologer and numerologist; founder, NAKSH369', worksFor: { '@id': 'https://www.naksh369.com/#business' }, sameAs: ['https://www.linkedin.com/in/himanshou-m-165b7a5', 'https://www.youtube.com/@HimanshouMehtta-y5r', 'https://instagram.com/hims_mehta', 'https://x.com/himanshouMehtta'] },
+      { '@type': 'Person', '@id': 'https://www.naksh369.com/#founder', name: 'Himanshou Mehtta', jobTitle: 'Life & Leadership Mentor; student of Vedic astrology; Sutradhar, NAKSH369', worksFor: { '@id': 'https://www.naksh369.com/#business' }, sameAs: ['https://www.linkedin.com/in/himanshou-m-165b7a5', 'https://www.youtube.com/@HimanshouMehtta-y5r', 'https://instagram.com/hims_mehta', 'https://x.com/himanshouMehtta'] },
       { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   };

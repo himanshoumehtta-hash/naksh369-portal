@@ -97,7 +97,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
             <div>
               <p className="pv-kicker">Vedic astrology advisory for leaders in {place}</p>
               <h1>{market ? market.h1 : 'Make your biggest decisions at the right time.'}</h1>
-              <p className="pv-lede">{market ? market.intro : 'Himanshou Mehtta is a Vedic astrologer and numerologist. He reads your birth chart for the timing of a big career, business or family decision, then talks it through with you in plain business terms. Guidance for reflection, never a prediction.'}</p>
+              <p className="pv-lede">{market ? market.intro : 'Himanshou Mehtta is a Life & Leadership Mentor and a student of Vedic astrology. He reads your birth chart for the timing of a big career, business or family decision, then talks it through with you in plain business terms. Guidance for reflection, never a prediction.'}</p>
               <div className="pv-ctas">
                 <a className="pv-btn" href="#fit">Book a free 20-minute fit call</a>
                 <a className="pv-btn pv-btn-o" href="#offers">See the advisory options</a>
@@ -119,7 +119,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
 
         <section className="pv-sec pv-role" id="role" aria-label="What Himanshou does">
           <div className="pv-wrap pv-grid3">
-            <div><h2 className="pv-h3">What he is</h2><p>A Vedic astrologer and numerologist, using the KP system, who works one to one.</p></div>
+            <div><h2 className="pv-h3">What he is</h2><p>A Life &amp; Leadership Mentor and student of Vedic astrology, using the KP system and numerology, who works one to one.</p></div>
             <div><h2 className="pv-h3">What he brings</h2><p>Years of leading enterprise teams, so every reading ends in options you can act on.</p></div>
             <div><h2 className="pv-h3">What he is not</h2><p>Not a doctor, life coach, therapist, healer or financial adviser.</p></div>
           </div>
@@ -211,7 +211,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
           <div className="pv-wrap pv-about">
             <div>
               <h2>About Himanshou Mehtta</h2>
-              <p className="pv-lede">Himanshou is a Vedic astrologer and numerologist, and the founder of NAKSH369. Before that, he spent his career in enterprise technology, building and leading sales and services teams in London, Singapore, the USA and India. He now works from Dubai.</p>
+              <p className="pv-lede">Himanshou is a Life &amp; Leadership Mentor, a student of Vedic astrology, and the Sutradhar of NAKSH369. Before that, he spent his career in enterprise technology, building and leading sales and services teams in London, Singapore, the USA and India. He now works from Dubai.</p>
               <p>He knows the rooms where big decisions are made, and the pressure that comes with them. The chart gives him a structured way to slow a decision down. His business years make sure it ends in something you can act on.</p>
               <p>He also uses AI automation to support your work with him, from chart calculations to written notes and reminders, to help you follow through on your plan. Your sessions and your decisions stay with him and with you.</p>
             </div>
