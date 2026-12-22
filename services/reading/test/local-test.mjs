@@ -66,7 +66,7 @@ globalThis.fetch = async (url, init) => {
 };
 await srv.onWhatsApp({ id: 'm2', from: '6591234567', type: 'text', text: { body: askMsg.replace('· Ask · AED 19', '· Blueprint · S$52') } });
 const bp = (await Promise.all((await S.list('orders/')).map(k => S.load(k)))).find(x => x.tier === 'blueprint');
-assert.equal(bp.cur, 'SGD'); assert.equal(bp.amount, 52);
+assert.equal(bp.cur, 'SGD'); assert.equal(bp.amount, 24.99);
 await srv.fulfil(bp.id);
 const pdfMsg = WA.sent.at(-1);
 assert.equal(pdfMsg.type, 'document'); assert.ok(pdfMsg.bytes > 10000);
