@@ -11,15 +11,15 @@ export default function BlogCta({ kind }: { kind: 'advisory' | 'readings' | 'cha
   if (kind === 'advisory') return (
     <aside style={box} aria-label="Work with Himanshou">
       <h2 style={h}>Thinking about a decision of your own?</h2>
-      <p style={p}>A Decision Review is one 60-minute video session with me and a written decision note the same day, for {price('dr', 'AED')} or {price('dr', 'USD')}. We start with a free 20-minute fit call, so you know whether it would help before you pay anything.</p>
-      <Link href="/#advisory-offers" style={btn}>See Private Advisory</Link>
+      <p style={p}>Start with a free 20-minute fit call, so you know whether working together would help before you pay anything. The Growth Blueprint is 90 days with 12 weekly one-to-one sessions, for {price('lt', 'AED')} or {price('lt', 'USD')}.</p>
+      <Link href="/#growth-blueprint" style={btn}>See the Growth Blueprint</Link>
       <Link href="/free-chart" style={{ ...btn, background: 'transparent', color: 'var(--teal-deep)', border: '1px solid var(--teal-deep)' }}>Free birth chart</Link>
     </aside>
   );
   if (kind === 'readings') return (
     <aside style={box} aria-label="NAKSH369 readings">
       <h2 style={h}>Want this read for your own chart?</h2>
-      <p style={p}>Ask one question for {PRICES.INR.ask} ({PRICES.USD.ask}), or order a Spark reading for {PRICES.INR.spark} ({PRICES.USD.spark}) or the full Blueprint for {PRICES.INR.bp} ({PRICES.USD.bp}). Every reading shows the chart it is based on and explains its reasoning.</p>
+      <p style={p}>Ask one question for {PRICES.INR.ask} ({PRICES.USD.ask}), or order a Spark reading for {PRICES.INR.spark} ({PRICES.USD.spark}) or the full Life Map Reading for {PRICES.INR.bp} ({PRICES.USD.bp}). Every reading shows the chart it is based on and explains its reasoning.</p>
       <Link href="/readings" style={btn}>See readings</Link>
       <Link href="/free-chart" style={{ ...btn, background: 'transparent', color: 'var(--teal-deep)', border: '1px solid var(--teal-deep)' }}>Free birth chart</Link>
     </aside>

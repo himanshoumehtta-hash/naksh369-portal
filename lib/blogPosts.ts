@@ -23,7 +23,7 @@ export type BlogPost = {
 export const BLOG_AUTHOR = {
   name: 'Himanshou Mehtta',
   url: 'https://www.naksh369.com/',
-  bio: 'Himanshou Mehtta is the founder of NAKSH369, a Vedic astrology, KP and numerology practice run from Dubai under Mehtta Nova FZCO. He has spent ten years building services businesses for global technology companies, has worked in London, Singapore, the USA and India, and is a second-year Jyotirvid student at Jyotisha Bharati, Bharatiya Vidya Bhavan, Mumbai.',
+  bio: 'Himanshou Mehtta is a Life & Growth Strategist and the founder of NAKSH369, run from Dubai under Mehtta Nova FZCO. He has spent ten years building services businesses for global technology companies and has worked in London, Singapore, the USA and India. He is a student of Vedic astrology, in his second year of the Jyotirvid course at Jyotisha Bharati, Bharatiya Vidya Bhavan, Mumbai.',
   sameAs: ['https://www.instagram.com/naksh3692026', 'https://www.youtube.com/@HimanshouMehtta-y5r', 'https://x.com/himanshouMehtta'],
 };
 
@@ -285,7 +285,7 @@ export const BLOG_POSTS: BlogPost[] = [
     related: [
       { href: '/blog/business-launch-date-muhurat-guide', label: 'How to choose a date to launch a business' },
       { href: '/q/change-jobs-uae-birth-chart', label: 'Is it a good time to change jobs in the UAE?' },
-      { href: '/blog/astrology-for-leaders-decision-review', label: 'How I use a chart in a business decision' },
+      { href: '/blog/birth-chart-business-decision', label: 'How I use a chart in a business decision' },
     ],
     cta: 'chart',
   },
@@ -406,12 +406,12 @@ export const BLOG_POSTS: BlogPost[] = [
     cta: 'advisory',
   },
   {
-    slug: 'astrology-for-leaders-decision-review',
-    title: 'How I use a birth chart in a business decision: the Decision Review method',
-    description: 'How a NAKSH369 Decision Review works for leaders and founders: framing the decision, the houses involved, dasha and transits, a KP check and a written note.',
+    slug: 'birth-chart-business-decision',
+    title: 'How I use a birth chart in a business decision',
+    description: 'How I read a birth chart for a leader’s or founder’s decision: framing the decision, the houses involved, dasha and transits, a KP check and a written note.',
     published: '2026-12-22', updated: '2026-12-22', minutes: 6,
     tags: ['Leaders', 'Founders', 'Decision timing', 'KP system'],
-    answer: 'In a Decision Review I begin with the decision itself. We write down the options, the deadline and what each option would set in motion. Only then do I read the chart, in three layers: the dasha period you are running, the transits over the houses linked to the decision, and in the KP system, the sub lords of those houses. You receive a one-page written note with the options, the timing windows to watch and the questions to settle. The decision stays yours.',
+    answer: 'When a client brings me a decision, I begin with the decision itself. We write down the options, the deadline and what each option would set in motion. Only then do I read the chart, in three layers: the dasha period you are running, the transits over the houses linked to the decision, and in the KP system, the sub lords of those houses. You receive a one-page written note with the options, the timing windows to watch and the questions to settle. The decision stays yours.',
     blocks: [
       { h: 'Why leaders ask about timing', p: [
         'Timing matters in business as much as the decision itself. Senior people rarely want someone to decide for them. What helps is a structured second view of the timing, from someone who understands how organisations work.',
@@ -435,9 +435,9 @@ export const BLOG_POSTS: BlogPost[] = [
         'Where the birth time is reliable, I use the KP system to check the sub lords of the main houses and the significators active in the period. This is where a broad theme becomes a narrower timing window.',
       ] },
       { h: 'Step 5: the written note', p: [
-        'The output is a one-page note written in plain business language: the options, the timing windows, the risks to think about and the questions to settle with your own advisers. You can come back to it as the decision unfolds.',
+        'The output is a one-page note written in plain business language: the options, the timing windows, the risks to think about and the questions to settle with your own advisers. You can come back to it as the decision unfolds. In the Growth Blueprint, we then work through the action, week by week.',
       ] },
-      { h: 'What a Decision Review will not do', list: [
+      { h: 'What this will not do', list: [
         'It does not predict outcomes or guarantee results.',
         'It is not legal, financial, medical or investment advice.',
         'It does not predict share prices, property values or returns.',
@@ -445,10 +445,10 @@ export const BLOG_POSTS: BlogPost[] = [
       ] },
     ],
     faq: [
-      ['How long is a Decision Review?', 'One 60-minute video session, with the written decision note the same day.'],
+      ['How do I start?', 'With a free 20-minute fit call. If the decision needs more, the Growth Blueprint runs for 90 days, with 12 weekly one-to-one sessions.'],
       ['Do I need an exact birth time?', 'It helps, especially for the KP check. Without it, I rely on the dasha and the Moon, and I say which parts of the reading depend on the time.'],
       ['Can you read for my company rather than for me?', 'I read the chart of the person making the decision first. For names and launch dates I add numerology and muhurat.'],
-      ['Is this coaching?', 'No. I am an astrologer. I read the chart for the timing of a decision and talk it through with you as an adviser would.'],
+      ['Is this astrology or coaching?', 'Both have a place. I read the chart for the timing of a decision, and as a Life & Growth Strategist I help you turn the decision into a plan. You lead the change.'],
     ],
     related: [
       { href: '/dubai', label: 'Private Advisory in Dubai' },
@@ -500,7 +500,7 @@ export const BLOG_POSTS: BlogPost[] = [
       ['When should I see a human astrologer instead?', 'For a major decision, when the birth time is uncertain, or when an app’s answers keep changing.'],
     ],
     related: [
-      { href: '/blog/astrology-for-leaders-decision-review', label: 'How I use a chart in a business decision' },
+      { href: '/blog/birth-chart-business-decision', label: 'How I use a chart in a business decision' },
       { href: '/q/online-vedic-astrologer-dubai', label: 'Who is a good online Vedic astrologer in Dubai?' },
       { href: '/blog/birth-time-abroad-daylight-saving-kundli', label: 'Born abroad? Check your birth time' },
     ],
