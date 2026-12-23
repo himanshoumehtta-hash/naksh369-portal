@@ -138,8 +138,8 @@
         verticalLabel: 'Diamond & Jewellery',
         tier: 'Core system',
         title: 'VIP Occasion & Gold-Rate Alert Engine',
-        problem: 'Repeat revenue from past jewellery buyers is left on the table because staff manually forget anniversaries, festivals, and favourable price dips.',
-        workflow: ['CRM tracks purchase dates & preferences', 'AI triggers personalised WhatsApp note before occasion', 'Salesperson receives warm reply alert'],
+        problem: 'Repeat revenue from past jewellery buyers is left on the table because staff forget anniversaries, festivals, and favourable price dips.',
+        workflow: ['CRM tracks purchase dates & preferences', 'AI sends a personalised WhatsApp note before each occasion', 'Salesperson receives warm reply alert'],
         value: 'Drives repeat showroom visits without generic spam blasts.'
       },
       {
@@ -149,7 +149,7 @@
         tier: 'Quick win',
         title: '24/7 Multilingual Lead Qualification & Viewing Bot',
         problem: 'Dubai & global property portals generate floods of raw leads; brokers waste hours chasing unqualified enquiries while serious buyers go cold.',
-        workflow: ['Portal / ad lead arrives', 'AI qualifies budget, timeline & preferred area in EN/AR/HI', 'Auto-books viewing slot & logs clean brief in CRM'],
+        workflow: ['Portal / ad lead arrives', 'AI qualifies budget, timeline & preferred area in EN/AR/HI', 'Auto-books a viewing slot and logs a clean brief in the CRM'],
         value: 'Every lead gets a fast first reply; agents spend their time on buyers who are ready.'
       },
       {
@@ -159,7 +159,7 @@
         tier: 'Core system',
         title: 'Payment-Milestone & Document Chase Agent',
         problem: 'Post-sale teams manually chase KYC docs, booking forms, and instalment milestones across dozens of WhatsApp threads and emails.',
-        workflow: ['Milestone date approaches in tracker', 'AI sends polite branded WhatsApp + email reminder', 'Flags overdue items to finance director'],
+        workflow: ['Milestone date approaches in tracker', 'AI sends a polite, branded WhatsApp and email reminder', 'Flags overdue items to finance director'],
         value: 'Less manual chasing for your team, and a clear list of what is overdue.'
       },
       {
@@ -224,17 +224,17 @@
         verticalLabel: 'Lead Funnel · /free-chart',
         tier: 'Priority #1',
         title: 'Free Birth Chart → Automated Qualification & Routing',
-        problem: 'Visitors who request a free birth chart have vastly different needs—some want a ₹1,499 reading while others are Dubai founders needing US$4,100+ advisory.',
-        workflow: ['User submits birth details on /free-chart', 'AI scores intent (executive decision vs. personal blueprint)', 'Routes to either /readings checkout or 20-min Fit Call'],
+        problem: 'Visitors who request a free birth chart have vastly different needs—some want a ₹1,499 reading, while others are Dubai founders who need the 90-Day Mentoring Programme.',
+        workflow: ['User submits birth details on /free-chart', 'AI scores intent (executive decision vs. personal reading)', 'Routes to either /readings checkout or 20-min Fit Call'],
         value: 'Monetises entry-level traffic automatically while protecting Himanshou’s calendar for high-ticket advisory.'
       },
       {
         id: 'naksh-concierge',
         verticalLabel: 'Booking & Support · 6 Languages',
         tier: 'Priority #2',
-        title: 'Multilingual 24/7 WhatsApp & Timezone Concierge',
-        problem: 'Manual WhatsApp back-and-forth across Dubai, Singapore, Australia, London, and US timezones slows down booking conversion.',
-        workflow: ['Prospect taps Book Fit Call', 'AI replies in EN/HI/AR/ES/FR/DE, quotes fee in local currency', 'Proposes timezone-matched slots + sends calendar invite'],
+        title: 'Multilingual 24/7 WhatsApp & Time Zone Concierge',
+        problem: 'Manual WhatsApp back-and-forth across Dubai, Singapore, Australia, London and US time zones slows down booking conversion.',
+        workflow: ['Prospect taps Book Fit Call', 'AI replies in EN/HI/AR/ES/FR/DE, quotes fee in local currency', 'Proposes slots in the client’s time zone + sends calendar invite'],
         value: 'Eliminates manual scheduling friction across all 5 global markets.'
       },
       {
@@ -251,7 +251,7 @@
         verticalLabel: 'Retention · 90-Day & Annual',
         tier: 'Priority #4',
         title: 'Post-Session Timing Alerts & Activation Stack™ Nudges',
-        problem: 'Clients value the 90-day Transition and Founder Annual WhatsApp check-ins, plus Activation Stack™ reminders, but manual tracking does not scale.',
+        problem: 'Clients value the WhatsApp check-ins in the 90-Day Mentoring Programme and the Founder Annual Advisory, plus Activation Stack™ reminders, but manual tracking does not scale.',
         workflow: ['Key launch/signing dates & Stack levers saved', 'Automated WhatsApp check-in fires 7 days before key window', 'Client replies feed directly to Himanshou’s prep brief'],
         value: 'Turns one-off sessions into sticky multi-quarter advisory relationships.'
       },
@@ -276,12 +276,12 @@
       acceleration: {
         title: 'Acceleration Stack',
         subtitle: 'For favourable expansion windows, launches, and leadership step-ups.',
-        desc: 'Built for periods where timing supports decisive forward momentum—aligning launch dates, venture naming, stakeholder outreach, and focused execution habits.',
+        desc: 'Built for periods when timing supports decisive forward momentum—aligning launch dates, venture naming, stakeholder outreach, and focused execution habits.',
         levers: ['Timing: Peak signing & launch dates', 'Seva: Purpose-aligned giving', 'Gemstone: Focused elemental support', 'AI Support: Milestone & launch countdown alerts']
       },
       karmic: {
         title: 'Karmic Release Stack',
-        subtitle: 'For closing repeating patterns, legacy friction, or stagnant chapters.',
+        subtitle: 'For closing repeated patterns, legacy friction, or stagnant chapters.',
         desc: 'Supports clean closure of recurring professional or personal loops so you enter your next cycle without carrying unresolved commitments or misalignment.',
         levers: ['Seva: Structured release practice', 'Mantra: Clarity & detachment focus', 'Colour & Space: Environmental reset', 'AI Support: 30-day habit accountability nudges']
       }
@@ -305,10 +305,10 @@
         a: 'Fees can be viewed in USD, AED, INR, GBP, EUR, SGD, and AUD. Live sessions are held in English or Hindi, with translation support available for Arabic, Spanish, French, and German.'
       },
       { q: 'Can you help restaurant and café owners?', a: 'Yes. Himanshou reads the owner’s chart for opening, relaunch and second-branch windows and checks the restaurant or concept name with numerology. Separately, Mehtta Nova FZCO can set up WhatsApp reservations, reminders and review requests. A reading does not replace licensing, food-safety or financial advice, and no result is guaranteed.' },
-      { q: 'Who runs NAKSH369?', a: 'NAKSH369 is a brand of Mehtta Nova FZCO, a company licensed in the International Free Zone Authority (IFZA), Dubai, under licence 92937. Himanshou Mehtta founded it.' },
+      { q: 'Who runs NAKSH369?', a: 'NAKSH369 is a brand of Mehtta Nova FZCO, a company licensed by the International Free Zone Authority (IFZA), Dubai, under licence 92937. Himanshou Mehtta founded it.' },
       {
         q: 'What is the refund and privacy policy for Personal Readings?',
-        a: 'Personal Blueprint Readings carry a 7-Day Refund policy and follow DPDP 2023 privacy standards. All birth charts and business discussions are kept strictly confidential.'
+        a: 'Personal readings carry a 7-day refund policy and follow India’s DPDP Act 2023 for privacy. All birth charts and business discussions are kept strictly confidential.'
       }
     ];
 
@@ -326,7 +326,7 @@
           },
           {
             heading: 'Voluntary Lifestyle Levers & Anti-Superstition Boundary',
-            body: 'The Five Activation Levers (Mantra, Yoga, Gemstone, Seva, Colour) and The Activation Stack™ are optional cultural, philosophical, and mindfulness practices. They are never prescribed as medical cures, health treatments, coerced remedies, or supernatural interventions. Services are strictly restricted to adults aged 18 and older.'
+            body: 'The Five Activation Levers (Mantra, Yoga, Gemstone, Seva, Colour) and the Activation Stack™ are optional cultural, philosophical, and mindfulness practices. They are never prescribed as medical cures, health treatments, coerced remedies, or supernatural interventions. Services are strictly restricted to adults aged 18 and older.'
           }
         ]
       },
@@ -352,7 +352,7 @@
         blocks: [
           {
             heading: 'UAE PDPL (Federal Decree-Law No. 45 of 2021) & India DPDP Act, 2023',
-            body: 'Mehtta Nova FZCO collects personal information (such as your name, contact details, timezone, birth data, or business workflow notes) strictly on the basis of your explicit, affirmative opt-in consent and solely for delivering the requested consultation or service. Your personal data is never sold or used for unsolicited third-party marketing.'
+            body: 'Mehtta Nova FZCO collects personal information (such as your name, contact details, time zone, birth data, or business workflow notes) strictly on the basis of your explicit, affirmative opt-in consent and solely for delivering the requested consultation or service. Your personal data is never sold or used for unsolicited third-party marketing.'
           },
           {
             heading: 'Your Statutory Data Rights (UAE, India, UK GDPR, Singapore PDPA, Australia Privacy Act)',
@@ -373,7 +373,7 @@
           },
           {
             heading: 'Refund, Cancellation & Rescheduling Policy',
-            body: 'The initial 20-minute fit call is free with zero obligation. Personal Blueprint Readings carry a 7-Day Refund Policy as stated on the Readings platform. For bespoke Private Advisory and AI Consultancy engagements, cancellation, rescheduling, and milestone refund terms are confirmed in writing prior to commencement.'
+            body: 'The initial 20-minute fit call is free with zero obligation. Personal readings carry a 7-day refund policy, as stated on the Readings page. For bespoke Private Advisory and AI Consultancy engagements, cancellation, rescheduling, and milestone refund terms are confirmed in writing prior to commencement.'
           },
           {
             heading: 'Limitation of Liability & Non-Waivable Statutory Rights',
@@ -798,7 +798,7 @@
         `Hello Himanshou / NAKSH369® Team,`,
         `Name: ${name}`,
         `Track: ${track}`,
-        `Market / Timezone: ${market}`,
+        `Market / Time zone: ${market}`,
         `Preferred Slot: ${slot}`,
         `Currency / Language: ${state.currency} / ${state.language.toUpperCase()}`,
         `Goal: ${context}`,

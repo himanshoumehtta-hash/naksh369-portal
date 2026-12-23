@@ -180,7 +180,7 @@ export const HOME_HTML = `
           <a href="/discovery" class="block rounded-2xl p-6 border border-gold/40 bg-obsidian hover:border-gold transition">
             <div class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">Free · 5 minutes</div>
             <h3 class="font-editorial text-2xl font-semibold text-ivory mt-1">MOMENT Discovery</h3>
-            <p class="text-sm text-ivorySoft mt-2 leading-relaxed">Score your Mindset, Objectives, Market, Execution, Navigation and Technology, and get three actions for this week. No birth details needed.</p>
+            <p class="text-sm text-ivorySoft mt-2 leading-relaxed">Score your <strong class="font-bold text-goldLight">M</strong>indset, <strong class="font-bold text-goldLight">O</strong>bjectives, <strong class="font-bold text-goldLight">M</strong>arket, <strong class="font-bold text-goldLight">E</strong>xecution, <strong class="font-bold text-goldLight">N</strong>avigation and <strong class="font-bold text-goldLight">T</strong>echnology, and get three actions for this week. No birth details needed.</p>
             <span class="inline-block mt-4 text-xs font-semibold text-gold">Take the Discovery →</span>
           </a>
           <a href="/free-chart" class="block rounded-2xl p-6 border border-white/10 bg-obsidian hover:border-gold transition">
@@ -294,7 +294,7 @@ export const HOME_HTML = `
             <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5">
               <div class="text-gold mb-2"><i data-lucide="activity" class="w-5 h-5"></i></div>
               <div class="font-semibold text-sm text-ivory">Fitness Trainers &amp; Studios</div>
-              <p class="text-xs text-ivorySoft/80 mt-1.5 leading-relaxed">Program launch cycles, paired with automated member onboarding, renewal nudges &amp; class waitlists.</p> </div> <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5"> <div class="text-gold mb-2"><i data-lucide="utensils" class="w-5 h-5"></i></div> <div class="font-semibold text-sm text-ivory">Restaurant &amp; Café Owners</div> <p class="text-xs text-ivorySoft/80 mt-1.5 leading-relaxed">Opening, relaunch and second-branch timing and name checks, paired with WhatsApp reservations, reminders &amp; review requests.</p> </div>
+              <p class="text-xs text-ivorySoft/80 mt-1.5 leading-relaxed">Programme launch cycles, paired with automated member onboarding, renewal nudges &amp; class waitlists.</p> </div> <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5"> <div class="text-gold mb-2"><i data-lucide="utensils" class="w-5 h-5"></i></div> <div class="font-semibold text-sm text-ivory">Restaurant &amp; Café Owners</div> <p class="text-xs text-ivorySoft/80 mt-1.5 leading-relaxed">Opening, relaunch and second-branch timing and name checks, paired with WhatsApp reservations, reminders &amp; review requests.</p> </div>
           </div>
         </div>
       </div>
@@ -365,7 +365,7 @@ export const HOME_HTML = `
               Based in Dubai after working across London, Singapore (8 years), the US, and India, Himanshou spent a decade building services businesses for global technology companies and leading major transformation deals for large banks—earning President’s Club twice and leading a 30-person organisation as Director.
             </p>
             <p class="text-sm sm:text-base text-muted leading-relaxed">
-              As an entrepreneur, he founded <strong class="text-ink">Annvika Process Outsourcing Private Limited</strong>, scaling it from 0 to 500 people in 18 months and ₹1 crore in revenue. Today he combines second-year <strong class="text-ink">Jyotirvid</strong> studies at Jyotisha Bharati (Bharatiya Vidya Bhavan, Mumbai) with executive AI leadership (<strong class="text-ink">AI for Future Leaders, Indian School of Business</strong>; guest talks on AI at WeSchool, NMIMS, and Somaiya). He is an AI automation expert and a student of <strong class="text-ink">Future Agents</strong>.
+              As an entrepreneur, he founded <strong class="text-ink">Annvika Process Outsourcing Private Limited</strong>, scaling it from 0 to 500 people in 18 months, with ₹1 crore in revenue. Today he combines second-year <strong class="text-ink">Jyotirvid</strong> studies at Jyotisha Bharati (Bharatiya Vidya Bhavan, Mumbai) with executive AI leadership (<strong class="text-ink">AI for Future Leaders, Indian School of Business</strong>; guest talks on AI at WeSchool, NMIMS, and Somaiya). He is an AI automation expert and a student of <strong class="text-ink">Future Agents</strong>.
             </p>
             <div class="grid sm:grid-cols-2 gap-3 pt-2">
               <div class="card-ivory rounded-xl p-4">
@@ -492,7 +492,7 @@ export const HOME_HTML = `
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
-            <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold mb-1">Interactive Blueprint Explorer</div>
+            <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold mb-1">Interactive Workflow Explorer</div>
             <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink">Select an Automation Track</h2>
           </div>
 
@@ -583,7 +583,7 @@ export const HOME_HTML = `
                 <div class="bg-obsidian/80 border border-gold/30 rounded-2xl p-5">
                   <div class="text-xs text-goldLight">Estimated Annual Value</div>
                   <div id="roiAnnualValueOut" class="font-editorial text-4xl font-semibold text-goldLight mt-1">US$56,160</div>
-                  <div class="text-[11px] text-ivorySoft/80 mt-1">Modeled capacity unlocked/yr</div>
+                  <div class="text-[11px] text-ivorySoft/80 mt-1">Modelled capacity unlocked a year</div>
                 </div>
               </div>
               <div class="bg-charcoal border border-white/10 rounded-2xl p-5">
@@ -623,10 +623,10 @@ export const HOME_HTML = `
             <span>Not medical advice</span>
           </div>
           <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-ivory leading-[1.08]">
-            Personal Blueprint Readings &amp; <span class="gold-gradient-text italic">The NAKSH Activation Framework™</span>
+            Personal Readings &amp; <span class="gold-gradient-text italic">The NAKSH Activation Framework™</span>
           </h1>
           <p class="text-base text-ivorySoft leading-relaxed">
-            Accessible individual readings in Vedic astrology, numerology, tarot, and palmistry—now unified in crisp, high-contrast clarity with instant currency display (including INR) and structured post-reading activation.
+            Individual readings in Vedic astrology, numerology, tarot and palmistry, with prices shown in your currency (including INR) and a clear plan for after the reading.
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <a href="/readings" class="inline-flex items-center gap-2 bg-gold hover:bg-goldDark text-ivory font-semibold px-6 py-3.5 rounded-full text-sm transition shadow-lg shadow-gold/15">
@@ -828,7 +828,7 @@ export const HOME_HTML = `
 
       <div class="text-xs uppercase tracking-[0.18em] text-goldLight font-semibold">Direct Intake &amp; Scheduling</div>
       <h3 class="font-editorial text-3xl font-semibold text-ivory mt-1">Book Your 20-Min Fit Call</h3>
-      <p class="text-xs text-ivorySoft/80 mt-1">Choose your track and timezone to generate an instant structured intake brief for WhatsApp (+91 83559 04017).</p>
+      <p class="text-xs text-ivorySoft/80 mt-1">Choose your track and time zone to generate an instant structured intake brief for WhatsApp (+91 83559 04017).</p>
 
       <form id="bookingForm" class="mt-5 space-y-4">
         <div>
@@ -841,7 +841,7 @@ export const HOME_HTML = `
             <input id="bookName" type="text" required placeholder="e.g., Arjun Mehta" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold" />
           </div>
           <div>
-            <label for="bookMarket" class="block text-xs text-ivorySoft mb-1">Market / Timezone</label>
+            <label for="bookMarket" class="block text-xs text-ivorySoft mb-1">Market / Time zone</label>
             <select id="bookMarket" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold">
               <option value="Dubai (GST / UTC+4)">Dubai (GST / UTC+4)</option>
               <option value="India (IST / UTC+5:30)">India (IST / UTC+5:30)</option>

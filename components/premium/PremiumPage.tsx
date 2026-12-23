@@ -130,10 +130,10 @@ export default function PremiumPage({ market }: { market?: Market }) {
             <h2>Who it is for</h2>
             <p className="pv-intro">Four kinds of client come to Private Advisory. Each has a decision that is expensive to get wrong.</p>
             <div className="pv-grid2">
-              <article className="pv-card"><h3>Executives at a crossroads</h3><p>VPs, MDs and CXOs weighing a new role, a relocation, a board seat or leaving corporate life.</p><p className="pv-start">Usually start with a free fit call, then the 90-day programme.</p></article>
-              <article className="pv-card"><h3>Founders and business owners</h3><p>Launch and signing dates, partner choice, a new venture’s name, and when to expand.</p><p className="pv-start">Usually start with a Venture Timing Blueprint.</p>{(!market || market.slug === 'dubai') && <p><a href="#formula">See the Purpose-Driven Formula for Dubai businesses</a></p>}</article>
-              <article className="pv-card"><h3>Small business owners and new founders</h3><p>Professionals leaving a job to start their own business, first-time founders, and owners going through a hard stretch: when to launch, what to call it, whether to expand, hold or change course, and who to partner with.</p><p className="pv-start">Usually start with a free fit call, then the Venture Timing Blueprint.</p></article>
-              <article className="pv-card"><h3>Couples and families</h3><p>Marriage, compatibility, parenting teenagers and big family moves, for Indian and NRI families abroad.</p><p className="pv-start">Usually start with a Couples Intensive.</p></article>
+              <article className="pv-card"><h3>Executives at a crossroads</h3><p>VPs, MDs and CXOs weighing a new role, a relocation, a board seat or leaving corporate life.</p><p className="pv-start">Most start with a free fit call, then the 90-day programme.</p></article>
+              <article className="pv-card"><h3>Founders and business owners</h3><p>Launch and signing dates, partner choice, a new venture’s name, and when to expand.</p><p className="pv-start">Most start with a Venture Timing Blueprint.</p>{(!market || market.slug === 'dubai') && <p><a href="#formula">See the Purpose-Driven Formula for Dubai businesses</a></p>}</article>
+              <article className="pv-card"><h3>Small business owners and new founders</h3><p>Professionals leaving a job to start their own business, first-time founders, and owners going through a hard stretch: when to launch, what to call it, whether to expand, hold or change course, and who to partner with.</p><p className="pv-start">Most start with a free fit call, then the Venture Timing Blueprint.</p></article>
+              <article className="pv-card"><h3>Couples and families</h3><p>Marriage, compatibility, parenting teenagers and big family moves, for Indian and NRI families abroad.</p><p className="pv-start">Most start with a Couples Intensive.</p></article>
             </div>
             {market && (
               <div className="pv-local">
@@ -159,7 +159,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
                   <h3>{g.name}</h3>
                   <ul>{g.decisions.map(d => <li key={d}>{d}</li>)}</ul>
                   <p><strong>How he helps:</strong> {g.how}</p>
-                  <p className="pv-start">Usually start with a {g.start}.</p>
+                  <p className="pv-start">Most start with a {g.start}.</p>
                 </article>
               ))}
             </div>
@@ -222,7 +222,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
         <section className="pv-sec" id="proof">
           <div className="pv-wrap">
             <h2>What clients say</h2>
-            <p className="pv-intro">From clients of NAKSH369 readings Himanshou prepared himself, in their own words. Clients in India, Australia, Singapore and Bahrain rate their readings between 8 and 9.5 out of 10. Names withheld for privacy, shared with each client’s consent.</p>
+            <p className="pv-intro">In their own words, from clients whose NAKSH369 readings Himanshou prepared himself. Clients in India, Australia, Singapore and Bahrain rate their readings between 8 and 9.5 out of 10. Names are withheld for privacy, and each quote is shared with the client’s consent.</p>
             <div className="pv-grid2">
               {PROOF.map(p => <figure key={p.who} className="pv-quote"><blockquote>“{p.q}”</blockquote><figcaption>{p.who} · {p.r}</figcaption></figure>)}
             </div>

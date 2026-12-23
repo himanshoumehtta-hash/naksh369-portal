@@ -74,7 +74,7 @@ export default function Discovery() {
     <main style={{ maxWidth: '760px', margin: '0 auto', padding: 'clamp(40px,6vw,80px) 20px', fontFamily: 'var(--f-sans)', color: 'var(--warm-mid)' }}>
       <Link href="/" style={{ fontFamily: 'var(--f-caps)', fontSize: '11px', letterSpacing: '2px', color: 'var(--gold-deep)', textDecoration: 'none' }}>NAKSH369 · Know Your Moment®</Link>
       <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(28px,4vw,44px)', lineHeight: 1.15, color: 'var(--teal-deep)', margin: '18px 0 12px' }}>The MOMENT Discovery</h1>
-      <p style={{ fontSize: '16px', lineHeight: 1.6, margin: '0 0 8px' }}>A free five-minute check on where you stand: Mindset, Objectives, Market, Execution, Navigation and Technology. You get a score for each, and three actions for this week.</p>
+      <p style={{ fontSize: '16px', lineHeight: 1.6, margin: '0 0 8px' }}>A free five-minute check on where you stand: <strong>M</strong>indset, <strong>O</strong>bjectives, <strong>M</strong>arket, <strong>E</strong>xecution, <strong>N</strong>avigation and <strong>T</strong>echnology. You get a score for each, and three actions for this week.</p>
       <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '0 0 24px', opacity: 0.8 }}>This is a guided questionnaire, not AI. It is scored on your device, and nothing you enter is sent or stored. It asks no birth details, and it says nothing about personality, health or destiny.</p>
 
       {!track && (
