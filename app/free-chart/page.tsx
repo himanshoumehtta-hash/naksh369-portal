@@ -21,7 +21,7 @@ const CUR_COUNTRY: Record<Cur, string> = { AED: 'UAE', INR: 'India', SGD: 'Singa
 const TIERS = [
   { id: 'ask', name: 'Ask', what: 'One question, answered on WhatsApp within 2 hours' },
   { id: 'spark', name: 'Spark', what: 'One focused reading with an Activation Stack, within 24 hours' },
-  { id: 'bp', name: 'Blueprint', what: '15 pages with an Activation Stack, a follow-up call and voice notes' },
+  { id: 'bp', name: 'Life Map Reading', what: '15 pages with an Activation Stack, a follow-up call and voice notes' },
 ] as const;
 const TYPES = ['Vedic astrology', 'Numerology', 'Tarot', 'Palmistry', 'Car numerology', 'Muhurat: property', 'Muhurat: marriage', 'Muhurat: interview'];
 /** Timing reports are one fixed product each, priced like Spark. */

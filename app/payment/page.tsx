@@ -56,7 +56,7 @@ function PaymentContent() {
               Thank you, <span className="text-gold-400">{name}</span>. Your payment has been notified to NAKSH369.
             </p>
             <p className="text-gray-400 text-sm mt-3">
-              Your Life Blueprint will be delivered to your email within <span className="text-gold-400">24–48 hours</span>.
+              Your Life Map Reading will be delivered to your email within <span className="text-gold-400">24–48 hours</span>.
             </p>
           </div>
           <Link href="/dashboard" className="btn-gold inline-block">View Dashboard →</Link>
@@ -78,7 +78,7 @@ function PaymentContent() {
         <div className="card-cosmic text-center mb-6">
           <p className="text-gray-400 text-xs uppercase tracking-widest mb-2">Amount to Pay</p>
           <p className="text-gold-400 text-5xl font-serif font-light">{PRICES.AED.bp}</p>
-          <p className="text-gray-500 text-sm mt-2">Life Blueprint — Full Reading</p>
+          <p className="text-gray-500 text-sm mt-2">Life Map Reading — Full Reading</p>
         </div>
 
         <PaymentDisclaimer checked={accepted} onChange={setAccepted} />
@@ -103,7 +103,7 @@ function PaymentContent() {
         </>)}
 
         <p className="text-center text-gray-600 text-xs mt-4">
-          Blueprint delivered within 24–48 hours after payment verification
+          Life Map Reading delivered within 24–48 hours after payment verification
         </p>
 
         <div className="section-divider" />

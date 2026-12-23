@@ -143,7 +143,7 @@ export async function generateBlueprintPDF(
 
   // Footer on last content page
   page.drawRectangle({ x: M, y: 28, width: CW, height: 1, color: dimBorder });
-  page.drawText('NAKSH369 — Your Cosmic Blueprint', { x: M, y: 14, size: 8, font: fontReg, color: gray });
+  page.drawText('NAKSH369 — Your Life Map Reading', { x: M, y: 14, size: 8, font: fontReg, color: gray });
   page.drawText('naksh369.com', { x: W - M - 70, y: 14, size: 8, font: fontReg, color: gold });
 
   const bytes = await pdfDoc.save();

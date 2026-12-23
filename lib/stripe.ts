@@ -4,7 +4,7 @@
 import { PRICES, CURRENCIES, type Cur } from '@/lib/currency';
 
 export type Item = 'ask' | 'spark' | 'bp';
-export const ITEM_NAMES: Record<Item, string> = { ask: 'NAKSH369 Ask reading', spark: 'NAKSH369 Spark reading', bp: 'NAKSH369 Blueprint reading' };
+export const ITEM_NAMES: Record<Item, string> = { ask: 'NAKSH369 Ask reading', spark: 'NAKSH369 Spark reading', bp: 'NAKSH369 Life Map Reading' };
 
 export function stripeKey(): { key: string; live: boolean } | null {
   const key = process.env.STRIPE_SECRET_KEY || '';

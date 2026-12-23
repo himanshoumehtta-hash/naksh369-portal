@@ -42,7 +42,7 @@ export default function DashboardPage() {
               {user?.first_name ? `Welcome, ${user.first_name}` : 'Your Dashboard'}
             </h1>
             <p style={{ fontFamily: 'var(--f-display)', fontStyle: 'italic', fontSize: '15px', color: 'rgba(253,248,239,0.7)', marginTop: '8px' }}>
-              Your readings and life blueprints
+              Your readings and Life Map Readings
             </p>
           </div>
         </div>
@@ -52,7 +52,7 @@ export default function DashboardPage() {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--cream)', border: '1px solid var(--line)', padding: '20px 24px', marginBottom: '32px', flexWrap: 'wrap', gap: '16px' }}>
             <div>
               <div style={{ fontFamily: 'var(--f-caps)', fontSize: '11px', fontWeight: 600, color: 'var(--teal-deep)', letterSpacing: '1px', marginBottom: '4px' }}>Request a New Reading</div>
-              <div style={{ fontFamily: 'var(--f-sans)', fontSize: '12px', color: 'var(--warm-muted)' }}>Life Blueprint · Personalized · Delivered within 48 hours</div>
+              <div style={{ fontFamily: 'var(--f-sans)', fontSize: '12px', color: 'var(--warm-muted)' }}>Life Map Reading · Personalised · Delivered within 48 hours</div>
             </div>
             <Link href="/reading" className="btn-naksh btn-saffron" style={{ flexShrink: 0 }}>New Reading →</Link>
           </div>
@@ -66,7 +66,7 @@ export default function DashboardPage() {
             <div style={{ background: 'var(--cream)', border: '1px solid var(--line)', padding: '48px', textAlign: 'center' }}>
               <div style={{ fontFamily: 'var(--f-dev)', fontSize: '32px', color: 'var(--saff-deep)', marginBottom: '16px' }}>ॐ</div>
               <p style={{ fontFamily: 'var(--f-display)', fontStyle: 'italic', fontSize: '16px', color: 'var(--warm-mid)', marginBottom: '20px' }}>No readings yet. Begin your cosmic journey.</p>
-              <Link href="/reading" className="btn-naksh btn-saffron">Request Your First Blueprint →</Link>
+              <Link href="/reading" className="btn-naksh btn-saffron">Request Your First Life Map Reading →</Link>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -112,7 +112,7 @@ export default function DashboardPage() {
                     )}
                     {blueprint?.pdf_url && reading.status === 'delivered' && (
                       <a href={blueprint.pdf_url} target="_blank" rel="noopener noreferrer" className="btn-naksh btn-saffron" style={{ fontSize: '10px', padding: '10px 20px', display: 'inline-flex' }}>
-                        Download Blueprint PDF ↓
+                        Download Life Map PDF ↓
                       </a>
                     )}
                   </div>

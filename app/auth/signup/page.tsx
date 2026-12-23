@@ -52,7 +52,7 @@ export default function SignupPage() {
             <div className="naksh-sec-label" style={{ justifyContent: 'center' }}>Begin Your Journey</div>
             <h1 className="naksh-sec-h">Create Your Account</h1>
             <p className="naksh-sec-sub" style={{ margin: '0 auto', textAlign: 'center' }}>
-              Join thousands who have discovered their cosmic blueprint
+              Create your account to order and see your readings
             </p>
           </div>
 

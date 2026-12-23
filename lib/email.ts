@@ -25,7 +25,7 @@ export async function sendBlueprintEmail(
       body: JSON.stringify({
         personalizations: [{ to: [{ email: toEmail }] }],
         from: { email: fromEmail, name: fromName },
-        subject: `✨ Your NAKSH369 Life Blueprint is Ready, ${clientName}`,
+        subject: `✨ Your NAKSH369 Life Map Reading is Ready, ${clientName}`,
         content: [
           {
             type: 'text/html',
@@ -76,7 +76,7 @@ export async function sendWelcomeEmail(
   <h1 style="color:#D4A820;letter-spacing:3px;font-size:24px;">NAKSH369</h1>
   <p>Dear ${clientName},</p>
   <p>Welcome. Your journey inward begins here.</p>
-  <p>We have received your reading request. Your Life Blueprint will be delivered within 24–48 hours.</p>
+  <p>We have received your reading request. Your Life Map Reading will be delivered within 24–48 hours.</p>
   <p>With light,<br><strong>NAKSH369</strong></p>
   <p style="font-size:11px;color:#404060;margin-top:32px;">For spiritual guidance and entertainment purposes only.</p>
 </div>`,
@@ -116,7 +116,7 @@ export async function sendBlueprintWhatsApp(
       formattedTo = `whatsapp:${formattedTo}`;
     }
 
-    const body = `✨ *NAKSH369 Life Blueprint Ready*\n\nDear ${clientName},\n\nYour personalized Life Blueprint has been prepared.\n\n📄 Download here:\n${pdfUrl}\n\nWith cosmic light 🙏\n_NAKSH369_`;
+    const body = `✨ *NAKSH369 Life Map Reading Ready*\n\nDear ${clientName},\n\nYour personalized Life Map Reading has been prepared.\n\n📄 Download here:\n${pdfUrl}\n\nWith cosmic light 🙏\n_NAKSH369_`;
 
     const params = new URLSearchParams({
       From: fromNumber,
@@ -158,11 +158,11 @@ function buildEmailHtml(clientName: string, pdfUrl: string): string {
   <div style="max-width:600px;margin:0 auto;padding:40px 24px;">
     <div style="border-bottom:1px solid #D4A820;padding-bottom:24px;margin-bottom:28px;">
       <h1 style="color:#D4A820;font-size:24px;letter-spacing:4px;margin:0 0 6px;">NAKSH369</h1>
-      <p style="color:#A0A0C0;font-size:13px;margin:0;">Your Life Blueprint Has Arrived</p>
+      <p style="color:#A0A0C0;font-size:13px;margin:0;">Your Life Map Reading Has Arrived</p>
     </div>
     <p style="color:#C8C8E0;line-height:1.8;">Dear ${clientName},</p>
     <p style="color:#C8C8E0;line-height:1.8;">
-      Your personalized Life Blueprint has been prepared with care and cosmic precision.
+      Your personalized Life Map Reading has been prepared with care and cosmic precision.
       Within it you will find deep insights into your life path, purpose, relationships,
       and the energies shaping your year ahead.
     </p>
@@ -172,7 +172,7 @@ function buildEmailHtml(clientName: string, pdfUrl: string): string {
          style="display:inline-block;background:linear-gradient(135deg,#D4A820,#F0D080);
                 color:#0A0612;text-decoration:none;padding:14px 40px;
                 font-weight:bold;font-size:14px;letter-spacing:1px;">
-        Download Your Blueprint ✨
+        Download Your Life Map Reading ✨
       </a>
     </div>
     <p style="color:#C8C8E0;line-height:1.8;">

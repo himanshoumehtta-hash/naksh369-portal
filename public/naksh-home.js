@@ -548,7 +548,7 @@
 
             <div class="mt-5 pt-4 border-t border-sand flex items-center justify-between gap-2">
               <button type="button" data-toggle-blueprint="${item.id}" class="text-xs font-semibold text-goldDark hover:text-ink transition inline-flex items-center gap-1">
-                ${isOpen ? 'Hide Workflow Steps' : 'Inspect Workflow Blueprint'}
+                ${isOpen ? 'Hide Workflow Steps' : 'Inspect Workflow Steps'}
               </button>
               <button type="button" data-open-booking="AI Automation: ${item.title}" class="text-xs font-semibold bg-obsidian hover:bg-slateDeep text-ivory px-3.5 py-2 rounded-full transition">
                 Build This

@@ -30,7 +30,7 @@ export async function generateBlueprintWithClaude(input: BlueprintInput): Promis
   } catch (err) { console.error('Chart fetch error:', err); }
 
   let html = `<div class="blueprint">`;
-  html += `<h2>Life Blueprint for ${escapeHtml(input.name)}</h2>`;
+  html += `<h2>Life Map Reading for ${escapeHtml(input.name)}</h2>`;
   html += `<p><strong>Date of Birth:</strong> ${escapeHtml(input.dob)} | <strong>Time:</strong> ${escapeHtml(input.birthTime || 'Not provided')} | <strong>Place:</strong> ${escapeHtml(input.birthPlace)}</p>`;
 
   // 1. Numerology

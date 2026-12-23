@@ -36,7 +36,7 @@ export default function LocalHome({ lang }: { lang: Lang }) {
   const h2 = { fontFamily: 'var(--f-display)', fontWeight: 400, fontSize: 'clamp(24px,3vw,34px)', color: 'var(--teal-deep)', margin: '0 0 18px' } as const;
   const sec = { padding: 'clamp(40px,6vw,72px) 20px', maxWidth: '900px', margin: '0 auto' } as const;
   const band = { background: 'var(--cream-2)' } as const;
-  const offers: [string, string, string][] = [['Moment', t.free, t.moment], ['Ask', P.ask, t.ask], ['Spark', P.spark, t.spark], ['Blueprint', P.bp, t.bp]];
+  const offers: [string, string, string][] = [['Moment', t.free, t.moment], ['Ask', P.ask, t.ask], ['Spark', P.spark, t.spark], ['Life Map', P.bp, t.bp]];
   const pickLang = (code: string, href: string) => { try { localStorage.setItem('naksh_lang', code); } catch {} window.location.href = href; };
   return (
     <main dir={t.dir} lang={lang} style={{ fontFamily: 'var(--f-sans)', color: 'var(--warm-mid)', background: 'var(--cream)' }}>

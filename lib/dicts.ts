@@ -15,7 +15,7 @@ export const DICTS: Record<Lang, Dict> = {
   "alsoTitle": "التاروت وقراءة الكف",
   "tarot": "التاروت: سحب أوراق لسؤالك، مع شرح كل ورقة بلغة واضحة.",
   "palm": "قراءة الكف: قراءة خطوط اليدين وشكلهما من صور واضحة لكلتا الكفين.",
-  "alsoNote": "تُقدَّم بأسعار Ask وSpark وBlueprint نفسها، وهي للتأمل وليست تنبؤاً.",
+  "alsoNote": "تُقدَّم بأسعار Ask وSpark وLife Map نفسها، وهي للتأمل وليست تنبؤاً.",
   "askTitle": "سؤال واحد، وإجابة خلال ساعتين.",
   "steps": [
    [
@@ -106,7 +106,7 @@ export const DICTS: Record<Lang, Dict> = {
   "alsoTitle": "Tarot y quiromancia",
   "tarot": "Tarot: una tirada para tu pregunta, con cada carta explicada en lenguaje claro.",
   "palm": "Quiromancia: una lectura de las líneas y la forma de tus manos a partir de fotos nítidas de ambas palmas.",
-  "alsoNote": "Tienen los mismos precios que Ask, Spark y Blueprint, y son para reflexionar, no predicciones.",
+  "alsoNote": "Tienen los mismos precios que Ask, Spark y Life Map, y son para reflexionar, no predicciones.",
   "askTitle": "Una pregunta, respuesta en dos horas.",
   "steps": [
    [
@@ -197,7 +197,7 @@ export const DICTS: Record<Lang, Dict> = {
   "alsoTitle": "Tarot et chiromancie",
   "tarot": "Tarot : un tirage pour votre question, chaque carte expliquée simplement.",
   "palm": "Chiromancie : une lecture des lignes et de la forme de vos mains à partir de photos nettes de vos deux paumes.",
-  "alsoNote": "Mêmes tarifs que Ask, Spark et Blueprint. Ce sont des outils de réflexion, pas des prédictions.",
+  "alsoNote": "Mêmes tarifs que Ask, Spark et Life Map. Ce sont des outils de réflexion, pas des prédictions.",
   "askTitle": "Une question, une réponse en deux heures.",
   "steps": [
    [
@@ -288,7 +288,7 @@ export const DICTS: Record<Lang, Dict> = {
   "alsoTitle": "Tarot und Handlesen",
   "tarot": "Tarot: eine Legung für Ihre Frage, jede Karte in klarer Sprache erklärt.",
   "palm": "Handlesen: eine Deutung der Linien und der Form Ihrer Hände anhand scharfer Fotos beider Handflächen.",
-  "alsoNote": "Zu denselben Preisen wie Ask, Spark und Blueprint. Sie dienen der Reflexion, nicht der Vorhersage.",
+  "alsoNote": "Zu denselben Preisen wie Ask, Spark und Life Map. Sie dienen der Reflexion, nicht der Vorhersage.",
   "askTitle": "Eine Frage, Antwort in zwei Stunden.",
   "steps": [
    [
@@ -379,7 +379,7 @@ export const DICTS: Record<Lang, Dict> = {
   "alsoTitle": "टैरो और हस्तरेखा",
   "tarot": "टैरो: आपके प्रश्न के लिए कार्ड का फैलाव, हर कार्ड सरल भाषा में समझाया गया।",
   "palm": "हस्तरेखा: दोनों हथेलियों की साफ़ तस्वीरों से हाथ की रेखाओं और आकार की रीडिंग।",
-  "alsoNote": "Ask, Spark और Blueprint की ही कीमतों पर। ये चिंतन के लिए हैं, भविष्यवाणी नहीं।",
+  "alsoNote": "Ask, Spark और Life Map की ही कीमतों पर। ये चिंतन के लिए हैं, भविष्यवाणी नहीं।",
   "askTitle": "एक प्रश्न, दो घंटे में उत्तर।",
   "steps": [
    [

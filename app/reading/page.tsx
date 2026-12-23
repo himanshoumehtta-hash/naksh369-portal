@@ -74,7 +74,7 @@ export default function ReadingPage() {
       <main style={{ background: 'var(--cream-2)', minHeight: '100vh', paddingBottom: '60px' }}>
         <div className="naksh-page" style={{ maxWidth: '680px' }}>
           <div style={{ padding: 'clamp(32px,5vw,60px) 0 32px' }}>
-            <div className="naksh-sec-label">Life Blueprint Request</div>
+            <div className="naksh-sec-label">Life Map Reading Request</div>
             <h1 className="naksh-sec-h">Tell Us About <em>Your Birth</em></h1>
             <p className="naksh-sec-sub">The more precise your birth data, the deeper your reading.</p>
           </div>

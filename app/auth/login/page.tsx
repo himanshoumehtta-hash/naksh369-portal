@@ -39,7 +39,7 @@ export default function LoginPage() {
             <div className="naksh-sec-label" style={{ justifyContent: 'center' }}>Welcome Back</div>
             <h1 className="naksh-sec-h">Sign In</h1>
             <p className="naksh-sec-sub" style={{ margin: '0 auto', textAlign: 'center' }}>
-              Access your blueprints and readings
+              Access your readings
             </p>
           </div>
           <div className="naksh-card">
