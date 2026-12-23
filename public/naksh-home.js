@@ -61,7 +61,7 @@
         featured: false,
         bullets: [
           'A 20-minute video call on your decision or goal',
-          'A clear answer on whether the 90-day programme fits, and your next step',
+          'A clear answer on whether the Growth Blueprint fits, and your next step',
           'No fee: the struck price is what this call is worth'
         ]
       },
@@ -81,7 +81,7 @@
       {
         id: 'leadership-90',
         badge: 'Programme',
-        title: '90-Day Mentoring Programme',
+        title: 'Growth Blueprint',
         usdBase: 2050,
         unit: '12 weekly sessions',
         featured: false,
@@ -224,7 +224,7 @@
         verticalLabel: 'Lead Funnel · /free-chart',
         tier: 'Priority #1',
         title: 'Free Birth Chart → Automated Qualification & Routing',
-        problem: 'Visitors who request a free birth chart have vastly different needs—some want a ₹1,499 reading, while others are Dubai founders who need the 90-Day Mentoring Programme.',
+        problem: 'Visitors who request a free birth chart have vastly different needs—some want a ₹1,499 reading, while others are Dubai founders who need the Growth Blueprint.',
         workflow: ['User submits birth details on /free-chart', 'AI scores intent (executive decision vs. personal reading)', 'Routes to either /readings checkout or 20-min Fit Call'],
         value: 'Monetises entry-level traffic automatically while protecting Himanshou’s calendar for high-ticket advisory.'
       },
@@ -251,7 +251,7 @@
         verticalLabel: 'Retention · 90-Day & Annual',
         tier: 'Priority #4',
         title: 'Post-Session Timing Alerts & Activation Stack™ Nudges',
-        problem: 'Clients value the WhatsApp check-ins in the 90-Day Mentoring Programme and the Founder Annual Advisory, plus Activation Stack™ reminders, but manual tracking does not scale.',
+        problem: 'Clients value the WhatsApp check-ins in the Growth Blueprint and the Founder Annual Advisory, plus Activation Stack™ reminders, but manual tracking does not scale.',
         workflow: ['Key launch/signing dates & Stack levers saved', 'Automated WhatsApp check-in fires 7 days before key window', 'Client replies feed directly to Himanshou’s prep brief'],
         value: 'Turns one-off sessions into sticky multi-quarter advisory relationships.'
       },
@@ -296,7 +296,7 @@
       { q: "Is NAKSH369® predicting my future?", a: "No. Every session is guidance for reflection, never a prediction, and no outcome is guaranteed. The chart frames the conversation, and the plan is written in plain language. Your decisions remain your own." },
       { q: "Do I need to believe in astrology?", a: "No. The plan is in plain business language, so it is useful either way." },
       { q: "What happens on the free 20-minute fit call?", a: "The call is free, valued at AED 750. You talk through the decision in front of you, Himanshou checks honestly whether NAKSH369 is the right fit, and you leave with a clear next step, with no obligation. He keeps these calls for people ready to act on a decision in the next 90 days. If it isn’t the right time, he will point you to the free MOMENT Discovery or a reading instead." },
-      { q: "What is the 90-Day Mentoring Programme?", a: "For one defining decision or change, Himanshou works beside you for 90 days: a plan in plain language, the timing for each step and his guidance while you put it in place. It is AED 7,500, and the scope and fee are confirmed in writing after the fit call, before anything is booked." },
+      { q: "What is the Growth Blueprint?", a: "It is Himanshou’s 90-day programme, built for founders whose every big deal depends on them. For one defining decision or change, he works beside you for 90 days: a plan in plain language, the timing for each step and his guidance while you put it in place. It is AED 7,500, and the scope and fee are confirmed in writing after the fit call, before anything is booked." },
       { q: 'I live outside India. Can I still book a session?', a: 'Yes. Every session is an online video call, so you can join from Dubai, Singapore, London, Sydney, the US or anywhere else. Himanshou has lived and worked in London, Singapore, the USA and India, and NAKSH369 is run from Dubai. Your written decision note comes the same day.' },
       { q: 'How do time zones work?', a: 'Tell us your city when you book, and we agree a session time that suits you. Your chart is calculated for your exact place of birth and its time zone, wherever in the world you were born.' },
       { q: 'How do I pay from outside India?', a: 'Prices show in USD, AED, GBP, EUR, SGD, AUD or INR. Today you can pay by the UAE QR code to Mehtta Nova FZCO in Dubai, or by UPI in India. Card payment for other countries is not open yet, so if neither works for you, message us on WhatsApp before you book.' },

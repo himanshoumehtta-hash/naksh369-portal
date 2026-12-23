@@ -306,7 +306,7 @@ export const HOME_HTML = `
         <div class="max-w-3xl mb-10">
           <div class="text-xs uppercase tracking-[0.2em] text-goldLight font-semibold mb-2">The Growth Blueprint · For founders</div>
           <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Your business is growing, but every big deal still depends on you.</h2>
-          <p class="text-ivorySoft mt-4 text-base leading-relaxed">The Growth Blueprint is Himanshou’s programme for founders, focused on complex deals, sales leadership, AI and execution. It runs on the MOMENT method, his five-step way to turn a decision into action. He strategises and hand-holds. You lead the change.</p>
+          <p class="text-ivorySoft mt-4 text-base leading-relaxed">The Growth Blueprint is Himanshou’s programme for founders, focused on complex deals, sales leadership, AI and execution. It runs for 90 days (AED 7,500, with 12 weekly sessions) on the MOMENT method, his five-step way to turn a decision into action. He strategises and hand-holds. You lead the change.</p>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
             <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5">
@@ -344,7 +344,7 @@ export const HOME_HTML = `
             <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ivory">
               Structured engagements with written clarity.
             </h2>
-            <p class="text-sm text-ivorySoft mt-3 max-w-2xl leading-relaxed">Start with a <strong class="text-ivory">free 20-minute fit call</strong> (<span class="line-through opacity-70">AED 750</span> free). Then, if it fits, the <strong class="text-ivory">90-Day Mentoring Programme, AED 7,500</strong> for 12 weekly sessions.</p>
+            <p class="text-sm text-ivorySoft mt-3 max-w-2xl leading-relaxed">Start with a <strong class="text-ivory">free 20-minute fit call</strong> (<span class="line-through opacity-70">AED 750</span> free). Then, if it fits, the <strong class="text-ivory">Growth Blueprint, AED 7,500</strong>: 90 days, with 12 weekly sessions.</p>
           </div>
           <div class="text-xs text-ivorySoft/80 bg-charcoal border border-white/10 rounded-xl px-4 py-2.5">
             Showing fees in <strong id="activeCurrencyLabel" class="text-goldLight">USD ($)</strong> · Regional rates set for AED, USD, GBP, SGD, AUD.

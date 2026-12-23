@@ -23,9 +23,9 @@ export function toPCur(c: string): PCur { return (PCURS as string[]).includes(c)
 
 export type Offer = { id: OfferId; step: string; name: string; who: string; gets: string[]; unit: string; note?: string };
 export const OFFERS: Offer[] = [
-  { id: 'dr', step: 'Start here', name: 'Free 20-Minute Fit Call', who: 'Your decision or goal, and whether the 90-day programme fits.', gets: ['One 20-minute video call', 'A clear answer on whether the programme fits, and your next step', 'No fee: the price shown is what this call is worth'], unit: 'one call' },
+  { id: 'dr', step: 'Start here', name: 'Free 20-Minute Fit Call', who: 'Your decision or goal, and whether the Growth Blueprint fits.', gets: ['One 20-minute video call', 'A clear answer on whether the programme fits, and your next step', 'No fee: the price shown is what this call is worth'], unit: 'one call' },
   { id: 'tb', step: 'Core', name: 'Career or Venture Timing Blueprint', who: 'The next three years of your career or business.', gets: ['A written three-year timing view', 'Two 45-minute video sessions', 'The windows to watch for moves, launches and signings'], unit: 'one engagement' },
-  { id: 'lt', step: 'Programme', name: '90-Day Mentoring Programme', who: 'A career or leadership move, a business that needs to grow, or a new chapter after 40.', gets: ['12 weekly one-to-one sessions', 'Himanshou strategises and hand-holds. You lead the change.', 'Timing windows and WhatsApp check-ins between sessions'], unit: '90 days' },
+  { id: 'lt', step: 'Programme', name: 'Growth Blueprint (90 days)', who: 'A career or leadership move, a business that needs to grow, or a new chapter after 40.', gets: ['12 weekly one-to-one sessions', 'Himanshou strategises and hand-holds. You lead the change.', 'Timing windows and WhatsApp check-ins between sessions'], unit: '90 days' },
   { id: 'fa', step: 'By application', name: 'Founder Annual Advisory', who: 'Founders and owners who want a standing sounding board.', gets: ['A 60-minute call every month', 'Dates for launches, signings and big announcements', 'Name checks for new ventures, priority WhatsApp'], unit: 'a year', note: 'or the Blueprint fee each month' },
 ];
 export const COUPLES = { id: 'cf' as OfferId, name: 'Couples and family', text: 'Marriage, compatibility, parenting teenagers and big family moves, read from the family’s birth charts, in a Couples Intensive or an Extended Couples Programme.' };
@@ -129,7 +129,7 @@ export const FAQ = (cur: PCur): [string, string][] => [
   ['Do I need to believe in astrology?', 'No. The chart frames the conversation, and the written decision note is in plain business language, so it is useful either way.'],
   ['How do sessions work across time zones?', 'Sessions are online video calls, and times are offered in your own time zone, whether you are in Dubai, Singapore, Australia, the UK or the US.'],
   ['Which languages can I use?', 'English or Hindi, or Arabic, Spanish, French or German with translation support.'],
-  ['How much does it cost, and how do I pay?', `The first step, a 20-minute fit call, is free (valued at ${price('dr', cur)}), and the 90-day programme is ${price('lt', cur)}. After the fit call we confirm the fee, the scope and how to pay in writing, before anything is booked.`],
+  ['How much does it cost, and how do I pay?', `The first step, a 20-minute fit call, is free (valued at ${price('dr', cur)}), and the Growth Blueprint, a 90-day programme, is ${price('lt', cur)}. After the fit call we confirm the fee, the scope and how to pay in writing, before anything is booked.`],
   ['What will you never do?', 'We never predict death or lifespan, shares or the stock market, gambling, elections or anything to do with drugs, and a session is not legal, financial, medical or investment advice.'],
   ['Is my information private?', 'We use your details only to prepare your sessions and to contact you about them. We never sell or share them, and we delete them when you ask.'],
   ['Can I get a shorter reading instead?', `Yes. NAKSH369 readings start at ${PRICES[cur as keyof typeof PRICES]?.ask ?? PRICES.USD.ask}, and the birth chart is free.`],
