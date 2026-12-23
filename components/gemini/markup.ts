@@ -115,7 +115,7 @@ export const HOME_HTML = `
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-gold/30 text-xs text-goldLight">
               <span class="w-2 h-2 rounded-full bg-gold"></span>
-              <span id="heroEyebrow">Life &amp; Growth Strategist · Ancient Wisdom. Modern Strategy. · Dubai · Singapore · Australia · London · US</span>
+              <span id="heroEyebrow">Life &amp; Growth Strategist · Know your moment. Make better decisions. Build a better future. · Dubai · Singapore · Australia · London · US</span>
             </div>
 
             <h1 id="heroHeadline" class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-ivory leading-[1.08] tracking-tight">
@@ -300,6 +300,41 @@ export const HOME_HTML = `
       </div>
     </section>
 
+    <!-- Growth Blueprint for founders (Dec 23) -->
+    <section id="growth-blueprint" class="bg-obsidian py-16 lg:py-20 border-b border-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <div class="text-xs uppercase tracking-[0.2em] text-goldLight font-semibold mb-2">The Growth Blueprint · For founders</div>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Your business is growing, but every big deal still depends on you.</h2>
+          <p class="text-ivorySoft mt-4 text-base leading-relaxed">The Growth Blueprint is Himanshou’s programme for founders, focused on complex deals, sales leadership, AI and execution. It runs on the MOMENT method, his five-step way to turn a decision into action. He strategises and hand-holds. You lead the change.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+            <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5">
+              <div class="text-goldLight font-editorial text-3xl font-semibold mb-2">1</div>
+              <p class="text-sm text-ivorySoft leading-relaxed"><strong class="text-ivory">Define</strong> the real decision and what is at stake.</p>
+            </div>
+            <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5">
+              <div class="text-goldLight font-editorial text-3xl font-semibold mb-2">2</div>
+              <p class="text-sm text-ivorySoft leading-relaxed"><strong class="text-ivory">Separate</strong> the evidence, the assumptions and the emotions.</p>
+            </div>
+            <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5">
+              <div class="text-goldLight font-editorial text-3xl font-semibold mb-2">3</div>
+              <p class="text-sm text-ivorySoft leading-relaxed"><strong class="text-ivory">Compare</strong> your options and their trade-offs.</p>
+            </div>
+            <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5">
+              <div class="text-goldLight font-editorial text-3xl font-semibold mb-2">4</div>
+              <p class="text-sm text-ivorySoft leading-relaxed"><strong class="text-ivory">Choose</strong> one practical next action, with a deadline.</p>
+            </div>
+            <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5">
+              <div class="text-goldLight font-editorial text-3xl font-semibold mb-2">5</div>
+              <p class="text-sm text-ivorySoft leading-relaxed"><strong class="text-ivory">Revisit</strong> the decision after 30 and 90 days, and learn from the result.</p>
+            </div>
+        </div>
+        <p class="text-ivorySoft text-base leading-relaxed max-w-3xl mb-6">You don’t just get a reading. You leave with a decision, a plan and someone holding you to it. Vedic timing is there as an optional lens for reflection, never a prediction.</p>
+        <button type="button" data-open-booking="Growth Blueprint — 20-Min Fit Call" class="inline-flex items-center gap-2 bg-gold hover:bg-goldDark text-ivory font-semibold px-6 py-3.5 rounded-full text-sm transition">Start with a free 20-minute fit call <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+    </section>
+
     <!-- Private Advisory Tiers (Live Currency Conversion) -->
     <section id="advisory-offers" class="bg-obsidian py-16 lg:py-20 border-b border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -356,7 +391,7 @@ export const HOME_HTML = `
           <div class="lg:col-span-7 space-y-5">
             <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold">About Himanshou</div>
             <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink leading-tight">
-              Himanshou Mehtta: Life &amp; Growth Strategist. Ancient Wisdom. Modern Strategy.
+              Himanshou Mehtta: Life &amp; Growth Strategist. Know your moment. Make better decisions. Build a better future.
             </h2>
             <p class="text-sm sm:text-base text-ink leading-relaxed">
               For years Himanshou sat in boardrooms helping banks and enterprises make big technology decisions. He learned that the best plan fails at the wrong time, and the right time needs a calm mind. Today he is a Life &amp; Growth Strategist: he uses Vedic astrology to read the moment, ancient stories to explain it, and his sales and AI experience to turn it into growth.
