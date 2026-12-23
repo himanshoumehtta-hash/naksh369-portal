@@ -423,7 +423,7 @@ export const HOME_HTML = `
             </div>
             <div class="grid sm:grid-cols-2 gap-3 pt-2">
               <div class="rounded-xl p-4 border-l-4 border-l-goldDark bg-ivorySoft"><div class="text-xs uppercase tracking-wider text-goldDark font-semibold">Vision</div><p class="text-sm text-ink mt-1 leading-relaxed">No one should face a defining decision alone. NAKSH369 becomes the world’s most trusted guide for life’s defining moments, joining India’s ancient wisdom with modern strategy.</p></div>
-              <div class="rounded-xl p-4 border-l-4 border-l-goldDark bg-ivorySoft"><div class="text-xs uppercase tracking-wider text-goldDark font-semibold">Mission</div><p class="text-sm text-ink mt-1 leading-relaxed">Help professionals, leaders and founders make life’s defining decisions with clarity, calm and the right timing, and grow with a guide beside them.</p></div>
+              <div class="rounded-xl p-4 border-l-4 border-l-goldDark bg-ivorySoft"><div class="text-xs uppercase tracking-wider text-goldDark font-semibold">Mission</div><p class="text-sm text-ink mt-1 leading-relaxed">Help founders, leaders and professionals turn life’s defining decisions into clear action, with a proven method, the right timing and a guide who holds them to it.</p></div>
             </div>
           </div>
 
