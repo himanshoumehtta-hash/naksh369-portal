@@ -1,6 +1,6 @@
 import { PRICES } from '@/lib/currency';
 // NAKSH369 Private Advisory: offers, prices, markets and copy for the premium pages.
-// Prices are AED (proposed in the "Positioning and high-ticket client plan", 20 Dec 2026; Strategy Session and 90-day programme set by Himanshou on 22 Dec 2026)
+// Prices are AED (proposed in the "Positioning and high-ticket client plan", 20 Dec 2026; fit call and 90-day programme set by Himanshou on 22 Dec 2026; programme named Growth Blueprint on 23 Dec 2026)
 // converted at the UAE Central Bank rates of 14 Dec 2026 and rounded. Edit here to change them.
 
 export type PCur = 'AED' | 'USD' | 'GBP' | 'EUR' | 'SGD' | 'AUD';
