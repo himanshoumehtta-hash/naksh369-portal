@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.naksh369.com'),
   alternates: { canonical: '/', languages: { en: '/', hi: '/hi', ar: '/ar', es: '/es', fr: '/fr', de: '/de' } },
   openGraph: { title: 'NAKSH369® · Know Your Moment®', description: 'NAKSH369 · Know Your Moment®. Himanshou Mehtta, Life & Growth Strategist: Vedic astrology, numerology and growth strategy, from Dubai, available worldwide.', url: 'https://www.naksh369.com/', siteName: 'NAKSH369', type: 'website' },
-  keywords: 'astrology, numerology, life path, vedic astrology, blueprint, naksh369',
+  keywords: 'life and growth strategy, vedic astrology, numerology, decision timing, Himanshou Mehtta, naksh369',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
