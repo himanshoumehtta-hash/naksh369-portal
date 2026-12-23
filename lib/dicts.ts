@@ -40,20 +40,20 @@ export const DICTS: Record<Lang, Dict> = {
   "faqTitle": "أسئلة شائعة",
   "faq": [
    [
-    "من هو هيمانشو ميهتا، ولماذا أثق به في قرار كبير؟",
-    "هيمانشو هو Life & Growth Strategist. أمضى عقدًا في بناء أعمال الخدمات لشركات تقنية عالمية وقيادة صفقات تحوّل كبرى لبنوك كبيرة، ونال عضوية President’s Club مرتين، وقاد فريقًا من 30 شخصًا بصفته مديرًا. وبصفته مؤسسًا، نمّى شركته الخاصة من الصفر إلى 500 موظف خلال 18 شهرًا. عمل في لندن وسنغافورة والولايات المتحدة والهند، ويدير اليوم NAKSH369 من دبي."
+    "لمن صُمّمت NAKSH369؟",
+    "للمؤسسين وقادة المبيعات والمديرين التنفيذيين والمهنيين الكبار الذين يواجهون قراراً مصيرياً ولا يريدون اتخاذه وحدهم. نبدأ بفئة واحدة: المؤسسون الذين لا تستطيع أعمالهم النمو لأن كل صفقة كبيرة لا تزال تعتمد عليهم. ويساعد هيمانشو أيضاً في تغيير المسار المهني، وإعادة البدء بعد الأربعين، والقرارات الشخصية الكبرى."
    ],
    [
-    "مع من يعمل؟",
-    "مع المهنيين الكبار وقادة المبيعات والمديرين التنفيذيين والمؤسسين الذين يواجهون قرارًا مصيريًا، في بلدهم أو عبر الحدود: تغيير مسار مهني أو انتقال إلى الخارج، أو إطلاق أو توسّع، أو عرض كبير أو شراكة، أو كيفية النمو مع الحفاظ على الرفاه والسعادة في العمل."
+    "ما الفرق بينه وبين المنجّم أو المدرّب أو المستشار؟",
+    "المدرّب يقدّم العقلية والمساءلة، لكن قلّة منهم أبرموا صفقة كبيرة أو بنوا فريقاً. والمنجّم يقرأ التوقيت، لكنه نادراً ما يفهم العمل الذي يقف وراء السؤال. والمستشار يقدّم الاستراتيجية، لكنه يتجاهل التوقيت وراحتك. يجمع هيمانشو الثلاثة، ويضيف خبرة عملية في الذكاء الاصطناعي، ويعمل بمنهجه الخاص MOMENT، فتخرج بقرار وخطة، لا بقراءة فقط."
    ],
    [
-    "هل سيقوم بالعمل نيابةً عني؟",
-    "لا، وهذا مقصود. هو يضع الاستراتيجية ويرافقك خطوة بخطوة، وأنت من يقود التغيير. يضع هيمانشو معك الخطة والتوقيت والخطوات التالية، ثم يبقى إلى جانبك بينما تنفّذها أنت وفريقك."
+    "ما هو منهج MOMENT؟",
+    "طريقة هيمانشو لتحويل القرار إلى فعل في خمس خطوات: (1) حدّد القرار الحقيقي وما على المحك؛ (2) افصل الحقائق عن الافتراضات والمشاعر؛ (3) قارن خياراتك ومزايا كل منها وعيوبه؛ (4) اختر خطوة عملية تالية بموعد نهائي؛ (5) راجع القرار بعد 30 و90 يوماً وتعلّم من النتيجة."
    ],
    [
-    "ماذا يحدث في مكالمة التعارف المجانية لمدة 20 دقيقة؟",
-    "المكالمة مجانية، وقيمتها 750 درهمًا. تتحدث عن القرار الذي أمامك، ويتحقق هيمانشو بصدق مما إذا كانت NAKSH369 مناسبة لك، وتخرج بخطوة تالية واضحة، دون أي التزام. يخصّص هذه المكالمات لمن هم مستعدون للتصرف خلال الأيام التسعين القادمة."
+    "كيف أبدأ؟",
+    "احجز مكالمة تعارف مجانية لمدة 20 دقيقة، قيمتها 750 درهماً. تتحدث عن القرار الذي أمامك، ويتحقق هيمانشو بصدق مما إذا كانت NAKSH369 مناسبة لك، وتخرج بخطوة تالية واضحة دون أي التزام. يخصّص هذه المكالمات لمن هم مستعدون للتصرف خلال الأيام التسعين القادمة."
    ],
    [
     "ما هي NAKSH369؟",
@@ -131,20 +131,20 @@ export const DICTS: Record<Lang, Dict> = {
   "faqTitle": "Preguntas frecuentes",
   "faq": [
    [
-    "¿Quién es Himanshou Mehtta y por qué confiarle una gran decisión?",
-    "Himanshou es Life & Growth Strategist. Pasó una década creando negocios de servicios para empresas tecnológicas globales y liderando grandes acuerdos de transformación para bancos importantes, logró el President’s Club dos veces y dirigió un equipo de 30 personas como Director. Como fundador, hizo crecer su propia empresa de cero a 500 personas en 18 meses. Ha trabajado en Londres, Singapur, Estados Unidos e India, y hoy dirige NAKSH369 desde Dubái."
+    "¿Para quién es NAKSH369?",
+    "Para fundadores, líderes comerciales, directivos y profesionales sénior que se enfrentan a una decisión decisiva y no quieren tomarla solos. Empezamos con un grupo: fundadores cuyo negocio no puede crecer porque cada gran operación todavía depende de ellos. Himanshou también ayuda con cambios de carrera, la reinvención después de los 40 y grandes decisiones personales."
    ],
    [
-    "¿Con quién trabaja?",
-    "Con profesionales sénior, líderes comerciales, directivos y fundadores ante una decisión decisiva, en su país o entre fronteras: un cambio de carrera o una mudanza al extranjero, un lanzamiento o una expansión, una gran propuesta o alianza, o cómo crecer cuidando el bienestar y la felicidad en el trabajo."
+    "¿En qué se diferencia de un astrólogo, un coach o un consultor?",
+    "Un coach aporta mentalidad y responsabilidad, pero pocos han cerrado una gran operación o creado un equipo. Un astrólogo interpreta el momento, pero rara vez entiende el negocio detrás de la pregunta. Un consultor aporta estrategia, pero ignora el momento y tu bienestar. Himanshou reúne los tres, añade experiencia práctica en IA y trabaja con su propio Método MOMENT, para que salgas con una decisión y un plan, no solo con una lectura."
    ],
    [
-    "¿Hará el trabajo por mí?",
-    "No, y es a propósito. Él diseña la estrategia y te acompaña. Tú lideras el cambio. Himanshou define contigo el plan, el momento y los próximos pasos, y te acompaña mientras tú y tu equipo los ponéis en marcha."
+    "¿Qué es el Método MOMENT?",
+    "La forma de Himanshou de convertir una decisión en acción, en cinco pasos: (1) define la decisión real y lo que está en juego; (2) separa los hechos, las suposiciones y las emociones; (3) compara tus opciones y sus ventajas e inconvenientes; (4) elige una acción concreta, con fecha límite; (5) revisa la decisión a los 30 y 90 días y aprende del resultado."
    ],
    [
-    "¿Qué pasa en la llamada gratuita de 20 minutos?",
-    "La llamada es gratuita, valorada en AED 750. Hablas de la decisión que tienes delante, Himanshou comprueba con honestidad si NAKSH369 es lo adecuado para ti y te vas con un próximo paso claro, sin compromiso. Reserva estas llamadas para quienes están listos para actuar en los próximos 90 días."
+    "¿Cómo empiezo?",
+    "Reserva una llamada gratuita de 20 minutos, valorada en AED 750. Hablas de la decisión que tienes delante, Himanshou comprueba con honestidad si NAKSH369 es lo adecuado para ti y te vas con un próximo paso claro, sin compromiso. Reserva estas llamadas para quienes están listos para actuar en los próximos 90 días."
    ],
    [
     "¿Qué es NAKSH369?",
@@ -222,20 +222,20 @@ export const DICTS: Record<Lang, Dict> = {
   "faqTitle": "Questions fréquentes",
   "faq": [
    [
-    "Qui est Himanshou Mehtta, et pourquoi lui confier une grande décision ?",
-    "Himanshou est Life & Growth Strategist. Il a passé dix ans à bâtir des activités de services pour des entreprises technologiques mondiales et à mener de grands contrats de transformation pour de grandes banques, a obtenu deux fois le President’s Club et a dirigé une équipe de 30 personnes en tant que Director. En tant que fondateur, il a fait passer sa propre entreprise de zéro à 500 personnes en 18 mois. Il a travaillé à Londres, Singapour, aux États-Unis et en Inde, et dirige aujourd’hui NAKSH369 depuis Dubaï."
+    "À qui s’adresse NAKSH369 ?",
+    "Aux fondateurs, responsables commerciaux, dirigeants et cadres expérimentés face à une décision déterminante, qui ne veulent pas la prendre seuls. Nous commençons par un groupe : les fondateurs dont l’entreprise ne peut pas grandir parce que chaque grand contrat dépend encore d’eux. Himanshou accompagne aussi les changements de carrière, la réinvention après 40 ans et les grandes décisions personnelles."
    ],
    [
-    "Avec qui travaille-t-il ?",
-    "Avec des cadres dirigeants, des responsables commerciaux, des membres de direction et des fondateurs face à une décision déterminante, chez eux ou à l’international : un changement de carrière ou une expatriation, un lancement ou une expansion, une grande proposition ou un partenariat, ou comment grandir en préservant son bien-être et son bonheur au travail."
+    "En quoi est-ce différent d’un astrologue, d’un coach ou d’un consultant ?",
+    "Un coach apporte l’état d’esprit et la responsabilisation, mais peu ont conclu un grand contrat ou bâti une équipe. Un astrologue lit le bon moment, mais comprend rarement l’entreprise derrière la question. Un consultant apporte la stratégie, mais ignore le bon moment et votre bien-être. Himanshou réunit les trois, ajoute une pratique concrète de l’IA et travaille avec sa propre Méthode MOMENT, pour que vous repartiez avec une décision et un plan, pas seulement une lecture."
    ],
    [
-    "Va-t-il faire le travail à ma place ?",
-    "Non, et c’est voulu. Il définit la stratégie et vous accompagne. C’est vous qui menez le changement. Himanshou établit avec vous le plan, le bon moment et les prochaines étapes, puis reste à vos côtés pendant que vous et votre équipe les mettez en œuvre."
+    "Qu’est-ce que la Méthode MOMENT ?",
+    "La méthode de Himanshou pour transformer une décision en action, en cinq étapes : (1) définir la vraie décision et ses enjeux ; (2) séparer les faits, les hypothèses et les émotions ; (3) comparer vos options et leurs compromis ; (4) choisir une action concrète, avec une échéance ; (5) revoir la décision après 30 et 90 jours, et tirer les leçons du résultat."
    ],
    [
-    "Que se passe-t-il lors de l’appel gratuit de 20 minutes ?",
-    "L’appel est gratuit, d’une valeur de 750 AED. Vous parlez de la décision qui vous attend, Himanshou vérifie honnêtement si NAKSH369 vous convient, et vous repartez avec une prochaine étape claire, sans engagement. Il réserve ces appels aux personnes prêtes à agir dans les 90 prochains jours."
+    "Comment commencer ?",
+    "Réservez un appel gratuit de 20 minutes, d’une valeur de 750 AED. Vous parlez de la décision qui vous attend, Himanshou vérifie honnêtement si NAKSH369 vous convient, et vous repartez avec une prochaine étape claire, sans engagement. Il réserve ces appels aux personnes prêtes à agir dans les 90 prochains jours."
    ],
    [
     "Qu’est-ce que NAKSH369 ?",
@@ -313,20 +313,20 @@ export const DICTS: Record<Lang, Dict> = {
   "faqTitle": "Häufige Fragen",
   "faq": [
    [
-    "Wer ist Himanshou Mehtta, und warum sollte ich ihm eine große Entscheidung anvertrauen?",
-    "Himanshou ist Life & Growth Strategist. Er hat zehn Jahre lang Servicegeschäfte für globale Technologieunternehmen aufgebaut und große Transformationsprojekte für Großbanken geleitet, zweimal den President’s Club erreicht und als Director ein Team von 30 Personen geführt. Als Gründer hat er sein eigenes Unternehmen in 18 Monaten von null auf 500 Mitarbeitende gebracht. Er hat in London, Singapur, den USA und Indien gearbeitet und führt NAKSH369 heute von Dubai aus."
+    "Für wen ist NAKSH369?",
+    "Für Gründer, Vertriebsleiter, Vorstände und erfahrene Fachleute, die vor einer prägenden Entscheidung stehen und sie nicht allein treffen wollen. Wir beginnen mit einer Gruppe: Gründer, deren Unternehmen nicht wachsen kann, weil jedes große Geschäft noch von ihnen abhängt. Himanshou hilft auch bei Karrierewechseln, beim Neuanfang nach 40 und bei großen persönlichen Entscheidungen."
    ],
    [
-    "Mit wem arbeitet er?",
-    "Mit erfahrenen Fach- und Führungskräften, Vertriebsleitern, Vorständen und Gründern, die vor einer prägenden Entscheidung stehen, im eigenen Land oder über Grenzen hinweg: ein Karrierewechsel oder ein Umzug ins Ausland, ein Start oder eine Expansion, ein großes Angebot oder eine Partnerschaft, oder wie man wächst und dabei Wohlbefinden und Freude an der Arbeit behält."
+    "Was unterscheidet das von einem Astrologen, Coach oder Berater?",
+    "Ein Coach bringt Haltung und Verbindlichkeit, aber wenige haben ein großes Geschäft abgeschlossen oder ein Team aufgebaut. Ein Astrologe liest den Zeitpunkt, versteht aber selten das Geschäft hinter der Frage. Ein Berater bringt Strategie, übersieht aber den Zeitpunkt und Ihr Wohlbefinden. Himanshou vereint alle drei, bringt praktische KI-Erfahrung mit und arbeitet mit seiner eigenen MOMENT-Methode, damit Sie mit einer Entscheidung und einem Plan gehen, nicht nur mit einer Deutung."
    ],
    [
-    "Erledigt er die Arbeit für mich?",
-    "Nein, und das ist Absicht. Er entwickelt die Strategie und begleitet Sie. Sie führen die Veränderung. Himanshou legt mit Ihnen den Plan, den richtigen Zeitpunkt und die nächsten Schritte fest und bleibt an Ihrer Seite, während Sie und Ihr Team sie umsetzen."
+    "Was ist die MOMENT-Methode?",
+    "Himanshous Weg in fünf Schritten, eine Entscheidung in Handeln zu verwandeln: (1) die eigentliche Entscheidung und was auf dem Spiel steht klären; (2) Fakten, Annahmen und Gefühle trennen; (3) Optionen und ihre Vor- und Nachteile vergleichen; (4) eine konkrete nächste Handlung mit Frist wählen; (5) die Entscheidung nach 30 und 90 Tagen überprüfen und aus dem Ergebnis lernen."
    ],
    [
-    "Was passiert im kostenlosen 20-Minuten-Gespräch?",
-    "Das Gespräch ist kostenlos, im Wert von 750 AED. Sie sprechen über die Entscheidung, die vor Ihnen liegt, Himanshou prüft ehrlich, ob NAKSH369 zu Ihnen passt, und Sie gehen mit einem klaren nächsten Schritt, ohne Verpflichtung. Er hält diese Gespräche für Menschen frei, die in den nächsten 90 Tagen handeln wollen."
+    "Wie fange ich an?",
+    "Buchen Sie ein kostenloses 20-Minuten-Gespräch im Wert von 750 AED. Sie sprechen über die Entscheidung, die vor Ihnen liegt, Himanshou prüft ehrlich, ob NAKSH369 zu Ihnen passt, und Sie gehen mit einem klaren nächsten Schritt, ohne Verpflichtung. Er hält diese Gespräche für Menschen frei, die in den nächsten 90 Tagen handeln wollen."
    ],
    [
     "Was ist NAKSH369?",
@@ -404,20 +404,20 @@ export const DICTS: Record<Lang, Dict> = {
   "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
   "faq": [
    [
-    "हिमांशु मेहता कौन हैं, और बड़े फ़ैसले के लिए उन पर भरोसा क्यों करें?",
-    "हिमांशु एक Life & Growth Strategist हैं। उन्होंने दस साल तक वैश्विक टेक्नोलॉजी कंपनियों के लिए सर्विसेज़ बिज़नेस खड़े किए और बड़े बैंकों के लिए बड़े ट्रांसफ़ॉर्मेशन डील्स का नेतृत्व किया, दो बार President’s Club में जगह पाई और Director के रूप में 30 लोगों की टीम संभाली। एक संस्थापक के रूप में उन्होंने अपनी कंपनी को 18 महीनों में शून्य से 500 लोगों तक पहुँचाया। उन्होंने लंदन, सिंगापुर, अमेरिका और भारत में काम किया है, और आज NAKSH369 को दुबई से चलाते हैं।"
+    "NAKSH369 किसके लिए है?",
+    "उन संस्थापकों, सेल्स लीडर्स, CXO और वरिष्ठ प्रोफ़ेशनल्स के लिए जो किसी निर्णायक फ़ैसले के सामने हैं और उसे अकेले नहीं लेना चाहते। हम एक समूह से शुरू करते हैं: वे संस्थापक जिनका बिज़नेस इसलिए नहीं बढ़ पा रहा क्योंकि हर बड़ी डील अब भी उन्हीं पर टिकी है। हिमांशु करियर बदलने, 40 के बाद नई शुरुआत और बड़े निजी फ़ैसलों में भी मदद करते हैं।"
    ],
    [
-    "वे किसके साथ काम करते हैं?",
-    "वरिष्ठ प्रोफ़ेशनल्स, सेल्स लीडर्स, CXO और संस्थापकों के साथ, जो अपने देश में या सीमाओं के पार किसी निर्णायक फ़ैसले के सामने हैं: करियर बदलना या विदेश जाना, लॉन्च या विस्तार, कोई बड़ी पिच या साझेदारी, या काम में ख़ुशहाली और सुकून बनाए रखते हुए आगे बढ़ना।"
+    "यह किसी ज्योतिषी, कोच या कंसल्टेंट से अलग कैसे है?",
+    "कोच सोच और जवाबदेही देता है, पर कम ही कोच ने कोई बड़ी डील की हो या टीम बनाई हो। ज्योतिषी समय पढ़ता है, पर सवाल के पीछे का बिज़नेस शायद ही समझता है। कंसल्टेंट रणनीति देता है, पर समय और आपकी ख़ुशहाली को नज़रअंदाज़ करता है। हिमांशु तीनों को साथ लाते हैं, AI का व्यावहारिक अनुभव जोड़ते हैं और अपनी MOMENT पद्धति से काम करते हैं, ताकि आप सिर्फ़ एक रीडिंग नहीं, बल्कि एक फ़ैसला और एक योजना लेकर जाएँ।"
    ],
    [
-    "क्या वे मेरा काम मेरे लिए करेंगे?",
-    "नहीं, और ऐसा जानबूझकर है। वे रणनीति बनाते हैं और हर कदम पर साथ रहते हैं। बदलाव का नेतृत्व आप करते हैं। हिमांशु आपके साथ योजना, सही समय और अगले कदम तय करते हैं, और जब आप और आपकी टीम उन्हें लागू करते हैं, तब आपके साथ रहते हैं।"
+    "MOMENT पद्धति क्या है?",
+    "हिमांशु का पाँच कदमों वाला तरीक़ा, जो फ़ैसले को काम में बदलता है: (1) असली फ़ैसला और उसका दाँव तय करें; (2) तथ्य, अनुमान और भावनाएँ अलग करें; (3) विकल्पों और उनके फ़ायदे-नुक़सान की तुलना करें; (4) एक व्यावहारिक अगला कदम चुनें, समय-सीमा के साथ; (5) 30 और 90 दिन बाद फ़ैसले को फिर देखें और नतीजे से सीखें।"
    ],
    [
-    "मुफ़्त 20 मिनट की फ़िट कॉल में क्या होता है?",
-    "कॉल मुफ़्त है, जिसकी क़ीमत AED 750 है। आप अपने सामने के फ़ैसले के बारे में बात करते हैं, हिमांशु ईमानदारी से देखते हैं कि NAKSH369 आपके लिए सही है या नहीं, और आपको बिना किसी बाध्यता के एक साफ़ अगला कदम मिलता है। ये कॉल उन लोगों के लिए हैं जो अगले 90 दिनों में कदम उठाने को तैयार हैं।"
+    "शुरुआत कैसे करूँ?",
+    "मुफ़्त 20 मिनट की फ़िट कॉल बुक करें, जिसकी क़ीमत AED 750 है। आप अपने सामने के फ़ैसले के बारे में बात करते हैं, हिमांशु ईमानदारी से देखते हैं कि NAKSH369 आपके लिए सही है या नहीं, और आपको बिना किसी बाध्यता के एक साफ़ अगला कदम मिलता है। ये कॉल उन लोगों के लिए हैं जो अगले 90 दिनों में कदम उठाने को तैयार हैं।"
    ],
    [
     "NAKSH369 क्या है?",
