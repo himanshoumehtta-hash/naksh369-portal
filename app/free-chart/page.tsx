@@ -6,6 +6,8 @@ import PaymentDisclaimer, { consentLine, nowUtc, CONSENT_VERSION } from '@/compo
 import ConsentCheck from '@/components/ConsentCheck';
 import LegalLinks from '@/components/LegalLinks';
 import { localClockInfo, fixedOffsetToUtc } from '@/lib/localTime';
+import MomentReport from '@/components/MomentReport';
+import type { MomentReport as Report } from '@/lib/freeReport';
 import { computeChart, localToUtc, SIGNS, SIGNS_HI, SIGN_LORDS, birthNumber, destinyNumber, type Chart } from '@/lib/jyotish';
 
 // ── Settings ────────────────────────────────────────────────────────────────
@@ -65,6 +67,7 @@ const h2: React.CSSProperties = { fontFamily: 'var(--f-display)', fontWeight: 40
 const btn: React.CSSProperties = { background: 'var(--teal-deep)', color: 'var(--cream)', border: 'none', padding: '14px 26px', fontFamily: 'var(--f-caps)', fontSize: '12px', letterSpacing: '2.5px', cursor: 'pointer' };
 const small: React.CSSProperties = { fontFamily: 'var(--f-sans)', fontSize: '12px', lineHeight: 1.6, color: 'var(--warm-muted)' };
 const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const offsetText = (min: number) => { const sec = Math.round(Math.abs(min) * 60); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s2 = sec % 60; return `${min < 0 ? '-' : '+'}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}${s2 ? `:${String(s2).padStart(2, '0')}` : ''}`; };
 const dms = (deg: number) => { const d = Math.floor(deg); const m = Math.floor((deg - d) * 60); return `${d}°${String(m).padStart(2, '0')}′`; };
 
 // ── North Indian D1 chart ───────────────────────────────────────────────────
@@ -113,6 +116,8 @@ export default function FreeChartPage() {
   const [chart, setChart] = useState<Chart | null>(null);
   const [clockPick, setClockPick] = useState('');
   const [clockUsed, setClockUsed] = useState('');
+  const [report, setReport] = useState<Report | null>(null);
+  const [reportState, setReportState] = useState<'idle' | 'loading' | 'failed'>('idle');
 
   const [tier, setTier] = useState<'ask' | 'spark' | 'bp'>('ask');
   const [rtype, setRtype] = useState(TYPES[0]);
@@ -175,6 +180,12 @@ export default function FreeChartPage() {
       setClockUsed(pick ? pick.label : '');
       setChart(computeChart(utc, place.lat, place.lon, !noTime));
       sendLead('free_moment');
+      // The full Moment Report comes from NAKSH369's own KP engine on the server. Nothing is stored.
+      setReport(null); setReportState('loading');
+      fetch('/api/free-report', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, dob, time: noTime ? '' : tob, place: `${place.name}, ${countryName(place.cc)}`, lat: place.lat, lon: place.lon, tz: pick && pick.offsetMin !== null ? offsetText(pick.offsetMin) : place.tz, consent: true }),
+      }).then(r => r.json()).then(j => { if (j?.report) { setReport(j.report); setReportState('idle'); } else setReportState('failed'); }).catch(() => setReportState('failed'));
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth' }), 50);
     } catch {
       setErr('Something went wrong with the calculation. Please check the details and try again.');
@@ -221,8 +232,8 @@ export default function FreeChartPage() {
     <main style={{ background: 'var(--cream-2)', minHeight: '100vh', padding: 'clamp(28px,5vw,64px) 16px', fontFamily: 'var(--f-sans)', color: 'var(--warm-mid)' }}>
       <div style={{ maxWidth: '760px', margin: '0 auto' }}>
         <Link href="/" style={{ fontFamily: 'var(--f-caps)', fontSize: '11px', letterSpacing: '2px', color: 'var(--gold-deep)', textDecoration: 'none' }}>NAKSH369 · Know Your Moment®</Link>
-        <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(30px,5vw,48px)', lineHeight: 1.1, color: 'var(--teal-deep)', margin: '14px 0 10px' }}>Your free Vedic birth chart.</h1>
-        <p style={{ fontSize: '16px', lineHeight: 1.65, color: 'var(--warm-dark)', marginBottom: '24px' }}>Enter your birth details to see your Lagna, Moon sign, nakshatra, current dasha and your numerology numbers. It takes a few seconds and costs nothing. When you want the full picture, you can book a reading below.</p>
+        <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(30px,5vw,48px)', lineHeight: 1.1, color: 'var(--teal-deep)', margin: '14px 0 10px' }}>Your free Moment Report.</h1>
+        <p style={{ fontSize: '16px', lineHeight: 1.65, color: 'var(--warm-dark)', marginBottom: '24px' }}>Enter your birth details for a free personal report from NAKSH369’s own KP engine: your Lagna, Moon and nakshatra, the chapter of life you are in now with dated periods ahead, your KP cusp sub lords for work and partnerships, and your numerology numbers. It takes a few seconds, costs nothing, and you can save it as a PDF. When you want the full picture, you can book a reading below.</p>
 
         {/* ── Step 1: details ── */}
         <form onSubmit={calculate} style={card} noValidate>
@@ -271,17 +282,21 @@ export default function FreeChartPage() {
 
           <ConsentCheck id="fc_consent" checked={consent} onChange={v => { setConsent(v); setConsentAt(v ? nowUtc() : ''); }} />
           <p style={{ ...small, marginBottom: '18px' }}>
-            <strong>How your details are used.</strong> Your free chart is worked out on your own device. {LEAD_WEBHOOK
+            <strong>How your details are used.</strong> Your birth details are sent to NAKSH369’s own chart engine to prepare your free report, and are not stored. {LEAD_WEBHOOK
               ? 'When you tick the box above and press the button, your name, birth details and mobile number are saved in NAKSH369’s private client records.'
               : 'NAKSH369 receives your details only if you send a booking on WhatsApp.'} They are used only to prepare your reading and contact you about it, and are never sold or shared. To have them deleted, message us on WhatsApp at +91 83559 04017. See also our <Link href="/privacy" style={{ color: 'var(--gold-deep)' }}>Privacy Policy</Link>.
           </p>
           {err && <p role="alert" style={{ fontSize: '13px', color: 'var(--saff-deep)', marginBottom: '12px' }}>{err}</p>}
-          <button type="submit" disabled={!consent} style={{ ...btn, opacity: consent ? 1 : 0.45, cursor: consent ? 'pointer' : 'not-allowed' }}>Show my free chart →</button>
+          <button type="submit" disabled={!consent} style={{ ...btn, opacity: consent ? 1 : 0.45, cursor: consent ? 'pointer' : 'not-allowed' }}>Show my free report →</button>
         </form>
 
         {/* ── Step 2: result ── */}
         {chart && place && (
           <div ref={resultRef}>
+            {reportState === 'loading' && <section style={card}><p style={{ ...small, margin: 0 }}>Preparing your Moment Report from NAKSH369’s KP engine…</p></section>}
+            {report && <MomentReport report={report} priceLifeMap={PRICES[cur].bp} bookHref="#book" />}
+            {!report && reportState !== 'loading' && (<>
+            {reportState === 'failed' && <p style={{ ...small, color: 'var(--saff-deep)' }}>Your full report couldn’t be prepared just now, so here is your basic chart. Please try again in a minute.</p>}
             <section style={card}>
               <h2 style={h2}>2 · Your chart{name ? `, ${name.split(' ')[0]}` : ''}</h2>
               <p style={{ ...small, marginTop: '-6px', marginBottom: '18px' }}>
@@ -341,9 +356,10 @@ export default function FreeChartPage() {
               )}
               <p style={{ ...small, marginTop: '20px' }}>These are the building blocks. A reading puts them together with your divisional charts, KP sub-lords and the timing of your dashas to answer your question.</p>
             </section>
+            </>)}
 
             {/* ── Step 3: book and pay ── */}
-            <section style={card}>
+            <section id="book" style={card}>
               <h2 style={h2}>3 · Book a reading and pay in advance</h2>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
                 <span style={label}>Prices in</span>

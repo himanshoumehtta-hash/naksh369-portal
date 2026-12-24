@@ -1,0 +1,171 @@
+// Wording for the free NAKSH369 Moment Report.
+// DRAFT for Himanshou's review (24 Dec 2026). Nothing here goes live until he approves it.
+// The report never calculates anything itself: every placement and date comes from NAKSH369's own KP engine.
+// Rules for this text: no guarantees; no health, death, legal or financial predictions;
+// no fear wording; none of the banned wellness phrases; the reader is always "you".
+
+export const PLANET: Record<string, { theme: string; lean: string; care: string }> = {
+  Sun: { theme: 'visibility, authority and a clear sense of purpose', lean: 'step forward, take ownership and let your work carry your name', care: 'pride can make it hard to ask for help, so keep two or three people who can tell you the truth' },
+  Moon: { theme: 'feelings, home, the people close to you and your public reputation', lean: 'look after your routines and the relationships that steady you', care: 'moods can swing your decisions, so sleep on anything big' },
+  Mars: { theme: 'energy, courage, competition and getting things built', lean: 'start the hard thing, set deadlines and move your body', care: 'haste and sharp words cost more than they seem to in the moment' },
+  Mercury: { theme: 'learning, communication, trade and clever problem-solving', lean: 'write, sell, negotiate, learn a new skill and tidy your systems', care: 'scattering your attention across too many small things' },
+  Jupiter: { theme: 'growth, wisdom, mentors, teaching and good counsel', lean: 'learn from someone ahead of you, teach what you know and widen your circle', care: 'saying yes to too much because everything looks promising' },
+  Venus: { theme: 'relationships, comfort, beauty, creativity and the good things in life', lean: 'invest in partnerships, your craft and the quality of your surroundings', care: 'comfort can quietly replace ambition, so keep one stretching goal in view' },
+  Saturn: { theme: 'discipline, responsibility, patience and building things that last', lean: 'commit to the slow, structured work and keep your promises small and kept', care: 'carrying everything alone and mistaking delay for failure' },
+  Rahu: { theme: 'ambition, the unfamiliar, technology, foreign links and sudden openings', lean: 'try the new path, the new market or the new tool with a clear plan', care: 'restlessness and shortcuts, so check the facts before you leap' },
+  Ketu: { theme: 'reflection, deep focus, intuition and inner growth', lean: 'simplify, finish what is open and give time to study or spiritual practice', care: 'withdrawing from people who would gladly help you' },
+};
+
+export const LAGNA: Record<string, string> = {
+  Aries: 'You meet the world head on. People notice your drive and your readiness to go first, and you do your best work when there is something to win or build.',
+  Taurus: 'You meet the world steadily. People trust your calm, your taste and your loyalty, and you build things that last.',
+  Gemini: 'You meet the world with curiosity. People enjoy your wit and your quick mind, and you connect ideas and people with ease.',
+  Cancer: 'You meet the world with care. People feel looked after around you, and you read a room before anyone speaks.',
+  Leo: 'You meet the world with warmth and presence. People look to you to lead and to lift the mood, and you shine when your work is seen.',
+  Virgo: 'You meet the world with precision. People rely on your judgement and your eye for what needs fixing, and you turn chaos into order.',
+  Libra: 'You meet the world with grace and fairness. People value your sense of balance and your gift for bringing others together.',
+  Scorpio: 'You meet the world with depth and intensity. People sense your focus and your loyalty, and you see what others miss.',
+  Sagittarius: 'You meet the world with optimism and a love of meaning. People are drawn to your honesty and your big-picture view.',
+  Capricorn: 'You meet the world with ambition and a long view. People respect your discipline and your quiet authority, and you get better with time.',
+  Aquarius: 'You meet the world as an original thinker. People notice your ideas, your fairness and your interest in the bigger system.',
+  Pisces: 'You meet the world with sensitivity and imagination. People feel understood by you, and your intuition is often ahead of the facts.',
+};
+
+export const MOON_SIGN: Record<string, string> = {
+  Aries: 'Your mind settles when you are moving and have a clear challenge in front of you.',
+  Taurus: 'Your mind settles with routine, good food, nature and people you can count on.',
+  Gemini: 'Your mind settles when you can talk things through and keep learning.',
+  Cancer: 'Your mind settles at home, with family and with a sense of belonging.',
+  Leo: 'Your mind settles when you feel appreciated and can express yourself freely.',
+  Virgo: 'Your mind settles when things are in order and you are being useful.',
+  Libra: 'Your mind settles in harmony, with beauty around you and fairness in your relationships.',
+  Scorpio: 'Your mind settles with privacy, trust and conversations that go below the surface.',
+  Sagittarius: 'Your mind settles with freedom, travel, learning and a cause you believe in.',
+  Capricorn: 'Your mind settles when you have a plan and can see progress towards it.',
+  Aquarius: 'Your mind settles with space to think, good friends and work that improves things for others.',
+  Pisces: 'Your mind settles with quiet, music, prayer or meditation, and time near water.',
+};
+
+export const NAKSHATRA: Record<string, string> = {
+  Ashwini: 'Ashwini, the swift healers: quick to act, quick to help, at your best at the start of things.',
+  Bharani: 'Bharani, the bearer: strong willed, able to carry heavy responsibility and see it through.',
+  Krittika: 'Krittika, the blade of fire: sharp, honest and protective of what is right.',
+  Rohini: 'Rohini, the growing one: creative, magnetic and drawn to beauty and abundance.',
+  Mrigashira: 'Mrigashira, the seeker: curious, gentle and always searching for the next answer.',
+  Ardra: 'Ardra, the storm: intense, inventive and able to renew yourself after hard times.',
+  Punarvasu: 'Punarvasu, the return of light: hopeful, generous and good at starting again.',
+  Pushya: 'Pushya, the nourisher: caring, dependable and at your best when you are supporting others to grow.',
+  Ashlesha: 'Ashlesha, the coiled one: perceptive, strategic and hard to fool.',
+  Magha: 'Magha, the throne: dignified, rooted in family and tradition, born to lead.',
+  'Purva Phalguni': 'Purva Phalguni, the rest after work: warm, creative and good at enjoying life.',
+  'Uttara Phalguni': 'Uttara Phalguni, the patron: loyal, helpful and good at keeping agreements.',
+  Hasta: 'Hasta, the hand: skilled, practical and clever with your hands and your words.',
+  Chitra: 'Chitra, the bright jewel: artistic, stylish and a builder of beautiful things.',
+  Swati: 'Swati, the young shoot in the wind: independent, adaptable and good at business.',
+  Vishakha: 'Vishakha, the forked branch: goal-driven and patient until the goal is reached.',
+  Anuradha: 'Anuradha, the friend: devoted, cooperative and successful through partnerships.',
+  Jyeshtha: 'Jyeshtha, the eldest: protective, capable and comfortable with responsibility.',
+  Mula: 'Mula, the root: a seeker of truth who gets to the bottom of things.',
+  'Purva Ashadha': 'Purva Ashadha, the undefeated: confident, persuasive and hard to discourage.',
+  'Uttara Ashadha': 'Uttara Ashadha, the final victory: principled, steady and built for lasting success.',
+  Shravana: 'Shravana, the listener: wise, a good learner and a trusted adviser.',
+  Dhanishta: 'Dhanishta, the drum: rhythmic, ambitious and generous with what you gain.',
+  Shatabhisha: 'Shatabhisha, the hundred healers: independent, private and drawn to research and solutions.',
+  'Purva Bhadrapada': 'Purva Bhadrapada, the fire of transformation: idealistic, intense and capable of big change.',
+  'Uttara Bhadrapada': 'Uttara Bhadrapada, the deep waters: calm, wise and steady under pressure.',
+  Revati: 'Revati, the guide on the journey: kind, intuitive and protective of others on their way.',
+};
+
+// What each house stands for, used to explain KP cusp sub lord significations.
+export const HOUSE: Record<number, string> = {
+  1: 'yourself and your own initiative',
+  2: 'family, your voice and what you build up over time',
+  3: 'courage, communication and your own efforts',
+  4: 'home, inner peace and your roots',
+  5: 'creativity, learning and joy',
+  6: 'daily work, service and healthy competition',
+  7: 'partners, clients and agreements',
+  8: 'change, research and what is hidden',
+  9: 'mentors, higher learning and long journeys',
+  10: 'career, standing and your public role',
+  11: 'networks, goals and wishes fulfilled',
+  12: 'rest, distant lands and letting go',
+};
+
+// Plain-language strengths each planet brings, positive only.
+export const GIFT: Record<string, string> = {
+  Sun: 'confidence, leadership and a name people remember',
+  Moon: 'emotional intelligence, care for people and goodwill from the public',
+  Mars: 'drive, courage and the energy to get things done',
+  Mercury: 'a quick mind, clear communication and good business sense',
+  Jupiter: 'wisdom, sound judgement and the support of mentors',
+  Venus: 'charm, taste, creativity and warm relationships',
+  Saturn: 'patience, discipline and the ability to build things that last',
+  Rahu: 'bold ambition, comfort with new ideas and links abroad',
+  Ketu: 'deep focus, intuition and quiet expertise',
+};
+
+// Life areas in the free report. houses = the KP houses read for the area; cusp = the cusp whose sub lord
+// gives the area's main strength. Positive only. No guarantees, no amounts, no medical, legal or money predictions.
+export interface Area { id: string; title: string; houses: number[]; cusp: number; line: string; act: string }
+export const AREAS: Area[] = [
+  { id: 'career', title: 'Career', houses: [2, 6, 10, 11], cusp: 10, line: 'You grow best in a role where people can see the value you add, and your reputation builds steadily with each thing you deliver.', act: 'step up, take on a bigger role or make a career move you have been planning' },
+  { id: 'professional', title: 'Professional life', houses: [3, 6, 10], cusp: 6, line: 'Colleagues and clients come to rely on you, and your skills sharpen every time you take on something new.', act: 'learn a new skill, lead a project or build your professional network' },
+  { id: 'business', title: 'Business', houses: [7, 10, 11], cusp: 7, line: 'You have a good eye for opportunity and for the people worth building something with.', act: 'start or grow a venture, sign up partners and widen your market' },
+  { id: 'wealth', title: 'Wealth and resources', houses: [2, 6, 11], cusp: 2, line: 'Steady effort and good planning help you build a secure base over time.', act: 'plan, save and build the base you want for your family' },
+  { id: 'marriage', title: 'Marriage and partnership', houses: [2, 7, 11], cusp: 7, line: 'You bring loyalty and warmth to your closest relationship, and you value a partner who is also a friend.', act: 'deepen your relationship, make shared plans or welcome a new partnership into your life' },
+  { id: 'family', title: 'Family', houses: [2, 4, 11], cusp: 4, line: 'Family is a source of strength for you, and you are often the one who holds people together.', act: 'spend time with family, settle a home plan or celebrate together' },
+  { id: 'education', title: 'Education and learning', houses: [4, 9, 11], cusp: 9, line: 'You learn well when the subject has meaning for you, and good teachers tend to find you.', act: 'study, take a course or earn a qualification' },
+  { id: 'happiness', title: 'Happiness and peace of mind', houses: [4, 5, 11], cusp: 5, line: 'Joy comes to you through creativity, the people you love and time that is truly your own.', act: 'make time for what you enjoy and for the people who lift you' },
+  { id: 'health', title: 'Health and well-being', houses: [1, 5, 11], cusp: 1, line: 'Your energy is at its best with a steady routine, good rest and time outdoors.', act: 'build healthy habits, a fitness routine and a calmer pace' },
+];
+
+export const GOLDEN = {
+  title: 'Your golden period',
+  houses: [2, 10, 11],
+  line: (lord: string, from: string, to: string, a: number, b: number) => `The ${lord} from ${from} to ${to}, from about age ${a} to ${b}, is the stretch your chart lights up most for growth, recognition and reaching your goals.`,
+  act: 'It is a good time to act on the plans that matter most to you.',
+  none: 'Your chart supports steady progress across the years ahead. A full reading maps your strongest years one by one.',
+};
+
+export const WINDOW = {
+  now: (lord: string, to: string, act: string) => `The ${lord} you are in now, until ${to}, is a favourable time to ${act}.`,
+  next: (lord: string, from: string, age: number, act: string) => `The ${lord} from ${from}, when you will be about ${age}, is a favourable time to ${act}.`,
+  none: 'Your chart supports steady progress here. A full reading picks out your best years for it.',
+};
+
+export const NUMBER: Record<number, string> = {
+  1: 'The Leader: independent, pioneering, driven',
+  2: 'The Diplomat: cooperative, sensitive, harmonious',
+  3: 'The Creator: expressive, social, imaginative',
+  4: 'The Builder: practical, disciplined, reliable',
+  5: 'The Explorer: adventurous, freedom-loving, adaptable',
+  6: 'The Nurturer: caring, responsible, family-oriented',
+  7: 'The Seeker: introspective, analytical, spiritual',
+  8: 'The Achiever: ambitious, authoritative, focused on results',
+  9: 'The Humanitarian: compassionate, idealistic, universal',
+};
+
+export const LETTER = {
+  opening: (first: string) => `Dear ${first},`,
+  intro: 'Thank you for sharing your birth details with me. This report is put together from your birth chart by NAKSH369’s own chart engine, using the notes I work from in my readings. It looks at the strengths your chart shows in each part of your life, and at the times that favour them. Read it as a guide for reflection and planning, not a fixed forecast.',
+  freeWill: 'Your chart shows tendencies and timing. Your choices, your effort and the people around you shape what you make of them.',
+  closing: 'If something here speaks to you, I would be glad to go deeper with you.',
+  signOff: 'Himanshou Mehtta',
+  title: 'Life & Growth Strategist · Student of Vedic Astrology',
+};
+
+export const CTA = {
+  lifeMapTitle: 'Life Map Reading',
+  lifeMap: 'Fifteen pages on your life year by year, written for you personally, with an action plan, a follow-up call and voice notes. I check your birth time first, so the timing is as close as it can be.',
+  growthTitle: 'Growth Blueprint · for founders and leaders',
+  growth: 'If a big decision or a business you carry is on your mind, the Growth Blueprint is my 90-day programme with 12 weekly one-to-one sessions. It starts with a free 20-minute fit call.',
+};
+
+export const DISCLAIMER = [
+  'This report is for spiritual guidance, reflection and entertainment only. It is not a prediction of any fixed outcome, and it makes no guarantee.',
+  'It is not medical, psychological, legal, financial, investment or immigration advice. Please speak to a qualified professional for those matters.',
+  'NAKSH369 does not predict death, illness, accidents, gambling, lottery or share market outcomes, or legal and criminal matters.',
+  'You remain free to make your own decisions, and you are responsible for them.',
+  'NAKSH369 is a brand of Mehtta Nova FZCO, IFZA, Dubai, UAE.',
+];
