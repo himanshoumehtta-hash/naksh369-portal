@@ -46,7 +46,7 @@ TWILIO_WHATSAPP_NUMBER=whatsapp:+14155238886
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-> Astrology API keys are optional for launch — the blueprint generation works without them.
+> Birth charts come from NAKSH369's own KP engine (a free Supabase Edge Function named `kp-engine`). Set KP_SERVICE_URL, KP_SERVICE_KEY and KP_SERVICE_TOKEN in Netlify. No paid astrology API is used.
 
 ---
 

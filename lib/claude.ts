@@ -1,5 +1,5 @@
 import { lifePathDescriptions } from './numerology';
-import { fetchAstrologyChart, BirthData } from './astrology';
+import { fetchAstrologyChart, type AstrologyChart } from './astrology';
 import { escapeHtml } from '@/lib/escape';
 
 export interface BlueprintInput {
@@ -7,6 +7,9 @@ export interface BlueprintInput {
   dob: string;
   birthTime?: string;
   birthPlace: string;
+  birthLat?: number | null;
+  birthLng?: number | null;
+  birthTz?: string | null;
   gender: string;
   lifePathNumber: number;
   birthdayNumber: number;
@@ -19,19 +22,21 @@ export async function generateBlueprintWithClaude(input: BlueprintInput): Promis
   const lifePathDesc = lifePathDescriptions[input.lifePathNumber] || 'A unique soul path';
   const currentYear = new Date().getFullYear();
 
-  let chart: any = { source: 'fallback' };
-  try {
-    chart = await fetchAstrologyChart({
-      name: input.name,
-      dob: input.dob,
-      birthTime: input.birthTime || '12:00',
-      birthPlace: input.birthPlace,
-    });
-  } catch (err) { console.error('Chart fetch error:', err); }
+  // Chart from NAKSH369's own KP engine. Errors are not hidden: the admin sees them and the reading is not delivered.
+  const chart = await fetchAstrologyChart({
+    name: input.name,
+    dob: input.dob,
+    birthTime: input.birthTime,
+    birthPlace: input.birthPlace,
+    lat: input.birthLat ?? null,
+    lng: input.birthLng ?? null,
+    tz: input.birthTz ?? null,
+  });
+  const b = chart.blueprint;
 
   let html = `<div class="blueprint">`;
   html += `<h2>Life Map Reading for ${escapeHtml(input.name)}</h2>`;
-  html += `<p><strong>Date of Birth:</strong> ${escapeHtml(input.dob)} | <strong>Time:</strong> ${escapeHtml(input.birthTime || 'Not provided')} | <strong>Place:</strong> ${escapeHtml(input.birthPlace)}</p>`;
+  html += `<p><strong>Date of Birth:</strong> ${escapeHtml(input.dob)} | <strong>Time:</strong> ${escapeHtml(chart.timeKnown ? input.birthTime! : 'Not provided')} | <strong>Place:</strong> ${escapeHtml(chart.place.name)} (${chart.place.lat.toFixed(3)}, ${chart.place.lng.toFixed(3)}; time zone ${escapeHtml(chart.place.tz)}, UTC${escapeHtml(b.input?.utcOffset || '')})</p>`;
 
   // 1. Numerology
   html += `<h2>1. Numerology Profile</h2>`;
@@ -41,80 +46,7 @@ export async function generateBlueprintWithClaude(input: BlueprintInput): Promis
   html += `<li><strong>Personal Year ${currentYear}:</strong> ${input.personalYear}</li>`;
   html += `</ul>`;
 
-  // 2. AstrologyAPI rich data
-  if (chart.source === 'astrologyapi' && chart.astroDetails) {
-    const a = chart.astroDetails;
-    html += `<h2>2. Your Vedic Birth Profile</h2>`;
-    html += `<ul>`;
-    if (a.ascendant) html += `<li><strong>Ascendant (Lagna):</strong> ${a.ascendant}</li>`;
-    if (a.sign) html += `<li><strong>Moon Sign (Rashi):</strong> ${a.sign}</li>`;
-    if (a.SignLord) html += `<li><strong>Sign Lord:</strong> ${a.SignLord}</li>`;
-    if (a.Naksahtra) html += `<li><strong>Nakshatra:</strong> ${a.Naksahtra}${a.Charan ? ' (Pada ' + a.Charan + ')' : ''}</li>`;
-    if (a.NaksahtraLord) html += `<li><strong>Nakshatra Lord:</strong> ${a.NaksahtraLord}</li>`;
-    if (a.Tithi) html += `<li><strong>Tithi:</strong> ${a.Tithi}</li>`;
-    if (a.Yog) html += `<li><strong>Yoga:</strong> ${a.Yog}</li>`;
-    if (a.Karan) html += `<li><strong>Karan:</strong> ${a.Karan}</li>`;
-    if (a.tatva) html += `<li><strong>Element (Tatva):</strong> ${a.tatva}</li>`;
-    if (a.Varna) html += `<li><strong>Varna:</strong> ${a.Varna}</li>`;
-    if (a.Yoni) html += `<li><strong>Yoni:</strong> ${a.Yoni}</li>`;
-    if (a.Gan) html += `<li><strong>Gana:</strong> ${a.Gan}</li>`;
-    if (a.Nadi) html += `<li><strong>Nadi:</strong> ${a.Nadi}</li>`;
-    if (a.paya) html += `<li><strong>Paya:</strong> ${a.paya}</li>`;
-    if (a.name_alphabet) html += `<li><strong>Favourable Name Letter:</strong> ${a.name_alphabet}</li>`;
-    html += `</ul>`;
-
-    // Planets
-    if (chart.natalPlanets && Array.isArray(chart.natalPlanets)) {
-      html += `<h2>3. Planetary Positions</h2><ul>`;
-      chart.natalPlanets.forEach((p: any) => {
-        if (p.name && p.sign) {
-          const retro = (p.isRetro === 'true' || p.isRetro === true) ? ' (Retrograde)' : '';
-          const house = p.house ? ` — House ${p.house}` : '';
-          html += `<li><strong>${p.name}:</strong> ${p.sign}${house}${retro}</li>`;
-        }
-      });
-      html += `</ul>`;
-    }
-
-    // House report (interpretation text)
-    if (chart.generalHouseReport) {
-      const hr = chart.generalHouseReport;
-      const reports = hr.house_report || hr.report || (Array.isArray(hr) ? hr : null);
-      if (reports && Array.isArray(reports) && reports.length > 0) {
-        html += `<h2>4. Personality & Life Reading</h2>`;
-        reports.slice(0, 6).forEach((r: any) => {
-          const text = r.house_report || r.report_text || r;
-          if (typeof text === 'string') html += `<p>${text}</p>`;
-        });
-      }
-    }
-
-    // Dasha
-    if (chart.dashaDetails) {
-      const d = chart.dashaDetails;
-      html += `<h2>5. Current Planetary Period (Dasha)</h2><ul>`;
-      const major = d.major || d.major_dasha || d.dasha;
-      if (major) html += `<li><strong>Mahadasha:</strong> ${major?.planet || major?.name || major}</li>`;
-      const minor = d.minor || d.sub_dasha || d.antardasha;
-      if (minor) html += `<li><strong>Antardasha:</strong> ${minor?.planet || minor?.name || minor}</li>`;
-      html += `</ul>`;
-    }
-  } else if (chart.source === 'prokerala') {
-    html += `<h2>2. Vedic Birth Profile (Prokerala)</h2><ul>`;
-    if (chart.nakshatra) html += `<li><strong>Nakshatra:</strong> ${chart.nakshatra}</li>`;
-    if (chart.moonSign) html += `<li><strong>Moon Sign:</strong> ${chart.moonSign}</li>`;
-    html += `</ul>`;
-    if (chart.dashaDetails?.dasha_periods) {
-      html += `<h2>3. Dasha Periods</h2><ul>`;
-      chart.dashaDetails.dasha_periods.slice(0, 3).forEach((d: any) => {
-        if (d.name) html += `<li><strong>${d.name}</strong></li>`;
-      });
-      html += `</ul>`;
-    }
-  } else {
-    html += `<h2>2. Astrology Chart</h2>`;
-    html += `<p>Chart data is being prepared. Your numerology profile above provides key insights.</p>`;
-  }
+  html += chartHtml(chart);
 
   // Questions
   if (input.questions) {
@@ -126,7 +58,54 @@ export async function generateBlueprintWithClaude(input: BlueprintInput): Promis
   html += `<li><strong>Personal Year ${input.personalYear}:</strong> Focus on its core themes</li>`;
   html += `<li><strong>Life Path ${input.lifePathNumber}:</strong> Align actions with your nature</li>`;
   html += `</ul>`;
-  html += `<p style="margin-top:20px;font-style:italic;">For spiritual guidance and reflection only. Not professional advice. Prepared by NAKSH369 using authentic Vedic calculations.</p>`;
+  html += `<p style="margin-top:20px;font-style:italic;">For spiritual guidance and reflection only. Not professional advice. Prepared by NAKSH369 with its own KP chart engine (Placidus houses, KP ayanamsa; Vimshottari dasha with Lahiri ayanamsa).</p>`;
   html += `</div>`;
   return html;
+}
+
+const e = (v: unknown) => escapeHtml(String(v ?? ''));
+const fmt = (iso: string) => { const [y, m, d] = String(iso).split('-'); return d ? `${d}/${m}/${y}` : e(iso); };
+
+/** The chart part of the Life Map Reading, from the engine's blueprint. Facts only: no interpretation is added here. */
+function chartHtml(chart: AstrologyChart): string {
+  const b = chart.blueprint, L = b.luminaries || {}, moon = L.moon || {}, sun = L.sun || {};
+  let h = '';
+  if (b.provisional || (b.warnings || []).length) {
+    h += `<div class="blueprint-note"><p><strong>${b.provisional ? 'Provisional chart.' : 'Note.'}</strong></p><ul>`;
+    for (const w of b.warnings || []) h += `<li>${e(w)}</li>`;
+    h += `</ul></div>`;
+  }
+
+  h += `<h2>2. Your Vedic Birth Profile</h2><ul>`;
+  if (chart.timeKnown && b.lagna) h += `<li><strong>Ascendant (Lagna):</strong> ${e(b.lagna.sign)} ${e(b.lagna.dms)}, ${e(b.lagna.nakshatra)} pada ${e(b.lagna.pada)} (sign lord ${e(b.lagna.signLord)}, star lord ${e(b.lagna.starLord)}, sub lord ${e(b.lagna.subLord)})</li>`;
+  h += `<li><strong>Moon Sign (Rashi):</strong> ${e(moon.sign)} ${e(moon.dms)}</li>`;
+  h += `<li><strong>Janma Nakshatra:</strong> ${e(moon.nakshatra)} pada ${e(moon.pada)} (star lord ${e(moon.starLord)}, sub lord ${e(moon.subLord)})</li>`;
+  h += `<li><strong>Sun:</strong> ${e(sun.sign)} ${e(sun.dms)}, ${e(sun.nakshatra)} pada ${e(sun.pada)}</li>`;
+  if (L.tithi) h += `<li><strong>Tithi:</strong> ${e(L.tithi.paksha)} ${e(L.tithi.name)}</li>`;
+  if (L.yoga) h += `<li><strong>Yoga:</strong> ${e(L.yoga)}</li>`;
+  if (L.karana) h += `<li><strong>Karana:</strong> ${e(L.karana)}</li>`;
+  h += `</ul>`;
+
+  h += `<h2>3. Planetary Positions (D1)</h2>`;
+  h += `<table class="blueprint-table"><thead><tr><th>Planet</th><th>Sign</th><th>Degree</th>${chart.timeKnown ? '<th>House</th>' : ''}<th>Nakshatra</th><th>Star lord</th><th>Sub lord</th></tr></thead><tbody>`;
+  for (const p of b.planets || []) {
+    const retro = p.retrograde && p.name !== 'Rahu' && p.name !== 'Ketu' ? ' (R)' : '';
+    h += `<tr><td>${e(p.name)}${retro}</td><td>${e(p.sign)}</td><td>${e(p.dms)}</td>${chart.timeKnown ? `<td>${e(p.house)}</td>` : ''}<td>${e(p.nakshatra)} ${e(p.pada)}</td><td>${e(p.starLord)}</td><td>${e(p.subLord)}</td></tr>`;
+  }
+  h += `</tbody></table>`;
+
+  if (chart.timeKnown && (b.keyCuspSubLords || []).length) {
+    h += `<h2>4. Key Cusp Sub Lords (KP)</h2><ul>`;
+    for (const c of b.keyCuspSubLords) h += `<li><strong>Cusp ${e(c.cusp)} (${e(c.about)}):</strong> sub lord ${e(c.subLord)}, signifies houses ${e((c.signifies || []).join(', ') || 'none')}</li>`;
+    h += `</ul>`;
+  }
+
+  const d = b.dasha || {}, run = d.running || {};
+  h += `<h2>${chart.timeKnown ? '5' : '4'}. Vimshottari Dasha</h2><ul>`;
+  if (d.balanceAtBirth) h += `<li><strong>Balance at birth:</strong> ${e(d.birthLord)} ${e(d.balanceAtBirth.y)}y ${e(d.balanceAtBirth.m)}m ${e(d.balanceAtBirth.d)}d</li>`;
+  const row = (label: string, p: any) => p ? `<li><strong>${label}:</strong> ${e(p.lord)} (${fmt(p.from)} to ${fmt(p.to)})</li>` : '';
+  h += row('Mahadasha now', run.mahadasha) + row('Antardasha now', run.antardasha) + row('Pratyantardasha now', run.pratyantardasha);
+  h += `</ul>`;
+  if (!chart.timeKnown) h += `<p><em>Birth time was not given, so the Lagna, houses and cusp sub lords are left out, and the dasha dates are from the Moon at noon. They can shift if the birth time is found.</em></p>`;
+  return h;
 }

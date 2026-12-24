@@ -5,6 +5,7 @@ import { getAuthUser } from '@/lib/auth';
 import { calculateLifePath, calculateBirthdayNumber, calculatePersonalYear } from '@/lib/numerology';
 import { sanitizeString, validateDate, getClientIP, rateLimit, rateLimitResponse, logSecurityEvent } from '@/lib/security';
 import { escapeHtml } from '@/lib/escape';
+import { validZone } from '@/lib/places';
 
 async function notifyAdmin(params: {
   customerName: string;
@@ -95,6 +96,12 @@ export async function POST(request: Request) {
     if (!birthPlace || birthPlace.length < 2) {
       return NextResponse.json({ success: false, message: 'Please enter your birth place' }, { status: 400 });
     }
+    // The birth place must come from the place list, with its coordinates and time zone, so the chart is never drawn for a guessed place.
+    const birthLat = Number(body.birthLat), birthLng = Number(body.birthLng);
+    const birthTz = typeof body.birthTz === 'string' ? body.birthTz.trim() : '';
+    if (!Number.isFinite(birthLat) || Math.abs(birthLat) > 90 || !Number.isFinite(birthLng) || Math.abs(birthLng) > 180 || !validZone(birthTz)) {
+      return NextResponse.json({ success: false, message: 'Please pick your birth place from the list. If your town is not listed, pick the nearest larger town.' }, { status: 400 });
+    }
     if (!['male', 'female', 'other'].includes(gender)) {
       return NextResponse.json({ success: false, message: 'Please select a valid gender' }, { status: 400 });
     }
@@ -113,8 +120,9 @@ export async function POST(request: Request) {
         birth_time: birthTime || null,
         birth_time_uncertain: !birthTime,
         birth_place: birthPlace,
-        birth_place_lat: null,
-        birth_place_lng: null,
+        birth_place_lat: birthLat,
+        birth_place_lng: birthLng,
+        birth_tz: birthTz,
         gender,
         life_path_number: lifePathNumber,
         birthday_number: birthdayNumber,

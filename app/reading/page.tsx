@@ -1,10 +1,19 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ConsentCheck from '@/components/ConsentCheck';
 import { CONSENT_VERSION } from '@/components/PaymentDisclaimer';
+import { searchPlaces, countryName, type Place } from '@/lib/places';
+import { localClockInfo } from '@/lib/localTime';
+
+/** A fixed clock offset in minutes as the engine reads it, e.g. 291 -> +04:51, 353.33 -> +05:53:20. */
+function offsetText(min: number) {
+  const sec = Math.round(Math.abs(min) * 60), h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, s = sec % 60;
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${min < 0 ? '-' : '+'}${p(h)}:${p(m)}${s ? ':' + p(s) : ''}`;
+}
 
 export default function ReadingPage() {
   const router = useRouter();
@@ -15,6 +24,18 @@ export default function ReadingPage() {
   const [result, setResult] = useState<any>(null);
   const [consent, setConsent] = useState(false);
   const [form, setForm] = useState({ firstName: '', dob: '', birthTime: '', birthPlace: '', gender: '', questions: '', readingType: 'blueprint' });
+  const [place, setPlace] = useState<Place | null>(null);
+  const [options, setOptions] = useState<Place[]>([]);
+  const [clockPick, setClockPick] = useState('');
+  const clockInfo = useMemo(() => place && form.dob ? localClockInfo(place.cc, place.lat, place.lon, form.dob) : null, [place, form.dob]);
+  const clockId = clockInfo ? (clockInfo.choices.some(c => c.id === clockPick) ? clockPick : clockInfo.defaultId) : '';
+
+  useEffect(() => {
+    if (place && form.birthPlace === `${place.name}, ${countryName(place.cc)}`) { setOptions([]); return; }
+    let live = true;
+    const t = setTimeout(() => { searchPlaces(form.birthPlace).then(o => { if (live) setOptions(o); }).catch(() => {}); }, 150);
+    return () => { live = false; clearTimeout(t); };
+  }, [form.birthPlace, place]);
 
   useEffect(() => {
     const t = localStorage.getItem('naksh_token');
@@ -27,12 +48,15 @@ export default function ReadingPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!consent) { setError('Please tick the box to accept the Legal Disclaimer, Terms and Conditions and Privacy Policy.'); return; }
+    if (!place) { setError('Please pick your birth place from the list. If your town is not listed, pick the nearest larger town.'); return; }
+    const clock = form.birthTime ? clockInfo?.choices.find(c => c.id === clockId) : undefined;
+    const birthTz = clock && clock.offsetMin !== null ? offsetText(clock.offsetMin) : place.tz;
     setLoading(true); setError('');
     try {
       const res = await fetch('/api/readings/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ ...form, consent: true, consentVersion: CONSENT_VERSION }),
+        body: JSON.stringify({ ...form, birthLat: place.lat, birthLng: place.lon, birthTz, consent: true, consentVersion: CONSENT_VERSION }),
       });
       const data = await res.json();
       if (!data.success) { setError(data.message || 'Submission failed'); return; }
@@ -108,8 +132,34 @@ export default function ReadingPage() {
               <span style={{ fontFamily: 'var(--f-display)', fontStyle: 'italic', fontSize: '12px', color: 'var(--warm-muted)', display: 'block', marginTop: '-10px', marginBottom: '14px' }}>Leave blank if unknown — reading remains deeply accurate</span>
 
               <label className="naksh-label">Birth Place</label>
-              <input type="text" required className="naksh-input" placeholder="City, Country (e.g. Mumbai, India)"
-                value={form.birthPlace} onChange={e => setForm(f => ({ ...f, birthPlace: e.target.value }))} />
+              <div style={{ position: 'relative' }}>
+                <input type="text" required className="naksh-input" autoComplete="off" placeholder="Start typing your city, e.g. Mumbai"
+                  value={form.birthPlace} onChange={e => { setForm(f => ({ ...f, birthPlace: e.target.value })); setPlace(null); }} />
+                {options.length > 0 && (
+                  <ul style={{ listStyle: 'none', margin: '-10px 0 0', padding: 0, position: 'absolute', zIndex: 5, left: 0, right: 0, background: 'var(--cream)', border: '1px solid var(--line)', boxShadow: '0 6px 18px rgba(61,43,26,0.12)' }}>
+                    {options.map(o => (
+                      <li key={`${o.name}${o.lat}${o.lon}`}>
+                        <button type="button" onClick={() => { setPlace(o); setForm(f => ({ ...f, birthPlace: `${o.name}, ${countryName(o.cc)}` })); setOptions([]); }}
+                          style={{ width: '100%', textAlign: 'left', padding: '10px 13px', background: 'none', border: 'none', borderBottom: '1px solid var(--line-soft)', cursor: 'pointer', fontFamily: 'var(--f-sans)', fontSize: '14px', color: 'var(--warm-dark)' }}>
+                          {o.name}, {countryName(o.cc)} <span style={{ color: 'var(--warm-muted)', fontSize: '12px' }}>· {o.lat.toFixed(2)}, {o.lon.toFixed(2)}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <span style={{ fontFamily: 'var(--f-display)', fontStyle: 'italic', fontSize: '12px', color: 'var(--warm-muted)', display: 'block', marginTop: '-10px', marginBottom: '14px' }}>
+                {place ? `Using ${place.name}, ${countryName(place.cc)} (${place.lat.toFixed(2)}, ${place.lon.toFixed(2)}), time zone ${place.tz}` : 'Pick your birth place from the list. If your town is not listed, pick the nearest larger town.'}
+              </span>
+              {clockInfo && form.birthTime && (
+                <>
+                  <label className="naksh-label">Clock Time On Your Birth Record</label>
+                  <select className="naksh-input" value={clockId} onChange={e => setClockPick(e.target.value)}>
+                    {clockInfo.choices.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+                  </select>
+                  <span style={{ fontFamily: 'var(--f-display)', fontStyle: 'italic', fontSize: '12px', color: 'var(--warm-muted)', display: 'block', marginTop: '-10px', marginBottom: '14px' }}>{clockInfo.note}</span>
+                </>
+              )}
 
               <label className="naksh-label">Your Questions <span style={{ textTransform: 'none', letterSpacing: 0, fontStyle: 'italic' }}>(optional)</span></label>
               <textarea rows={4} className="naksh-input" placeholder="What would you like guidance on? Career, relationships, life purpose, a specific decision..."
