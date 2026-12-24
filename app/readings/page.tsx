@@ -383,7 +383,7 @@ export default function ReadingsPage() {
             <div className="reveal" style={{background:'var(--cream)',border:'1px solid var(--line)',padding:'clamp(22px,3vw,36px)',position:'relative'}}>
               <div style={{position:'absolute',top:'-1px',left:'-1px',width:'48px',height:'2px',background:'var(--saffron)'}}/>
               <div style={{position:'absolute',top:'-1px',left:'-1px',width:'2px',height:'48px',background:'var(--saffron)'}}/>
-              <span style={{fontFamily:'var(--f-caps)',fontSize:'9px',fontWeight:500,letterSpacing:'2.5px',color:'var(--gold-deep)',borderBottom:'1px solid var(--line-soft)',paddingBottom:'12px',marginBottom:'18px',display:'block'}}>ASK · {P.ask} · TWO HOURS</span>
+              <span style={{fontFamily:'var(--f-caps)',fontSize:'9px',fontWeight:500,letterSpacing:'2.5px',color:'var(--gold-deep)',borderBottom:'1px solid var(--line-soft)',paddingBottom:'12px',marginBottom:'18px',display:'block'}}>ASK · {P.ask} · WITHIN 24 HOURS</span>
               <label style={{fontFamily:'var(--f-sans)',fontSize:'9px',fontWeight:500,letterSpacing:'2px',textTransform:'uppercase',color:'var(--warm-mid)',display:'block',marginBottom:'6px'}} htmlFor="ak_name">Your Name</label>
               <input type="text" id="ak_name" style={{width:'100%',padding:'11px 13px',fontFamily:'var(--f-sans)',fontSize:'14px',color:'var(--warm-dark)',background:'var(--cream-2)',border:'1px solid var(--line-soft)',marginBottom:'14px',display:'block',outline:'none'}} placeholder="Full name"/>
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px',marginBottom:'14px'}}>
