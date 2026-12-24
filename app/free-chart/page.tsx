@@ -21,9 +21,9 @@ const PLACES = process.env.NEXT_PUBLIC_PLACES_BASE || '/places/';
 const CUR_COUNTRY: Record<Cur, string> = { AED: 'UAE', INR: 'India', SGD: 'Singapore', GBP: 'UK', AUD: 'Australia', USD: 'USA', EUR: 'Other' };
 
 const TIERS = [
-  { id: 'ask', name: 'Ask', what: 'One question, answered on WhatsApp within 2 hours' },
+  { id: 'ask', name: 'Ask', what: 'One specific question, with a chart-grounded answer on WhatsApp within 24 hours' },
   { id: 'spark', name: 'Spark', what: 'One focused reading with an Activation Stack, within 24 hours' },
-  { id: 'bp', name: 'Life Map Reading', what: '15 pages with an Activation Stack, a follow-up call and voice notes' },
+  { id: 'bp', name: 'Life Map Reading', what: '9-page personal report with an Activation Stack, on WhatsApp within 24 hours' },
 ] as const;
 const TYPES = ['Vedic astrology', 'Numerology', 'Tarot', 'Palmistry', 'Car numerology', 'Muhurat: property', 'Muhurat: marriage', 'Muhurat: interview'];
 /** Timing reports are one fixed product each, priced like Spark. */

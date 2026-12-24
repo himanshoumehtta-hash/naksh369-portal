@@ -157,7 +157,7 @@ export const LETTER = {
 
 export const CTA = {
   lifeMapTitle: 'Life Map Reading',
-  lifeMap: 'Fifteen pages on your life year by year, written for you personally, with an action plan, a follow-up call and voice notes. I check your birth time first, so the timing is as close as it can be.',
+  lifeMap: 'A 9-page personal report on your life year by year, with an action plan, on WhatsApp within 24 hours. I check your birth time first, so the timing is as close as it can be.',
   growthTitle: 'Growth Blueprint · for founders and leaders',
   growth: 'If a big decision or a business you carry is on your mind, the Growth Blueprint is my 90-day programme with 12 weekly one-to-one sessions. It starts with a free 20-minute fit call.',
 };
