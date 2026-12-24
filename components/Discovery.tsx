@@ -163,7 +163,8 @@ export default function Discovery() {
       });
       const d = await r.json().catch(() => ({}));
       if (d.error === 'rate_limited') { setErr('This email or WhatsApp number has already taken the Discovery several times today. Please come back tomorrow, or message us on WhatsApp.'); return; }
-      if (!r.ok || !d.ok) throw new Error(d.error || 'failed');
+      // The result opens only once the server confirms a saved record (it returns the record's id).
+      if (!r.ok || !d.ok || typeof d.id !== 'string' || !d.id) throw new Error(d.error || 'failed');
       setDone(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
