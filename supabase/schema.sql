@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS public.client_profiles (
   birth_place TEXT NOT NULL,
   birth_place_lat NUMERIC,
   birth_place_lng NUMERIC,
+  birth_tz TEXT, -- IANA zone (e.g. Asia/Kolkata) or a fixed offset such as +04:51 for old Bombay Time
   gender TEXT CHECK (gender IN ('male', 'female', 'other')),
   life_path_number INT,
   birthday_number INT,

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 import { requireAdmin } from '@/lib/auth';
 import { generateBlueprintWithClaude } from '@/lib/claude';
+import { ChartError } from '@/lib/astrology';
 import { calculateLifePath, calculateBirthdayNumber, calculatePersonalYear } from '@/lib/numerology';
 
 export async function POST(request: Request) {
@@ -41,19 +42,31 @@ export async function POST(request: Request) {
     const birthdayNumber = profile.birthday_number || calculateBirthdayNumber(profile.dob);
     const personalYear = profile.personal_year || calculatePersonalYear(profile.dob, new Date().getFullYear());
 
-    // Generate blueprint with real astrology data
-    const blueprintHtml = await generateBlueprintWithClaude({
-      name: profile.first_name,
-      dob: profile.dob,
-      birthTime: profile.birth_time || '12:00',
-      birthPlace: profile.birth_place,
-      gender: profile.gender,
-      lifePathNumber,
-      birthdayNumber,
-      personalYear,
-      questions: reading.questions,
-      readingType: reading.reading_type,
-    });
+    // Generate the blueprint with the chart from NAKSH369's own KP engine
+    let blueprintHtml: string;
+    try {
+      blueprintHtml = await generateBlueprintWithClaude({
+        name: profile.first_name,
+        dob: profile.dob,
+        birthTime: profile.birth_time || '',
+        birthPlace: profile.birth_place,
+        birthLat: profile.birth_place_lat == null ? null : Number(profile.birth_place_lat),
+        birthLng: profile.birth_place_lng == null ? null : Number(profile.birth_place_lng),
+        birthTz: profile.birth_tz || null,
+        gender: profile.gender,
+        lifePathNumber,
+        birthdayNumber,
+        personalYear,
+        questions: reading.questions,
+        readingType: reading.reading_type,
+      });
+    } catch (err: any) {
+      // Nothing is delivered without a real chart: put the reading back so it can be generated again.
+      console.error('Chart engine error:', err);
+      await supabaseAdmin.from('readings').update({ status: 'approved' }).eq('id', readingId);
+      const message = err instanceof ChartError ? err.message : 'The chart engine did not answer. Please try again in a minute.';
+      return NextResponse.json({ success: false, message }, { status: 502 });
+    }
 
     // Save blueprint
     const { data: blueprint, error: blueprintError } = await supabaseAdmin
