@@ -94,7 +94,7 @@ export default function Apply() {
       {!res && (<>
         <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(28px,4vw,44px)', lineHeight: 1.15, color: 'var(--teal-deep)', margin: '18px 0 12px' }}>Apply for a free 20-minute fit call</h1>
         <p style={{ fontSize: '16px', lineHeight: 1.6, margin: '0 0 8px' }}>Eight short questions, about two minutes. Himanshou keeps his fit calls for people who are ready to act on a decision in the next 90 days, so everyone gets an honest next step, even if a call isn't the right one yet.</p>
-        <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '0 0 24px', opacity: 0.8 }}>The call is free (valued at <s>AED 750</s>). The Growth Blueprint, a 90-day programme, is AED 7,500 if it fits. No birth details are asked here.</p>
+        <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '0 0 24px', opacity: 0.8 }}>The call is free, with no obligation. The Growth Blueprint, a 90-day programme, is AED 7,500 if it fits. No birth details are asked here.</p>
 
         <form onSubmit={submit} noValidate>
           <section style={box}>

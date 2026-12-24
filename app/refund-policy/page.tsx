@@ -9,8 +9,12 @@ export const metadata: Metadata = {
 
 const sections: Section[] = [
   { h: '7-day full refund', body: [
-    'If you are not satisfied with a paid reading or consultation, message us on WhatsApp at +91 83559 04017 within 7 days of receiving it, and we will refund the full amount you paid. No questions asked.',
+    'If you are not satisfied with a paid reading or a single consultation, message us on WhatsApp at +91 83559 04017 within 7 days of receiving it, and we will refund the full amount you paid. No questions asked.',
     'Please include your name, the reading you bought and your payment reference, so we can find your payment quickly.',
+  ] },
+  { h: 'Growth Blueprint and other programmes', body: [
+    'The 7-day refund above covers readings and single consultations. For the Growth Blueprint and Founder Annual Advisory, the scope, fee and refund terms are confirmed in writing before you pay.',
+    'If you decide not to go ahead, you get a full refund up to your second session. After the second session has taken place, fees already paid are not refunded.',
   ] },
   { h: 'How the money comes back', body: [
     'We return the refund to your original payment method, and we send it within 48 hours of your request. Your bank or payment provider may take a few more working days to show it on your account.',

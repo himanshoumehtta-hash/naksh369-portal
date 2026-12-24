@@ -81,7 +81,7 @@ export async function generateBlueprintPDF(
   y = H - 90;
   page.drawText('NAKSH369', { x: M, y, size: 38, font: fontBold, color: gold });
   y -= 34;
-  page.drawText('LIFE BLUEPRINT', { x: M, y, size: 18, font: fontBold, color: white });
+  page.drawText('LIFE MAP READING', { x: M, y, size: 18, font: fontBold, color: white });
   y -= 50;
   page.drawRectangle({ x: M, y: y + 10, width: CW, height: 1, color: dimBorder });
   y -= 20;

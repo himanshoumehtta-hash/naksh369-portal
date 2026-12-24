@@ -1,4 +1,4 @@
-import { OFFERS, PRICE, COUPLES, FAQ, type Market } from '@/lib/premium';
+import { OFFERS, PRICE, FAQ, type Market } from '@/lib/premium';
 
 /** Structured data for the premium pages: business, founder, offers and the visible FAQ. */
 export function premiumJsonLd(market?: Market) {
@@ -10,14 +10,14 @@ export function premiumJsonLd(market?: Market) {
       {
         '@type': 'ProfessionalService', '@id': 'https://www.naksh369.com/#business', name: 'NAKSH369', slogan: 'Know Your Moment®',
         description: 'NAKSH369 Private Advisory: one-to-one Vedic astrology and numerology advice on the timing of big decisions for senior leaders, founders and families, by Himanshou Mehtta. Online from Dubai for clients in the UAE, Singapore, Australia, the UK and the US.',
-        url: 'https://www.naksh369.com/', telephone: '+918355904017', priceRange: 'AED 750–48,000',
+        url: 'https://www.naksh369.com/', telephone: '+918355904017', priceRange: 'AED 7,500–48,000',
         areaServed: ['United Arab Emirates', 'Singapore', 'Australia', 'United Kingdom', 'United States'],
         parentOrganization: { '@type': 'Organization', name: 'Mehtta Nova FZCO' },
         address: { '@type': 'PostalAddress', streetAddress: 'Premises 92937-001, IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis', addressLocality: 'Dubai', addressCountry: 'AE' },
         founder: { '@id': 'https://www.naksh369.com/#founder' },
         sameAs: ['https://instagram.com/naksh3692026', 'https://www.facebook.com/share/1GmnRFiq7t/', 'https://www.youtube.com/@HimanshouMehtta-y5r'],
-        makesOffer: [...OFFERS.map(o => ({ id: o.id, name: o.name })), { id: COUPLES.id, name: COUPLES.name }].map(o => ({
-          '@type': 'Offer', name: o.name, priceCurrency: 'AED', price: PRICE[o.id].AED, url: url + '#offers',
+        makesOffer: OFFERS.map(o => ({ id: o.id, name: o.name })).map(o => ({
+          '@type': 'Offer', name: o.name, priceCurrency: 'AED', price: o.id === 'dr' ? 0 : PRICE[o.id].AED, url: url + '#offers',
         })),
         review: [
           { '@type': 'Review', author: { '@type': 'Person', name: 'Senior Lawyer, Mumbai' }, reviewRating: { '@type': 'Rating', ratingValue: 9, bestRating: 10, worstRating: 1 }, reviewBody: 'I recently received this reading and found it to be deeply insightful and thoughtfully structured. I particularly appreciated the timelines and actionable guidance, which made the reading not just informative but genuinely useful.' },

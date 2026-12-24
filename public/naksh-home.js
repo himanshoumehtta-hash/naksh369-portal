@@ -49,7 +49,7 @@
 
     const READING_ASK = { USD: 'US$2.49', AED: 'AED 9', INR: '₹199', GBP: '£1.99', EUR: '€2.29', SGD: 'S$3.29', AUD: 'A$3.99' };
     const READING_BP = { USD: 'US$18.99', AED: 'AED 69', INR: '₹1,499', GBP: '£14.99', EUR: '€17.99', SGD: 'S$24.99', AUD: 'A$28.99' };
-    const OFFER_EXACT = { 'decision-review': { AED: 750, USD: 205, GBP: 160, EUR: 190, SGD: 265, AUD: 315 }, 'timing-blueprint': { AED: 4500, USD: 1250, GBP: 950, EUR: 1150, SGD: 1600, AUD: 1900 }, 'leadership-90': { AED: 7500, USD: 2050, GBP: 1575, EUR: 1900, SGD: 2650, AUD: 3150 }, 'founder-annual': { AED: 48000, USD: 13100, GBP: 10100, EUR: 12200, SGD: 17000, AUD: 20200 }, 'couples-family': { AED: 12500, USD: 3400, GBP: 2650, EUR: 3150, SGD: 4400, AUD: 5250 } };
+    const OFFER_EXACT = { 'decision-review': { AED: 750, USD: 205, GBP: 160, EUR: 190, SGD: 265, AUD: 315 }, 'founder-monthly': { AED: 4500, USD: 1250, GBP: 950, EUR: 1150, SGD: 1600, AUD: 1900 }, 'leadership-90': { AED: 7500, USD: 2050, GBP: 1575, EUR: 1900, SGD: 2650, AUD: 3150 }, 'founder-annual': { AED: 48000, USD: 13100, GBP: 10100, EUR: 12200, SGD: 17000, AUD: 20200 }, 'couples-family': { AED: 12500, USD: 3400, GBP: 2650, EUR: 3150, SGD: 4400, AUD: 5250 } };
     const ADVISORY_OFFERS = [
       {
         id: 'decision-review',
@@ -62,63 +62,40 @@
         bullets: [
           'A 20-minute video call on your decision or goal',
           'A clear answer on whether the Growth Blueprint fits, and your next step',
-          'No fee: the struck price is what this call is worth'
-        ]
-      },
-      {
-        id: 'timing-blueprint',
-        badge: 'Core',
-        title: 'Career or Venture Timing Blueprint',
-        usdBase: 1250,
-        unit: 'one engagement',
-        featured: true,
-        bullets: [
-          'Written 3-year strategic timing view',
-          'Two 45-minute video sessions to map milestones',
-          'Risk & opportunity windows for career or venture moves'
+          'No cost and no obligation'
         ]
       },
       {
         id: 'leadership-90',
-        badge: 'Programme',
+        badge: 'The programme',
         title: 'Growth Blueprint',
         usdBase: 2050,
-        unit: '12 weekly sessions',
-        featured: false,
+        unit: '90 days',
+        featured: true,
         bullets: [
-          '12 weekly one-to-one sessions over 90 days',
-          'Himanshou strategises and hand-holds. You lead the change.',
-          'Timing windows & WhatsApp check-ins between sessions'
+          'For founders whose every big deal still depends on them',
+          'Week 1: your Growth Map, with the decision in front of you, the best launch window, one fix to your sales funnel and one task to automate',
+          '12 weekly one-to-one video sessions on the five-step MOMENT method',
+          'A written action note after every session, and WhatsApp check-ins between sessions',
+          'Reviews at day 30 and day 90, so the plan is checked against results',
+          'Vedic timing as an optional lens, never a prediction'
         ]
       },
       {
         id: 'founder-annual',
-        badge: 'By Application',
+        badge: 'By invitation',
         title: 'Founder Annual Advisory',
         usdBase: 13100,
         monthlyUsd: 1250,
         unit: '/ year',
         featured: false,
         bullets: [
+          'For founders who have completed the Growth Blueprint',
           'Monthly 60-minute executive advisory call',
           'Launch dates, contract signing windows & venture name checks',
           'Priority WhatsApp access + optional AI ops guidance'
         ]
       },
-      {
-        id: 'couples-family',
-        badge: 'Private',
-        title: 'Couples & Family Advisory',
-        usdBase: 3400,
-        prefix: 'From ',
-        unit: 'programme',
-        featured: false,
-        bullets: [
-          'Couples Intensive or Extended Couples Programme',
-          'Joint family birth chart timing synthesis',
-          'Aligned roadmap for major relocations, ventures & milestones'
-        ]
-      }
     ];
 
     const CLIENT_USE_CASES = [
@@ -242,7 +219,7 @@
         verticalLabel: 'Delivery Co-Pilot · 1-Page Note',
         tier: 'Priority #3',
         title: 'KP Chart + Transcript → Same-Day 1-Page Decision Note',
-        problem: 'Writing a polished, same-day 1-page decision note and 3-year timing blueprint after every call takes substantial founder hours.',
+        problem: 'Writing a polished, same-day written note after every session takes substantial founder hours.',
         workflow: ['Session transcript + KP timing dates uploaded', 'AI drafts structured NAKSH369 1-page decision note', 'Himanshou reviews, refines & sends in 10 minutes'],
         value: 'Himanshou still writes the judgement; the drafting takes far less of his time.'
       },
@@ -251,7 +228,7 @@
         verticalLabel: 'Retention · 90-Day & Annual',
         tier: 'Priority #4',
         title: 'Post-Session Timing Alerts & Activation Stack™ Nudges',
-        problem: 'Clients value the WhatsApp check-ins in the Growth Blueprint and the Founder Annual Advisory, plus Activation Stack™ reminders, but manual tracking does not scale.',
+        problem: 'The Growth Blueprint includes WhatsApp check-ins between sessions, plus Activation Stack™ reminders, and tracking them by hand does not scale.',
         workflow: ['Key launch/signing dates & Stack levers saved', 'Automated WhatsApp check-in fires 7 days before key window', 'Client replies feed directly to Himanshou’s prep brief'],
         value: 'Turns one-off sessions into sticky multi-quarter advisory relationships.'
       },
@@ -297,8 +274,8 @@
       { q: "Will Himanshou do the work for me?", a: "No, and that is by design. He strategises and hand-holds. You lead the change. He sets out the plan, the timing and the next steps with you, then stays beside you while you and your team carry them out." },
       { q: "What will I leave with?", a: "A decision, a plan with dates and someone holding you to it. Each engagement starts with a short written note for your situation. For a founder, that’s a Growth Map: the best launch window, one fix to your sales funnel and one task to automate." },
       { q: "What role does Vedic astrology play? Do I need to believe in it?", a: "Vedic astrology is an optional lens on timing: it adds when to act to the question of what to do. It is guidance for reflection, never a prediction, and no outcome is guaranteed. You don’t need to believe in it, because the plan is written in plain business language and is useful either way." },
-      { q: "What is the Life Map Reading?", a: "A personal reading for clarity on where you are and what this period of life favours: 15 pages with an Activation Stack, a follow-up call and voice notes, for ₹1,499 (about US$18.99). It suits people who want clarity first, before any bigger programme." },
-      { q: "How do I start?", a: "Book a free 20-minute fit call, valued at AED 750. You talk through the decision in front of you, Himanshou checks honestly whether NAKSH369 is the right fit, and you leave with a clear next step, with no obligation. He keeps these calls for people ready to act within 90 days. If it isn’t the right time, the free MOMENT Discovery gives you three actions for this week." },
+      { q: "What is the Life Map Reading?", a: "A personal reading for clarity on where you are and what this period of life favours: a 9-page personal report with your Activation Stack, on WhatsApp within 24 hours, for ₹1,499 (about US$18.99). To talk it through, a 30-minute session with a NAKSH369 astrologer is AED 199. It suits people who want clarity first, before any bigger programme." },
+      { q: "How do I start?", a: "Book a free 20-minute fit call, at no cost. You talk through the decision in front of you, Himanshou checks honestly whether NAKSH369 is the right fit, and you leave with a clear next step, with no obligation. He keeps these calls for people ready to act within 90 days. If it isn’t the right time, the free MOMENT Discovery gives you three actions for this week." },
       { q: "Is my information private?", a: "Yes. Your decisions and your details stay confidential. We use them only to prepare your sessions and contact you about them, we never sell or share them, and we delete them when you ask." },
       { q: "I live outside India. How do sessions, time zones and languages work?", a: "Every session is an online video call at a time that suits your time zone, wherever you are. Sessions are in English or Hindi, with translation support for Arabic, Spanish, French and German. NAKSH369 is run from Dubai." },
       { q: "How do I pay?", a: "Prices show in your currency. Today you can pay by the UAE QR code to Mehtta Nova FZCO in Dubai, or by UPI in India. Card payment for other countries is not open yet, so if neither works for you, message us on WhatsApp before you book." },
@@ -446,20 +423,19 @@
 
     function renderAdvisoryOffers() {
       const c = CURRENCIES[state.currency];
-      document.getElementById('activeCurrencyLabel').textContent = c.label;
+      document.getElementById('activeCurrencyLabel').textContent = state.currency === 'INR' ? 'US$ (advisory fees are in US$ for India)' : c.label;
       const grid = document.getElementById('advisoryOffersGrid');
       grid.innerHTML = ADVISORY_OFFERS.map(offer => {
         const cur = state.currency === 'INR' ? 'USD' : state.currency; const ex = OFFER_EXACT[offer.id]; const priceStr = (offer.prefix || '') + (ex ? CURRENCIES[cur].symbol + ex[cur].toLocaleString('en-US') : formatMoney(offer.usdBase, offer.id === 'decision-review'));
-        const priceHtml = offer.free ? `<span class="line-through opacity-60 text-2xl mr-2">${priceStr}</span>Free` : priceStr;
-        const bookLabel = offer.free ? `${offer.title} (free, valued at ${priceStr})` : `${offer.title} (${priceStr})`;
-        const subPrice = offer.monthlyUsd ? `or ${CURRENCIES[cur].symbol + OFFER_EXACT['timing-blueprint'][cur].toLocaleString('en-US')} / mo` : offer.unit;
+        const priceHtml = offer.free ? 'Free' : priceStr;
+        const bookLabel = offer.free ? `${offer.title} (free)` : `${offer.title} (${priceStr})`;
+        const subPrice = offer.monthlyUsd ? `a year, or ${CURRENCIES[cur].symbol + OFFER_EXACT['founder-monthly'][cur].toLocaleString('en-US')} a month` : offer.unit;
         const borderClass = offer.featured ? 'border-gold shadow-xl shadow-gold/10 bg-charcoal' : 'border-white/10 bg-charcoal/75';
         return `
           <div class="rounded-2xl p-6 border ${borderClass} flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full ${offer.featured ? 'bg-gold text-ivory' : 'bg-white/10 text-goldLight'}">${offer.badge}</span>
-                ${offer.featured ? '<span class="text-[11px] text-goldLight font-medium">Most Popular</span>' : ''}
               </div>
               <h3 class="font-editorial text-2xl font-semibold text-ivory">${offer.title}</h3>
               <div class="mt-3 flex items-baseline gap-2">
@@ -471,7 +447,7 @@
               </ul>
             </div>
             <button type="button" data-open-booking="${bookLabel}" class="mt-6 w-full py-2.5 rounded-full text-xs font-semibold transition ${offer.featured ? 'bg-gold hover:bg-goldDark text-ivory' : 'bg-obsidian hover:bg-gold hover:text-ivory text-ivory border border-gold/40'}">
-              ${offer.free ? 'Book the Free Call' : 'Discuss on Free 20-Min Fit Call'}
+              ${offer.free ? 'Apply for the free call' : (offer.id === 'founder-annual' ? 'Ask on your fit call' : 'Start with the free fit call')}
             </button>
           </div>
         `;
@@ -626,6 +602,8 @@
     // MODAL & EVENTS
     // =========================================================================
     function openBookingModal(trackLabel) {
+      // Fit calls for advisory and readings go to the one application form; AI automation and general enquiries stay on WhatsApp.
+      if (!/^AI Automation|^General Enquiry/.test(trackLabel || '')) { window.location.href = '/apply'; return; }
       const modal = document.getElementById('bookingModal');
       document.getElementById('bookTrack').value = trackLabel || 'Executive Advisory — 20-Min Fit Call';
       document.getElementById('bookingConfirmation').classList.add('hidden');

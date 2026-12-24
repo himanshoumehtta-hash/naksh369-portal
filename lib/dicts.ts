@@ -4,19 +4,19 @@ export const DICTS: Record<Lang, Dict> = {
   "dir": "rtl",
   "defaultCur": "AED",
   "h1": "خريطتك الفلكية، دليل عملي لحياتك.",
-  "intro": "قراءات في التنجيم الفيدي وعلم الأرقام والتاروت وقراءة الكف، يقدّمها هيمانشو ميهتا من دبي، متاحة حول العالم. نعتمد خرائط فيدية دقيقة ونظام KP وإطار NAKSH Activation Framework™. مدة الاستشارة 30 دقيقة، بالإنجليزية أو الهندية، أو بالعربية أو الإسبانية أو الفرنسية أو الألمانية بدعم الترجمة.",
+  "intro": "قراءات في التنجيم الفيدي وعلم الأرقام والتاروت وقراءة الكف، يقدّمها هيمانشو ميهتا من دبي، متاحة حول العالم. نعتمد خرائط فيدية دقيقة ونظام KP وإطار NAKSH Activation Framework™. تكون الاستشارة بالإنجليزية أو الهندية، أو بالعربية أو الإسبانية أو الفرنسية أو الألمانية بدعم الترجمة.",
   "cta": "ابدأ بقراءة مجانية على واتساب",
   "offersTitle": "القراءات والأسعار",
   "free": "مجانية",
-  "moment": "خريطتك الفلكية، وهوية نكشترا القمر، وسؤال واحد كل شهر.",
-  "ask": "سؤال واحد محدد، وإجابة مبنية على خريطتك خلال ساعتين عبر واتساب.",
+  "moment": "خريطتك الفلكية وتقريرك الشخصي، مجاناً.",
+  "ask": "سؤال واحد محدد، وإجابة مبنية على خريطتك خلال 24 ساعة عبر واتساب.",
   "spark": "قراءة مركّزة واحدة مع Activation Stack، خلال 24 ساعة.",
-  "bp": "15 صفحة مع Activation Stack ومكالمة متابعة ورسائل صوتية.",
+  "bp": "تقرير شخصي من 9 صفحات مع Activation Stack، عبر واتساب خلال 24 ساعة.",
   "alsoTitle": "التاروت وقراءة الكف",
   "tarot": "التاروت: سحب أوراق لسؤالك، مع شرح كل ورقة بلغة واضحة.",
   "palm": "قراءة الكف: قراءة خطوط اليدين وشكلهما من صور واضحة لكلتا الكفين.",
   "alsoNote": "تُقدَّم بأسعار Ask وSpark وLife Map نفسها، وهي للتأمل وليست تنبؤاً.",
-  "askTitle": "سؤال واحد، وإجابة خلال ساعتين.",
+  "askTitle": "سؤال واحد، وإجابة خلال 24 ساعة.",
   "steps": [
    [
     "أرسل",
@@ -53,7 +53,7 @@ export const DICTS: Record<Lang, Dict> = {
    ],
    [
     "كيف أبدأ؟",
-    "احجز مكالمة تعارف مجانية لمدة 20 دقيقة، قيمتها 750 درهماً. تتحدث عن القرار الذي أمامك، ويتحقق هيمانشو بصدق مما إذا كانت NAKSH369 مناسبة لك، وتخرج بخطوة تالية واضحة دون أي التزام. يخصّص هذه المكالمات لمن هم مستعدون للتصرف خلال الأيام التسعين القادمة."
+    "احجز مكالمة تعارف مجانية لمدة 20 دقيقة، دون أي تكلفة. تتحدث عن القرار الذي أمامك، ويتحقق هيمانشو بصدق مما إذا كانت NAKSH369 مناسبة لك، وتخرج بخطوة تالية واضحة دون أي التزام. يخصّص هذه المكالمات لمن هم مستعدون للتصرف خلال الأيام التسعين القادمة."
    ],
    [
     "ما هي NAKSH369؟",
@@ -61,11 +61,11 @@ export const DICTS: Record<Lang, Dict> = {
    ],
    [
     "بأي لغة تكون الجلسة؟",
-    "مدة الاستشارة 30 دقيقة، بالإنجليزية أو الهندية، أو بالعربية أو الإسبانية أو الفرنسية أو الألمانية بدعم الترجمة."
+    "تكون الاستشارة بالإنجليزية أو الهندية، أو بالعربية أو الإسبانية أو الفرنسية أو الألمانية بدعم الترجمة."
    ],
    [
     "كيف تعمل قراءة السؤال الواحد Ask؟",
-    "ترسل بيانات ميلادك وسؤالك، وتدفع {ask} عبر UPI (الهند) أو Mashreq QR (الإمارات)، وتصلك إجابة مبنية على خريطتك عبر واتساب خلال ساعتين."
+    "ترسل بيانات ميلادك وسؤالك، وتدفع {ask} عبر UPI (الهند) أو Mashreq QR (الإمارات)، وتصلك إجابة مبنية على خريطتك عبر واتساب خلال 24 ساعة."
    ],
    [
     "كيف أدفع؟",
@@ -95,19 +95,19 @@ export const DICTS: Record<Lang, Dict> = {
   "dir": "ltr",
   "defaultCur": "USD",
   "h1": "Tu carta natal, convertida en una guía práctica.",
-  "intro": "Lecturas de astrología védica, numerología, tarot y quiromancia de Himanshou Mehtta, desde Dubái y para todo el mundo. Usamos cartas védicas verificadas, el sistema KP y el NAKSH Activation Framework™. Las consultas duran 30 minutos, en inglés o hindi, o en árabe, español, francés o alemán con apoyo de traducción.",
+  "intro": "Lecturas de astrología védica, numerología, tarot y quiromancia de Himanshou Mehtta, desde Dubái y para todo el mundo. Usamos cartas védicas verificadas, el sistema KP y el NAKSH Activation Framework™. Las sesiones son en inglés o hindi, o en árabe, español, francés o alemán con apoyo de traducción.",
   "cta": "Empieza con una lectura gratis por WhatsApp",
   "offersTitle": "Lecturas y precios",
   "free": "Gratis",
-  "moment": "Tu carta natal, la identidad de tu nakshatra lunar y una pregunta al mes.",
-  "ask": "Una pregunta concreta, con una respuesta basada en tu carta en 2 horas por WhatsApp.",
+  "moment": "Tu carta natal y tu informe personal, gratis.",
+  "ask": "Una pregunta concreta, con una respuesta basada en tu carta en 24 horas por WhatsApp.",
   "spark": "Una lectura enfocada con un Activation Stack, en 24 horas.",
-  "bp": "15 páginas, Activation Stack, una llamada de seguimiento y notas de voz.",
+  "bp": "Informe personal de 9 páginas con Activation Stack, por WhatsApp en 24 horas.",
   "alsoTitle": "Tarot y quiromancia",
   "tarot": "Tarot: una tirada para tu pregunta, con cada carta explicada en lenguaje claro.",
   "palm": "Quiromancia: una lectura de las líneas y la forma de tus manos a partir de fotos nítidas de ambas palmas.",
   "alsoNote": "Tienen los mismos precios que Ask, Spark y Life Map, y son para reflexionar, no predicciones.",
-  "askTitle": "Una pregunta, respuesta en dos horas.",
+  "askTitle": "Una pregunta, respuesta en 24 horas.",
   "steps": [
    [
     "Envía",
@@ -144,7 +144,7 @@ export const DICTS: Record<Lang, Dict> = {
    ],
    [
     "¿Cómo empiezo?",
-    "Reserva una llamada gratuita de 20 minutos, valorada en AED 750. Hablas de la decisión que tienes delante, Himanshou comprueba con honestidad si NAKSH369 es lo adecuado para ti y te vas con un próximo paso claro, sin compromiso. Reserva estas llamadas para quienes están listos para actuar en los próximos 90 días."
+    "Reserva una llamada gratuita de 20 minutos, sin coste. Hablas de la decisión que tienes delante, Himanshou comprueba con honestidad si NAKSH369 es lo adecuado para ti y te vas con un próximo paso claro, sin compromiso. Reserva estas llamadas para quienes están listos para actuar en los próximos 90 días."
    ],
    [
     "¿Qué es NAKSH369?",
@@ -152,11 +152,11 @@ export const DICTS: Record<Lang, Dict> = {
    ],
    [
     "¿En qué idioma es la consulta?",
-    "Las consultas duran 30 minutos, en inglés o hindi, o en árabe, español, francés o alemán con apoyo de traducción."
+    "Las sesiones son en inglés o hindi, o en árabe, español, francés o alemán con apoyo de traducción."
    ],
    [
     "¿Cómo funciona la lectura Ask de una pregunta?",
-    "Envías tus datos de nacimiento y tu pregunta, pagas {ask} por UPI (India) o Mashreq QR (EAU) y recibes una respuesta basada en tu carta por WhatsApp en 2 horas."
+    "Envías tus datos de nacimiento y tu pregunta, pagas {ask} por UPI (India) o Mashreq QR (EAU) y recibes una respuesta basada en tu carta por WhatsApp en 24 horas."
    ],
    [
     "¿Cómo pago?",
@@ -186,19 +186,19 @@ export const DICTS: Record<Lang, Dict> = {
   "dir": "ltr",
   "defaultCur": "EUR",
   "h1": "Votre thème natal, devenu un guide pratique.",
-  "intro": "Lectures d’astrologie védique, de numérologie, de tarot et de chiromancie par Himanshou Mehtta, depuis Dubaï et pour le monde entier. Nous utilisons des cartes védiques vérifiées, le système KP et le NAKSH Activation Framework™. Les consultations durent 30 minutes, en anglais ou en hindi, ou en arabe, espagnol, français ou allemand avec l’aide d’une traduction.",
+  "intro": "Lectures d’astrologie védique, de numérologie, de tarot et de chiromancie par Himanshou Mehtta, depuis Dubaï et pour le monde entier. Nous utilisons des cartes védiques vérifiées, le système KP et le NAKSH Activation Framework™. Les séances se déroulent en anglais ou en hindi, ou en arabe, espagnol, français ou allemand avec l’aide d’une traduction.",
   "cta": "Commencer par une lecture gratuite sur WhatsApp",
   "offersTitle": "Lectures et tarifs",
   "free": "Gratuit",
-  "moment": "Votre thème natal, l’identité de votre nakshatra lunaire et une question par mois.",
-  "ask": "Une question précise, avec une réponse fondée sur votre thème sous 2 heures sur WhatsApp.",
+  "moment": "Votre thème natal et votre rapport personnel, gratuits.",
+  "ask": "Une question précise, avec une réponse fondée sur votre thème sous 24 heures sur WhatsApp.",
   "spark": "Une lecture ciblée avec un Activation Stack, sous 24 heures.",
-  "bp": "15 pages, un Activation Stack, un appel de suivi et des notes vocales.",
+  "bp": "Rapport personnel de 9 pages avec un Activation Stack, sur WhatsApp sous 24 heures.",
   "alsoTitle": "Tarot et chiromancie",
   "tarot": "Tarot : un tirage pour votre question, chaque carte expliquée simplement.",
   "palm": "Chiromancie : une lecture des lignes et de la forme de vos mains à partir de photos nettes de vos deux paumes.",
   "alsoNote": "Mêmes tarifs que Ask, Spark et Life Map. Ce sont des outils de réflexion, pas des prédictions.",
-  "askTitle": "Une question, une réponse en deux heures.",
+  "askTitle": "Une question, une réponse en 24 heures.",
   "steps": [
    [
     "Envoyez",
@@ -235,7 +235,7 @@ export const DICTS: Record<Lang, Dict> = {
    ],
    [
     "Comment commencer ?",
-    "Réservez un appel gratuit de 20 minutes, d’une valeur de 750 AED. Vous parlez de la décision qui vous attend, Himanshou vérifie honnêtement si NAKSH369 vous convient, et vous repartez avec une prochaine étape claire, sans engagement. Il réserve ces appels aux personnes prêtes à agir dans les 90 prochains jours."
+    "Réservez un appel gratuit de 20 minutes, sans frais. Vous parlez de la décision qui vous attend, Himanshou vérifie honnêtement si NAKSH369 vous convient, et vous repartez avec une prochaine étape claire, sans engagement. Il réserve ces appels aux personnes prêtes à agir dans les 90 prochains jours."
    ],
    [
     "Qu’est-ce que NAKSH369 ?",
@@ -243,11 +243,11 @@ export const DICTS: Record<Lang, Dict> = {
    ],
    [
     "Dans quelle langue se déroule la consultation ?",
-    "Les consultations durent 30 minutes, en anglais ou en hindi, ou en arabe, espagnol, français ou allemand avec l’aide d’une traduction."
+    "Les séances se déroulent en anglais ou en hindi, ou en arabe, espagnol, français ou allemand avec l’aide d’une traduction."
    ],
    [
     "Comment fonctionne la lecture Ask à une question ?",
-    "Vous envoyez vos données de naissance et votre question, vous payez {ask} par UPI (Inde) ou Mashreq QR (EAU), et vous recevez une réponse fondée sur votre thème sur WhatsApp sous 2 heures."
+    "Vous envoyez vos données de naissance et votre question, vous payez {ask} par UPI (Inde) ou Mashreq QR (EAU), et vous recevez une réponse fondée sur votre thème sur WhatsApp sous 24 heures."
    ],
    [
     "Comment payer ?",
@@ -277,19 +277,19 @@ export const DICTS: Record<Lang, Dict> = {
   "dir": "ltr",
   "defaultCur": "EUR",
   "h1": "Ihr Geburtshoroskop als praktischer Leitfaden.",
-  "intro": "Lesungen in vedischer Astrologie, Numerologie, Tarot und Handlesen von Himanshou Mehtta, aus Dubai und weltweit verfügbar. Wir arbeiten mit geprüften vedischen Horoskopen, dem KP-System und dem NAKSH Activation Framework™. Beratungen dauern 30 Minuten, auf Englisch oder Hindi, oder auf Arabisch, Spanisch, Französisch oder Deutsch mit Übersetzungsunterstützung.",
+  "intro": "Lesungen in vedischer Astrologie, Numerologie, Tarot und Handlesen von Himanshou Mehtta, aus Dubai und weltweit verfügbar. Wir arbeiten mit geprüften vedischen Horoskopen, dem KP-System und dem NAKSH Activation Framework™. Sitzungen sind auf Englisch oder Hindi möglich, oder auf Arabisch, Spanisch, Französisch oder Deutsch mit Übersetzungsunterstützung.",
   "cta": "Mit einer kostenlosen Lesung auf WhatsApp beginnen",
   "offersTitle": "Lesungen und Preise",
   "free": "Kostenlos",
-  "moment": "Ihr Geburtshoroskop, die Identität Ihres Mond-Nakshatra und eine Frage pro Monat.",
-  "ask": "Eine konkrete Frage, mit einer Antwort auf Grundlage Ihres Horoskops innerhalb von 2 Stunden per WhatsApp.",
+  "moment": "Ihr Geburtshoroskop und Ihr persönlicher Bericht, kostenlos.",
+  "ask": "Eine konkrete Frage, mit einer Antwort auf Grundlage Ihres Horoskops innerhalb von 24 Stunden per WhatsApp.",
   "spark": "Eine fokussierte Lesung mit einem Activation Stack, innerhalb von 24 Stunden.",
-  "bp": "15 Seiten, ein Activation Stack, ein Folgegespräch und Sprachnachrichten.",
+  "bp": "Persönlicher Bericht mit 9 Seiten und einem Activation Stack, per WhatsApp innerhalb von 24 Stunden.",
   "alsoTitle": "Tarot und Handlesen",
   "tarot": "Tarot: eine Legung für Ihre Frage, jede Karte in klarer Sprache erklärt.",
   "palm": "Handlesen: eine Deutung der Linien und der Form Ihrer Hände anhand scharfer Fotos beider Handflächen.",
   "alsoNote": "Zu denselben Preisen wie Ask, Spark und Life Map. Sie dienen der Reflexion, nicht der Vorhersage.",
-  "askTitle": "Eine Frage, Antwort in zwei Stunden.",
+  "askTitle": "Eine Frage, Antwort in 24 Stunden.",
   "steps": [
    [
     "Senden",
@@ -326,7 +326,7 @@ export const DICTS: Record<Lang, Dict> = {
    ],
    [
     "Wie fange ich an?",
-    "Buchen Sie ein kostenloses 20-Minuten-Gespräch im Wert von 750 AED. Sie sprechen über die Entscheidung, die vor Ihnen liegt, Himanshou prüft ehrlich, ob NAKSH369 zu Ihnen passt, und Sie gehen mit einem klaren nächsten Schritt, ohne Verpflichtung. Er hält diese Gespräche für Menschen frei, die in den nächsten 90 Tagen handeln wollen."
+    "Buchen Sie ein kostenloses 20-Minuten-Gespräch, ohne Kosten und unverbindlich. Sie sprechen über die Entscheidung, die vor Ihnen liegt, Himanshou prüft ehrlich, ob NAKSH369 zu Ihnen passt, und Sie gehen mit einem klaren nächsten Schritt, ohne Verpflichtung. Er hält diese Gespräche für Menschen frei, die in den nächsten 90 Tagen handeln wollen."
    ],
    [
     "Was ist NAKSH369?",
@@ -334,11 +334,11 @@ export const DICTS: Record<Lang, Dict> = {
    ],
    [
     "In welcher Sprache findet die Beratung statt?",
-    "Beratungen dauern 30 Minuten, auf Englisch oder Hindi, oder auf Arabisch, Spanisch, Französisch oder Deutsch mit Übersetzungsunterstützung."
+    "Sitzungen sind auf Englisch oder Hindi möglich, oder auf Arabisch, Spanisch, Französisch oder Deutsch mit Übersetzungsunterstützung."
    ],
    [
     "Wie funktioniert die Ask-Lesung mit einer Frage?",
-    "Sie senden Ihre Geburtsdaten und Ihre Frage, zahlen {ask} per UPI (Indien) oder Mashreq QR (VAE) und erhalten innerhalb von 2 Stunden per WhatsApp eine Antwort auf Grundlage Ihres Horoskops."
+    "Sie senden Ihre Geburtsdaten und Ihre Frage, zahlen {ask} per UPI (Indien) oder Mashreq QR (VAE) und erhalten innerhalb von 24 Stunden per WhatsApp eine Antwort auf Grundlage Ihres Horoskops."
    ],
    [
     "Wie bezahle ich?",
@@ -368,19 +368,19 @@ export const DICTS: Record<Lang, Dict> = {
   "dir": "ltr",
   "defaultCur": "INR",
   "h1": "आपकी जन्मकुंडली, आपके जीवन की व्यावहारिक मार्गदर्शिका।",
-  "intro": "हिमांशु मेहता द्वारा वैदिक ज्योतिष, अंकशास्त्र, टैरो और हस्तरेखा रीडिंग, दुबई से और पूरी दुनिया के लिए। हम सत्यापित वैदिक कुंडली, KP पद्धति और NAKSH Activation Framework™ का उपयोग करते हैं। परामर्श 30 मिनट का होता है, अंग्रेज़ी या हिन्दी में, या अनुवाद सहायता के साथ अरबी, स्पैनिश, फ्रेंच या जर्मन में।",
+  "intro": "हिमांशु मेहता द्वारा वैदिक ज्योतिष, अंकशास्त्र, टैरो और हस्तरेखा रीडिंग, दुबई से और पूरी दुनिया के लिए। हम सत्यापित वैदिक कुंडली, KP पद्धति और NAKSH Activation Framework™ का उपयोग करते हैं। परामर्श अंग्रेज़ी या हिन्दी में होता है, या अनुवाद सहायता के साथ अरबी, स्पैनिश, फ्रेंच या जर्मन में।",
   "cta": "WhatsApp पर मुफ़्त रीडिंग से शुरू करें",
   "offersTitle": "रीडिंग और कीमतें",
   "free": "मुफ़्त",
-  "moment": "आपकी जन्मकुंडली, चंद्र नक्षत्र की पहचान और हर महीने एक प्रश्न।",
-  "ask": "एक विशिष्ट प्रश्न, आपकी कुंडली पर आधारित उत्तर 2 घंटे में WhatsApp पर।",
+  "moment": "आपकी जन्मकुंडली और निजी रिपोर्ट, मुफ़्त।",
+  "ask": "एक विशिष्ट प्रश्न, आपकी कुंडली पर आधारित उत्तर 24 घंटे में WhatsApp पर।",
   "spark": "Activation Stack के साथ एक केंद्रित रीडिंग, 24 घंटे में।",
-  "bp": "15 पेज, Activation Stack, एक फ़ॉलो-अप कॉल और वॉइस नोट्स।",
+  "bp": "9 पेज की निजी रिपोर्ट, Activation Stack के साथ, 24 घंटे में WhatsApp पर।",
   "alsoTitle": "टैरो और हस्तरेखा",
   "tarot": "टैरो: आपके प्रश्न के लिए कार्ड का फैलाव, हर कार्ड सरल भाषा में समझाया गया।",
   "palm": "हस्तरेखा: दोनों हथेलियों की साफ़ तस्वीरों से हाथ की रेखाओं और आकार की रीडिंग।",
   "alsoNote": "Ask, Spark और Life Map की ही कीमतों पर। ये चिंतन के लिए हैं, भविष्यवाणी नहीं।",
-  "askTitle": "एक प्रश्न, दो घंटे में उत्तर।",
+  "askTitle": "एक प्रश्न, 24 घंटे में उत्तर।",
   "steps": [
    [
     "भेजें",
@@ -417,7 +417,7 @@ export const DICTS: Record<Lang, Dict> = {
    ],
    [
     "शुरुआत कैसे करूँ?",
-    "मुफ़्त 20 मिनट की फ़िट कॉल बुक करें, जिसकी क़ीमत AED 750 है। आप अपने सामने के फ़ैसले के बारे में बात करते हैं, हिमांशु ईमानदारी से देखते हैं कि NAKSH369 आपके लिए सही है या नहीं, और आपको बिना किसी बाध्यता के एक साफ़ अगला कदम मिलता है। ये कॉल उन लोगों के लिए हैं जो अगले 90 दिनों में कदम उठाने को तैयार हैं।"
+    "मुफ़्त 20 मिनट की फ़िट कॉल बुक करें, बिना किसी शुल्क के। आप अपने सामने के फ़ैसले के बारे में बात करते हैं, हिमांशु ईमानदारी से देखते हैं कि NAKSH369 आपके लिए सही है या नहीं, और आपको बिना किसी बाध्यता के एक साफ़ अगला कदम मिलता है। ये कॉल उन लोगों के लिए हैं जो अगले 90 दिनों में कदम उठाने को तैयार हैं।"
    ],
    [
     "NAKSH369 क्या है?",
@@ -425,11 +425,11 @@ export const DICTS: Record<Lang, Dict> = {
    ],
    [
     "परामर्श किस भाषा में होता है?",
-    "परामर्श 30 मिनट का होता है, अंग्रेज़ी या हिन्दी में, या अनुवाद सहायता के साथ अरबी, स्पैनिश, फ्रेंच या जर्मन में।"
+    "परामर्श अंग्रेज़ी या हिन्दी में होता है, या अनुवाद सहायता के साथ अरबी, स्पैनिश, फ्रेंच या जर्मन में।"
    ],
    [
     "एक प्रश्न वाली Ask रीडिंग कैसे काम करती है?",
-    "आप अपना जन्म विवरण और प्रश्न भेजते हैं, UPI (भारत) या Mashreq QR (UAE) से {ask} चुकाते हैं, और 2 घंटे में WhatsApp पर आपकी कुंडली पर आधारित उत्तर पाते हैं।"
+    "आप अपना जन्म विवरण और प्रश्न भेजते हैं, UPI (भारत) या Mashreq QR (UAE) से {ask} चुकाते हैं, और 24 घंटे में WhatsApp पर आपकी कुंडली पर आधारित उत्तर पाते हैं।"
    ],
    [
     "भुगतान कैसे करें?",

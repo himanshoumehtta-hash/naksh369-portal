@@ -12,7 +12,7 @@ const sections: Section[] = [
     'You can cancel any paid reading at any time before we deliver it, and we will refund the full amount to your original payment method. Message us on WhatsApp at +91 83559 04017 with your name and payment reference.',
   ] },
   { h: 'Rescheduling a consultation', body: [
-    'Consultations are 30 minutes and held online. To move your slot, message us on WhatsApp at least 2 hours before it starts, and we will offer you a new time at no cost.',
+    'Consultations are held online. To move your slot, message us on WhatsApp at least 2 hours before it starts, and we will offer you a new time at no cost.',
     'If you miss a consultation without telling us, we will offer you one new slot. You can still ask for a refund within 7 days under our Refund Policy.',
   ] },
   { h: 'If we need to cancel', body: [

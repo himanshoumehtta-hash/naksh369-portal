@@ -69,10 +69,6 @@ export const HOME_HTML = `
           <button type="button" data-view="advisory" class="nav-view-btn tab-pill-active px-4 py-1.5 rounded-full text-xs tracking-wide transition">
             Executive Advisory
           </button>
-          <button type="button" data-view="automation" class="nav-view-btn tab-pill-inactive px-4 py-1.5 rounded-full text-xs tracking-wide transition inline-flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            AI Automation Lab
-          </button>
           <button type="button" data-view="readings" class="nav-view-btn tab-pill-inactive px-4 py-1.5 rounded-full text-xs tracking-wide transition">
             Personal Readings
           </button>
@@ -92,9 +88,8 @@ export const HOME_HTML = `
 
       <!-- Mobile Nav Drawer -->
       <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-sand space-y-2">
-        <div class="grid grid-cols-3 gap-1.5 bg-ivorySoft p-1 rounded-xl border border-sand">
+        <div class="grid grid-cols-2 gap-1.5 bg-ivorySoft p-1 rounded-xl border border-sand">
           <button type="button" data-view="advisory" class="nav-view-btn tab-pill-active px-2 py-2 rounded-lg text-xs text-center transition">Advisory</button>
-          <button type="button" data-view="automation" class="nav-view-btn tab-pill-inactive px-2 py-2 rounded-lg text-xs text-center transition">AI Lab</button>
           <button type="button" data-view="readings" class="nav-view-btn tab-pill-inactive px-2 py-2 rounded-lg text-xs text-center transition">Readings</button>
         </div>
         <button type="button" data-open-booking="Executive Advisory — 20-Min Fit Call" class="w-full bg-gold hover:bg-goldDark text-ivory font-semibold text-sm py-2.5 rounded-xl transition">
@@ -131,10 +126,10 @@ export const HOME_HTML = `
                 <span id="heroPrimaryCta">Book Free 20-Min Fit Call</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </button>
-              <button type="button" data-view="automation" class="inline-flex items-center gap-2 bg-charcoal hover:bg-white/10 text-ivory border border-gold/40 font-medium px-6 py-3.5 rounded-full text-sm transition">
-                <i data-lucide="cpu" class="w-4 h-4 text-gold"></i>
-                Explore AI Automation Use Cases
-              </button>
+              <a href="/discovery" class="inline-flex items-center gap-2 bg-charcoal hover:bg-white/10 text-ivory border border-gold/40 font-medium px-6 py-3.5 rounded-full text-sm transition">
+                <i data-lucide="compass" class="w-4 h-4 text-gold"></i>
+                Take the free MOMENT Discovery
+              </a>
               <button type="button" data-view="readings" class="inline-flex items-center gap-1.5 text-sm text-goldLight hover:text-ivory px-3 py-2 transition">
                 Personal Readings <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </button>
@@ -233,13 +228,6 @@ export const HOME_HTML = `
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
           <div class="card-ivory rounded-2xl p-6">
             <div class="w-10 h-10 rounded-xl bg-ivorySoft border border-sand flex items-center justify-center text-goldDark mb-4">
-              <i data-lucide="briefcase" class="w-5 h-5"></i>
-            </div>
-            <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">Executives at a Crossroads</h3>
-            <p class="text-sm text-muted leading-relaxed">Role transitions, board moves, regional relocations (Dubai, Singapore, London, US), and negotiation windows.</p>
-          </div>
-          <div class="card-ivory rounded-2xl p-6">
-            <div class="w-10 h-10 rounded-xl bg-ivorySoft border border-sand flex items-center justify-center text-goldDark mb-4">
               <i data-lucide="building-2" class="w-5 h-5"></i>
             </div>
             <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">Established Founders &amp; Business Owners</h3>
@@ -254,48 +242,27 @@ export const HOME_HTML = `
           </div>
           <div class="card-ivory rounded-2xl p-6">
             <div class="w-10 h-10 rounded-xl bg-ivorySoft border border-sand flex items-center justify-center text-goldDark mb-4">
+              <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">Executives at a Crossroads</h3>
+            <p class="text-sm text-muted leading-relaxed">Role transitions, board moves, regional relocations (Dubai, Singapore, London, US), and negotiation windows.</p>
+          </div>
+          <div class="card-ivory rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-ivorySoft border border-sand flex items-center justify-center text-goldDark mb-4">
               <i data-lucide="users" class="w-5 h-5"></i>
             </div>
             <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">Couples &amp; Families</h3>
-            <p class="text-sm text-muted leading-relaxed">Marriage, compatibility, parenting teenagers and big family moves, read from the family’s birth charts.</p>
+            <p class="text-sm text-muted leading-relaxed">Marriage, compatibility, parenting teenagers and big family moves, read from the family’s birth charts, through <button type="button" data-view="readings" class="underline decoration-gold/50 hover:text-goldDark">Personal Readings</button>.</p>
           </div>
         </div>
 
-        <!-- Dubai Trades Purpose-Driven Formula -->
-        <div class="rounded-3xl bg-obsidian text-ivory p-7 sm:p-10 border border-gold/25">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-            <div>
-              <div class="text-xs uppercase tracking-[0.2em] text-goldLight font-semibold mb-2">The Purpose-Driven Formula · Dubai &amp; Global Trades</div>
-              <h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-ivory">
-                Purpose → Name &amp; Timing → AI-Assisted Action
-              </h3>
-            </div>
-            <button type="button" data-view="automation" class="inline-flex items-center gap-2 text-xs font-semibold bg-gold text-ivory px-4 py-2.5 rounded-full hover:bg-goldLight transition self-start lg:self-auto">
-              See AI Workflows for These 5 Trades
-              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5">
-              <div class="text-gold mb-2"><i data-lucide="gem" class="w-5 h-5"></i></div>
-              <div class="font-semibold text-sm text-ivory">Diamond &amp; Jewellery Merchants</div>
-              <p class="text-xs text-ivorySoft/80 mt-1.5 leading-relaxed">Collection launch timing, store naming alignment, plus AI WhatsApp catalogue &amp; cert lookup automation.</p>
-            </div>
-            <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5">
-              <div class="text-gold mb-2"><i data-lucide="landmark" class="w-5 h-5"></i></div>
-              <div class="font-semibold text-sm text-ivory">Real Estate Developers</div>
-              <p class="text-xs text-ivorySoft/80 mt-1.5 leading-relaxed">Project launch &amp; signing windows, paired with 24/7 multilingual AI lead qualification &amp; viewing bots.</p>
-            </div>
-            <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5">
-              <div class="text-gold mb-2"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
-              <div class="font-semibold text-sm text-ivory">Salons &amp; Beauty Studios</div>
-              <p class="text-xs text-ivorySoft/80 mt-1.5 leading-relaxed">Brand expansion timing, paired with automated WhatsApp bookings, no-show guards &amp; win-back flows.</p>
-            </div>
-            <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5">
-              <div class="text-gold mb-2"><i data-lucide="activity" class="w-5 h-5"></i></div>
-              <div class="font-semibold text-sm text-ivory">Fitness Trainers &amp; Studios</div>
-              <p class="text-xs text-ivorySoft/80 mt-1.5 leading-relaxed">Programme launch cycles, paired with automated member onboarding, renewal nudges &amp; class waitlists.</p> </div> <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-5"> <div class="text-gold mb-2"><i data-lucide="utensils" class="w-5 h-5"></i></div> <div class="font-semibold text-sm text-ivory">Restaurant &amp; Café Owners</div> <p class="text-xs text-ivorySoft/80 mt-1.5 leading-relaxed">Opening, relaunch and second-branch timing and name checks, paired with WhatsApp reservations, reminders &amp; review requests.</p> </div>
-          </div>
+        <!-- AI automation: one line, kept apart from advisory (24 Dec review) -->
+        <div class="rounded-2xl bg-ivorySoft border border-sand p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-sm text-muted leading-relaxed max-w-3xl"><strong class="text-ink">Need the systems built too?</strong> Mehtta Nova, Himanshou’s AI automation practice, builds WhatsApp, CRM and booking workflows for jewellers, developers, salons, studios and restaurants.</p>
+          <button type="button" data-view="automation" class="inline-flex items-center gap-2 text-xs font-semibold bg-obsidian text-ivory px-4 py-2.5 rounded-full hover:bg-gold transition self-start sm:self-auto">
+            See AI automation
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
     </section>
@@ -344,10 +311,10 @@ export const HOME_HTML = `
             <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ivory">
               Structured engagements with written clarity.
             </h2>
-            <p class="text-sm text-ivorySoft mt-3 max-w-2xl leading-relaxed">Start with a <strong class="text-ivory">free 20-minute fit call</strong> (<span class="line-through opacity-70">AED 750</span> free). Then, if it fits, the <strong class="text-ivory">Growth Blueprint, AED 7,500</strong>: 90 days, with 12 weekly sessions.</p>
+            <p class="text-sm text-ivorySoft mt-3 max-w-2xl leading-relaxed">Start with a <strong class="text-ivory">free 20-minute fit call</strong>, with no cost and no obligation. Then, if it fits, the <strong class="text-ivory">Growth Blueprint, AED 7,500</strong>: 90 days, with 12 weekly sessions.</p>
           </div>
           <div class="text-xs text-ivorySoft/80 bg-charcoal border border-white/10 rounded-xl px-4 py-2.5">
-            Showing fees in <strong id="activeCurrencyLabel" class="text-goldLight">USD ($)</strong> · Regional rates set for AED, USD, GBP, SGD, AUD.
+            Showing fees in <strong id="activeCurrencyLabel" class="text-goldLight">USD ($)</strong> · Fees are set in AED, with fixed rates for USD, GBP, EUR, SGD and AUD.
           </div>
         </div>
 
@@ -456,7 +423,7 @@ export const HOME_HTML = `
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-ivorySoft text-goldDark border border-sand">18+ Only</span>
               </div>
               <p class="text-xs text-muted leading-relaxed">
-                Himanshou is a <strong class="text-ink">Life &amp; Growth Strategist and student of Vedic astrology, not a doctor, therapist, life coach or financial adviser</strong>. Readings are guidance for personal reflection, never fortune-telling, supernatural prediction or guaranteed outcomes. It does <strong class="text-ink">not</strong> constitute regulated legal, medical, psychological, tax, or financial advice (DFSA/SCA, SEBI, FCA, SEC, MAS, ASIC).
+                Himanshou is a <strong class="text-ink">Life &amp; Growth Strategist and student of Vedic astrology, not a licensed doctor, therapist or financial adviser</strong>. Readings are guidance for personal reflection, never fortune-telling, supernatural prediction or guaranteed outcomes. It does <strong class="text-ink">not</strong> constitute regulated legal, medical, psychological, tax, or financial advice (DFSA/SCA, SEBI, FCA, SEC, MAS, ASIC).
               </p>
               <button type="button" data-open-legal="advisory" class="text-xs font-semibold text-goldDark hover:text-ink underline underline-offset-2 transition">
                 Read Full Legal Disclaimers, Privacy &amp; Consumer Rights →

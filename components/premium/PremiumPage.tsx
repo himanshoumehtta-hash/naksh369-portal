@@ -86,7 +86,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
             <select id="pv_lang" defaultValue="en" onChange={e => { const l = LANGS.find(x => x.code === e.target.value)!; try { localStorage.setItem('naksh_lang', l.code); } catch {} window.location.href = l.href; }}>
               {LANGS.map(l => <option key={l.code} value={l.code}>{l.label}</option>)}
             </select>
-            <a className="pv-btn pv-btn-s" href="#fit">Book a fit call</a>
+            <a className="pv-btn pv-btn-s" href="/apply">Book a fit call</a>
           </div>
         </div>
       </header>
@@ -99,10 +99,10 @@ export default function PremiumPage({ market }: { market?: Market }) {
               <h1>{market ? market.h1 : 'Make your biggest decisions at the right time.'}</h1>
               <p className="pv-lede">{market ? market.intro : 'Himanshou Mehtta is a Life & Growth Strategist and a student of Vedic astrology. He reads your birth chart for the timing of a big career, business or family decision, then talks it through with you in plain business terms. Guidance for reflection, never a prediction.'}</p>
               <div className="pv-ctas">
-                <a className="pv-btn" href="#fit">Book a free 20-minute fit call</a>
+                <a className="pv-btn" href="/apply">Book a free 20-minute fit call</a>
                 <a className="pv-btn pv-btn-o" href="#offers">See the advisory options</a>
               </div>
-              <p className="pv-small">Online, in your time zone. From <span data-p="dr">{P('dr')}</span>. English or Hindi, with translation support for Arabic, Spanish, French and German.</p>
+              <p className="pv-small">Online, in your time zone. The fit call is free. English or Hindi, with translation support for Arabic, Spanish, French and German.</p>
             </div>
             <Dial />
           </div>
@@ -121,7 +121,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
           <div className="pv-wrap pv-grid3">
             <div><h2 className="pv-h3">What he is</h2><p>A Life &amp; Growth Strategist and student of Vedic astrology, using the KP system and numerology, who works one to one.</p></div>
             <div><h2 className="pv-h3">What he brings</h2><p>Years of leading enterprise teams, so every reading ends in options you can act on.</p></div>
-            <div><h2 className="pv-h3">What he is not</h2><p>Not a doctor, life coach, therapist, healer or financial adviser.</p></div>
+            <div><h2 className="pv-h3">What he is not</h2><p>Not a licensed doctor, therapist, healer or financial adviser.</p></div>
           </div>
         </section>
 
@@ -130,10 +130,10 @@ export default function PremiumPage({ market }: { market?: Market }) {
             <h2>Who it is for</h2>
             <p className="pv-intro">Four kinds of client come to Private Advisory. Each has a decision that is expensive to get wrong.</p>
             <div className="pv-grid2">
-              <article className="pv-card"><h3>Executives at a crossroads</h3><p>VPs, MDs and CXOs weighing a new role, a relocation, a board seat or leaving corporate life.</p><p className="pv-start">Most start with a free fit call, then the Growth Blueprint.</p></article>
-              <article className="pv-card"><h3>Founders and business owners</h3><p>Launch and signing dates, partner choice, a new venture’s name, and when to expand.</p><p className="pv-start">Most start with a Venture Timing Blueprint.</p>{(!market || market.slug === 'dubai') && <p><a href="#formula">See the Purpose-Driven Formula for Dubai businesses</a></p>}</article>
-              <article className="pv-card"><h3>Small business owners and new founders</h3><p>Professionals leaving a job to start their own business, first-time founders, and owners going through a hard stretch: when to launch, what to call it, whether to expand, hold or change course, and who to partner with.</p><p className="pv-start">Most start with a free fit call, then the Venture Timing Blueprint.</p></article>
-              <article className="pv-card"><h3>Couples and families</h3><p>Marriage, compatibility, parenting teenagers and big family moves, for Indian and NRI families abroad.</p><p className="pv-start">Most start with a Couples Intensive.</p></article>
+              <article className="pv-card"><h3>Executives at a crossroads</h3><p>VPs, MDs and CXOs weighing a new role, a relocation, a board seat or leaving corporate life.</p><p className="pv-start">Most start with a free fit call, or a Life Map Reading for a personal decision.</p></article>
+              <article className="pv-card"><h3>Founders and business owners</h3><p>Launch and signing dates, partner choice, a new venture’s name, and when to expand.</p><p className="pv-start">Most start with a free fit call, then the Growth Blueprint.</p>{(!market || market.slug === 'dubai') && <p><a href="#formula">See the Purpose-Driven Formula for Dubai businesses</a></p>}</article>
+              <article className="pv-card"><h3>Small business owners and new founders</h3><p>Professionals leaving a job to start their own business, first-time founders, and owners going through a hard stretch: when to launch, what to call it, whether to expand, hold or change course, and who to partner with.</p><p className="pv-start">Most start with a free fit call, then the Growth Blueprint.</p></article>
+              <article className="pv-card"><h3>Couples and families</h3><p>Marriage, compatibility, parenting teenagers and big family moves, for Indian and NRI families abroad.</p><p className="pv-start">Most start with a compatibility reading. <Link href="/readings">See readings</Link></p></article>
             </div>
             {market && (
               <div className="pv-local">
@@ -164,7 +164,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
               ))}
             </div>
             <p className="pv-small pv-formula-note">These describe the kinds of decisions we help with. They are not client results or predictions. {FORMULA_LIMIT}</p>
-            <p><a className="pv-btn pv-btn-d" href="#fit">Book a fit call for your business</a></p>
+            <p><a className="pv-btn pv-btn-d" href="/apply">Book a fit call for your business</a></p>
           </div>
         </section>
         )}
@@ -192,16 +192,16 @@ export default function PremiumPage({ market }: { market?: Market }) {
                 <article key={o.id} className={'pv-offer' + (o.id === 'lt' ? ' pv-feat' : '')}>
                   <p className="pv-step">{o.step}</p>
                   <h3>{o.name}</h3>
-                  <p className="pv-price">{o.id === 'dr' ? <><s data-p="dr" style={{ opacity: 0.6, marginRight: '8px' }}>{P('dr')}</s>Free</> : <span data-p={o.id}>{P(o.id)}</span>} <small>{o.unit}</small></p>
+                  <p className="pv-price">{o.id === 'dr' ? <>Free</> : <span data-p={o.id}>{P(o.id)}</span>} <small>{o.unit}</small></p>
                   {o.note && <p className="pv-note">{o.id === 'fa' ? <>or <span data-p="tb">{P('tb')}</span> a month</> : o.note}</p>}
                   <p>{o.who}</p>
                   <ul>{o.gets.map(g => <li key={g}>{g}</li>)}</ul>
-                  <a className="pv-link" href="#fit" data-offer={o.name}>{o.id === 'fa' ? 'Apply on a fit call' : 'Start with a fit call'}</a>
+                  <a className="pv-link" href="/apply" data-offer={o.name}>{o.id === 'fa' ? 'Ask on your fit call' : 'Start with a fit call'}</a>
                 </article>
               ))}
             </div>
             <div className="pv-side">
-              <div><h3>{COUPLES.name}</h3><p>{COUPLES.text} From <span data-p="cf">{P('cf')}</span>.</p></div>
+              <div><h3>{COUPLES.name}</h3><p>{COUPLES.text} <Link href="/readings">See readings</Link>.</p></div>
               <div><h3>Prefer a single reading?</h3><p>NAKSH369 readings in astrology, numerology, tarot and palmistry start at <span data-pr="ask">{(PRICES as any)[cur]?.ask ?? PRICES.USD.ask}</span>. <Link href="/readings">See readings</Link> or <Link href="/free-chart">get your free birth chart</Link>.</p></div>
             </div>
           </div>
@@ -247,7 +247,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
             <div className="pv-markets">
               {MARKETS.map(m => (
                 <Link key={m.slug} href={'/' + m.slug} className={'pv-mkt' + (market?.slug === m.slug ? ' pv-on' : '')} aria-current={market?.slug === m.slug ? 'page' : undefined}>
-                  <strong>{m.label}</strong><span>{m.place}</span><span>Free fit call, valued at {price('dr', m.cur)}</span>
+                  <strong>{m.label}</strong><span>{m.place}</span><span>Free 20-minute fit call</span>
                 </Link>
               ))}
             </div>
@@ -269,7 +269,9 @@ export default function PremiumPage({ market }: { market?: Market }) {
           <div className="pv-wrap pv-grid2">
             <div>
               <h2>Book your free 20-minute fit call</h2>
-              <p className="pv-lede">Tell us the decision in front of you. We reply on WhatsApp with times in your time zone.</p>
+              <p className="pv-lede">The quickest way is the two-minute application. Himanshou reads every one and replies with a time in your time zone.</p>
+              <p><a className="pv-btn" href="/apply">Apply for your free fit call</a></p>
+              <p>Prefer WhatsApp? Use the short form here instead.</p>
               <p>No birth details are needed yet. We ask for them only after you decide to go ahead, and we confirm the fee and dates in writing first.</p>
               <p className="pv-small">Prefer to write directly? WhatsApp <a href={`https://wa.me/${WA_NUMBER}`}>+91 83559 04017</a>.</p>
             </div>
@@ -291,7 +293,6 @@ export default function PremiumPage({ market }: { market?: Market }) {
               <select id="fc_offer" name="offer" defaultValue="Not sure yet">
                 <option>Not sure yet</option>
                 {OFFERS.map(o => <option key={o.id}>{o.name}</option>)}
-                <option>{COUPLES.name}</option>
               </select>
               <label htmlFor="fc_times">Good times for a call <small>(optional, your time zone)</small></label>
               <input id="fc_times" name="times" placeholder="For example, weekday evenings" />
@@ -319,7 +320,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
             <p>Know Your Moment.®</p>
             <p className="pv-small">A brand of Mehtta Nova FZCO<br />Premises 92937-001, IFZA Business Park, Building A1, Dubai Digital Park<br />Dubai Silicon Oasis, Dubai, UAE<br />Trade Licence No. 92937</p>
           </div>
-          <div><h3>Advisory</h3><ul><li><a href="#offers">Options and fees</a></li><li><a href="#fit">Book a fit call</a></li>{MARKETS.map(m => <li key={m.slug}><Link href={'/' + m.slug}>{m.label}</Link></li>)}</ul></div>
+          <div><h3>Advisory</h3><ul><li><a href="#offers">Options and fees</a></li><li><a href="/apply">Book a fit call</a></li>{MARKETS.map(m => <li key={m.slug}><Link href={'/' + m.slug}>{m.label}</Link></li>)}</ul></div>
           <div><h3>NAKSH369</h3><ul><li><Link href="/readings">Readings</Link></li><li><Link href="/free-chart">Free birth chart</Link></li><li><Link href="/readings#readings">Client stories</Link></li><li><Link href="/contact">Contact (UAE)</Link></li></ul></div>
           <div><h3>Follow</h3><ul>
             {[['https://wa.me/918355904017', 'WhatsApp · +91 83559 04017'], ['https://instagram.com/naksh3692026', 'Instagram · @naksh3692026'], ['https://instagram.com/hims_mehta', 'Instagram · @hims_mehta'], ['https://www.facebook.com/share/1GmnRFiq7t/', 'Facebook · NAKSH369'], ['https://www.youtube.com/@HimanshouMehtta-y5r', 'YouTube · @HimanshouMehtta-y5r'], ['https://www.linkedin.com/in/himanshou-m-165b7a5', 'LinkedIn · Himanshou Mehtta'], ['https://x.com/himanshouMehtta', 'X · @himanshouMehtta']].map(([h, t]) => <li key={h}><a href={h}>{t}</a></li>)}
