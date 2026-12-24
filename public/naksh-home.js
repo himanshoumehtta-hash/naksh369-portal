@@ -423,9 +423,11 @@
 
     function renderAdvisoryOffers() {
       const c = CURRENCIES[state.currency];
-      document.getElementById('activeCurrencyLabel').textContent = state.currency === 'INR' ? 'US$ (advisory fees are in US$ for India)' : c.label;
+      const curLabel = document.getElementById('activeCurrencyLabel');
+      if (curLabel) curLabel.textContent = state.currency === 'INR' ? 'US$ (advisory fees are in US$ for India)' : c.label;
       const grid = document.getElementById('advisoryOffersGrid');
-      grid.innerHTML = ADVISORY_OFFERS.map(offer => {
+      // The homepage now shows two paths (24 Dec 2026), so the offer grid may not be on the page.
+      if (grid) grid.innerHTML = ADVISORY_OFFERS.map(offer => {
         const cur = state.currency === 'INR' ? 'USD' : state.currency; const ex = OFFER_EXACT[offer.id]; const priceStr = (offer.prefix || '') + (ex ? CURRENCIES[cur].symbol + ex[cur].toLocaleString('en-US') : formatMoney(offer.usdBase, offer.id === 'decision-review'));
         const priceHtml = offer.free ? 'Free' : priceStr;
         const bookLabel = offer.free ? `${offer.title} (free)` : `${offer.title} (${priceStr})`;

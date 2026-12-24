@@ -67,10 +67,10 @@ export const HOME_HTML = `
         <!-- Unified View Switcher (Desktop) -->
         <nav aria-label="Primary navigation" class="hidden md:flex items-center bg-ivorySoft p-1 rounded-full border border-sand">
           <button type="button" data-view="advisory" class="nav-view-btn tab-pill-active px-4 py-1.5 rounded-full text-xs tracking-wide transition">
-            Executive Advisory
+            Growth Blueprint
           </button>
           <button type="button" data-view="readings" class="nav-view-btn tab-pill-inactive px-4 py-1.5 rounded-full text-xs tracking-wide transition">
-            Personal Readings
+            Personal Growth
           </button>
         </nav>
 
@@ -89,8 +89,8 @@ export const HOME_HTML = `
       <!-- Mobile Nav Drawer -->
       <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-sand space-y-2">
         <div class="grid grid-cols-2 gap-1.5 bg-ivorySoft p-1 rounded-xl border border-sand">
-          <button type="button" data-view="advisory" class="nav-view-btn tab-pill-active px-2 py-2 rounded-lg text-xs text-center transition">Advisory</button>
-          <button type="button" data-view="readings" class="nav-view-btn tab-pill-inactive px-2 py-2 rounded-lg text-xs text-center transition">Readings</button>
+          <button type="button" data-view="advisory" class="nav-view-btn tab-pill-active px-2 py-2 rounded-lg text-xs text-center transition">Growth Blueprint</button>
+          <button type="button" data-view="readings" class="nav-view-btn tab-pill-inactive px-2 py-2 rounded-lg text-xs text-center transition">Personal Growth</button>
         </div>
         <button type="button" data-open-booking="Executive Advisory — 20-Min Fit Call" class="w-full bg-gold hover:bg-goldDark text-ivory font-semibold text-sm py-2.5 rounded-xl transition">
           Book Free 20-Minute Fit Call
@@ -122,18 +122,16 @@ export const HOME_HTML = `
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button type="button" data-open-booking="Executive Advisory — 20-Min Fit Call" class="inline-flex items-center gap-2 bg-gold hover:bg-goldDark text-ivory font-semibold px-6 py-3.5 rounded-full text-sm transition shadow-lg shadow-gold/15">
-                <span id="heroPrimaryCta">Book Free 20-Min Fit Call</span>
+              <a href="/discovery" class="inline-flex items-center gap-2 bg-gold hover:bg-goldDark text-ivory font-semibold px-6 py-3.5 rounded-full text-sm transition shadow-lg shadow-gold/15">
+                Start the free MOMENT Discovery
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </button>
-              <a href="/discovery" class="inline-flex items-center gap-2 bg-charcoal hover:bg-white/10 text-ivory border border-gold/40 font-medium px-6 py-3.5 rounded-full text-sm transition">
-                <i data-lucide="compass" class="w-4 h-4 text-gold"></i>
-                Take the free MOMENT Discovery
               </a>
-              <button type="button" data-view="readings" class="inline-flex items-center gap-1.5 text-sm text-goldLight hover:text-ivory px-3 py-2 transition">
-                Personal Readings <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              <button type="button" data-open-booking="Executive Advisory — 20-Min Fit Call" class="inline-flex items-center gap-2 bg-charcoal hover:bg-white/10 text-ivory border border-gold/40 font-medium px-6 py-3.5 rounded-full text-sm transition">
+                <i data-lucide="calendar-check" class="w-4 h-4 text-gold"></i>
+                <span id="heroPrimaryCta">Book Free 20-Min Fit Call</span>
               </button>
             </div>
+            <p class="text-xs text-ivorySoft/80 max-w-xl">Five minutes, no birth details needed. Discovery scores where you stand and points you to the right path: Personal Growth or the Growth Blueprint.</p>
 
             <div id="languageNotice" class="hidden text-xs text-goldLight/90 bg-charcoal/80 border border-gold/25 rounded-xl px-4 py-2.5 max-w-xl"></div>
           </div>
@@ -216,53 +214,45 @@ export const HOME_HTML = `
     <section class="bg-ivory text-ink py-16 lg:py-20 border-b border-sand">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mb-12">
-          <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">Who We Advise</div>
+          <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">One free start · Two paths</div>
           <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink leading-tight">
-            Clear timing perspective for high-stakes decisions, in plain language.
+            Start with Discovery. Then take the path that fits.
           </h2>
           <p class="text-muted mt-3 text-base leading-relaxed">
-            Every engagement translates your birth chart (KP Vedic system + numerology) into structured reflection on timing, risk windows, and next steps—backed by written notes and optional AI reminders.
+            The free MOMENT Discovery takes five minutes and needs no birth details. It gives you six scores and three actions for this week, and shows which path suits you.
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
-          <div class="card-ivory rounded-2xl p-6">
-            <div class="w-10 h-10 rounded-xl bg-ivorySoft border border-sand flex items-center justify-center text-goldDark mb-4">
-              <i data-lucide="building-2" class="w-5 h-5"></i>
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="card-ivory rounded-3xl p-7 sm:p-8 flex flex-col">
+            <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">Path 1 · Personal Growth</div>
+            <h3 class="font-editorial text-3xl font-semibold text-ink mb-3">Understand your moment</h3>
+            <p class="text-sm text-muted leading-relaxed mb-4">For career moves, relationships, family decisions and the next chapter of your life, read from your own birth chart in plain language.</p>
+            <ol class="space-y-2.5 text-sm text-ink mb-6">
+              <li><strong>1. Free personal report:</strong> your chart, the chapter you are in and the periods ahead.</li>
+              <li><strong>2. Life Map Reading, ₹1,499 / AED 69:</strong> a 9-page personal report with your Activation Stack, on WhatsApp within 24 hours.</li>
+              <li><strong>3. The NAKSH369 app:</strong> daily guidance between readings, when it launches.</li>
+            </ol>
+            <p class="text-xs text-muted leading-relaxed mb-6">Ask, Spark, tarot, palmistry, compatibility and muhurat reports are all inside Personal Growth.</p>
+            <div class="mt-auto flex flex-wrap gap-3">
+              <a href="/free-chart" class="inline-flex items-center gap-2 bg-obsidian hover:bg-gold text-ivory font-semibold px-5 py-3 rounded-full text-sm transition">Get my free report</a>
+              <button type="button" data-view="readings" class="inline-flex items-center gap-2 border border-goldDark/50 text-ink hover:border-gold font-medium px-5 py-3 rounded-full text-sm transition">See Personal Growth</button>
             </div>
-            <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">Established Founders &amp; Business Owners</h3>
-            <p class="text-sm text-muted leading-relaxed">Running a business already: launch dates, contract signing windows, venture name checks, leadership hires, and scaling with AI.</p>
           </div>
-          <div class="card-ivory rounded-2xl p-6">
-            <div class="w-10 h-10 rounded-xl bg-ivorySoft border border-sand flex items-center justify-center text-goldDark mb-4">
-              <i data-lucide="rocket" class="w-5 h-5"></i>
+          <div class="rounded-3xl bg-obsidian text-ivory p-7 sm:p-8 border border-gold/25 flex flex-col">
+            <div class="text-xs uppercase tracking-[0.2em] text-goldLight font-semibold mb-2">Path 2 · The Growth Blueprint</div>
+            <h3 class="font-editorial text-3xl font-semibold text-ivory mb-3">Grow a business that no longer depends on you</h3>
+            <p class="text-sm text-ivorySoft leading-relaxed mb-4">For founders whose every big deal still depends on them. Sales, leadership, AI and execution in one 90-day programme with Himanshou.</p>
+            <ol class="space-y-2.5 text-sm text-ivory mb-6">
+              <li><strong>1. Free business assessment:</strong> the business track of MOMENT Discovery.</li>
+              <li><strong>2. Free 20-minute fit call:</strong> apply in two minutes, and Himanshou checks honestly whether it fits.</li>
+              <li><strong>3. Growth Blueprint, AED 7,500:</strong> 90 days and 12 weekly one-to-one sessions, with AI automation planned in.</li>
+            </ol>
+            <div class="mt-auto flex flex-wrap gap-3">
+              <a href="/apply" class="inline-flex items-center gap-2 bg-gold hover:bg-goldDark text-ivory font-semibold px-5 py-3 rounded-full text-sm transition">Apply for a free fit call</a>
+              <a href="#growth-blueprint" class="inline-flex items-center gap-2 border border-gold/40 text-ivory hover:border-gold font-medium px-5 py-3 rounded-full text-sm transition">What the programme includes</a>
             </div>
-            <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">First-Time Founders &amp; Small Businesses</h3>
-            <p class="text-sm text-muted leading-relaxed">Starting your first business: timing before you commit capital, a name check, a 3-year roadmap, and automating repetitive sales and admin.</p>
           </div>
-          <div class="card-ivory rounded-2xl p-6">
-            <div class="w-10 h-10 rounded-xl bg-ivorySoft border border-sand flex items-center justify-center text-goldDark mb-4">
-              <i data-lucide="briefcase" class="w-5 h-5"></i>
-            </div>
-            <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">Executives at a Crossroads</h3>
-            <p class="text-sm text-muted leading-relaxed">Role transitions, board moves, regional relocations (Dubai, Singapore, London, US), and negotiation windows.</p>
-          </div>
-          <div class="card-ivory rounded-2xl p-6">
-            <div class="w-10 h-10 rounded-xl bg-ivorySoft border border-sand flex items-center justify-center text-goldDark mb-4">
-              <i data-lucide="users" class="w-5 h-5"></i>
-            </div>
-            <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">Couples &amp; Families</h3>
-            <p class="text-sm text-muted leading-relaxed">Marriage, compatibility, parenting teenagers and big family moves, read from the family’s birth charts, through <button type="button" data-view="readings" class="underline decoration-gold/50 hover:text-goldDark">Personal Readings</button>.</p>
-          </div>
-        </div>
-
-        <!-- AI automation: one line, kept apart from advisory (24 Dec review) -->
-        <div class="rounded-2xl bg-ivorySoft border border-sand p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p class="text-sm text-muted leading-relaxed max-w-3xl"><strong class="text-ink">Need the systems built too?</strong> Mehtta Nova, Himanshou’s AI automation practice, builds WhatsApp, CRM and booking workflows for jewellers, developers, salons, studios and restaurants.</p>
-          <button type="button" data-view="automation" class="inline-flex items-center gap-2 text-xs font-semibold bg-obsidian text-ivory px-4 py-2.5 rounded-full hover:bg-gold transition self-start sm:self-auto">
-            See AI automation
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </button>
         </div>
       </div>
     </section>
@@ -297,6 +287,17 @@ export const HOME_HTML = `
               <p class="text-sm text-ivorySoft leading-relaxed"><strong class="text-ivory">Revisit</strong> the decision after 30 and 90 days, and learn from the result.</p>
             </div>
         </div>
+        <div class="rounded-2xl bg-charcoal/90 border border-gold/25 p-6 mb-8 max-w-3xl">
+          <div class="text-xs uppercase tracking-[0.2em] text-goldLight font-semibold mb-3">What you get · AED 7,500 · 90 days</div>
+          <ul class="space-y-2.5 text-sm text-ivorySoft leading-relaxed">
+            <li>• Week 1: your Growth Map, with the decision in front of you, the best launch window, one fix to your sales funnel and one task to automate</li>
+            <li>• 12 weekly one-to-one video sessions on the five-step MOMENT method</li>
+            <li>• AI built in: the first workflow worth automating, planned with you and reviewed at day 90</li>
+            <li>• A written action note after every session, and WhatsApp check-ins between sessions</li>
+            <li>• Reviews at day 30 and day 90, so the plan is checked against results</li>
+          </ul>
+          <p class="text-xs text-ivorySoft/80 mt-4">After your fit call we send a written scope and payment details. Card payment for clients outside the UAE and India is not open yet.</p>
+        </div>
         <p class="text-ivorySoft text-base leading-relaxed max-w-3xl mb-6">You don’t just get a reading. You leave with a decision, a plan and someone holding you to it. Vedic timing is there as an optional lens for reflection, never a prediction.</p>
         <button type="button" data-open-booking="Growth Blueprint — 20-Min Fit Call" class="inline-flex items-center gap-2 bg-gold hover:bg-goldDark text-ivory font-semibold px-6 py-3.5 rounded-full text-sm transition">Start with a free 20-minute fit call <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
       </div>
@@ -305,31 +306,14 @@ export const HOME_HTML = `
     <!-- Private Advisory Tiers (Live Currency Conversion) -->
     <section id="advisory-offers" class="bg-obsidian py-16 lg:py-20 border-b border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <div class="text-xs uppercase tracking-[0.2em] text-goldLight font-semibold mb-2">Private Advisory Options</div>
-            <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ivory">
-              Structured engagements with written clarity.
-            </h2>
-            <p class="text-sm text-ivorySoft mt-3 max-w-2xl leading-relaxed">Start with a <strong class="text-ivory">free 20-minute fit call</strong>, with no cost and no obligation. Then, if it fits, the <strong class="text-ivory">Growth Blueprint, AED 7,500</strong>: 90 days, with 12 weekly sessions.</p>
-          </div>
-          <div class="text-xs text-ivorySoft/80 bg-charcoal border border-white/10 rounded-xl px-4 py-2.5">
-            Showing fees in <strong id="activeCurrencyLabel" class="text-goldLight">USD ($)</strong> · Fees are set in AED, with fixed rates for USD, GBP, EUR, SGD and AUD.
-          </div>
-        </div>
-
-        <div id="advisoryOffersGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated dynamically by JS so currency switcher updates instantly -->
-        </div>
-
         <!-- 4-Step Process -->
-        <div class="mt-14 pt-12 border-t border-white/10">
-          <div class="text-xs uppercase tracking-[0.2em] text-goldLight font-semibold mb-6">How an Engagement Works</div>
+        <div>
+          <div class="text-xs uppercase tracking-[0.2em] text-goldLight font-semibold mb-6">How the Growth Blueprint starts</div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div class="bg-charcoal/70 border border-white/10 rounded-2xl p-5">
               <div class="font-editorial text-3xl text-gold font-semibold">01</div>
               <div class="font-semibold text-ivory mt-2">Free 20-Min Fit Call</div>
-              <p class="text-xs text-ivorySoft/80 mt-1.5 leading-relaxed">Confirm scope, decision context, and whether timing advisory or AI automation is the right fit.</p>
+              <p class="text-xs text-ivorySoft/80 mt-1.5 leading-relaxed">Talk through the decision in front of you, and check honestly whether the Growth Blueprint is the right fit.</p>
             </div>
             <div class="bg-charcoal/70 border border-white/10 rounded-2xl p-5">
               <div class="font-editorial text-3xl text-gold font-semibold">02</div>
@@ -811,9 +795,8 @@ export const HOME_HTML = `
           <button type="button" data-open-legal="consumer" class="text-goldLight hover:underline transition">Refunds &amp; Governing Law</button>
           <span class="text-white/20">|</span>
           <button type="button" data-open-booking="General Enquiry" class="hover:text-goldLight transition">Contact</button>
-          <button type="button" data-view="advisory" class="hover:text-goldLight transition">Advisory</button>
-          <button type="button" data-view="automation" class="hover:text-goldLight transition">AI Automation</button>
-          <button type="button" data-view="readings" class="hover:text-goldLight transition">Readings</button>
+          <button type="button" data-view="advisory" class="hover:text-goldLight transition">Growth Blueprint</button>
+          <button type="button" data-view="readings" class="hover:text-goldLight transition">Personal Growth</button>
           <a href="/blog" class="hover:text-goldLight transition">Guides</a>
         </div>
       </div>
