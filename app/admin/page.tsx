@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import DiscoveryLeads from '@/components/admin/DiscoveryLeads';
 
 const statusConfig: Record<string, { label: string; cls: string }> = {
   pending: { label: 'Pending', cls: 'badge-pending' },
@@ -160,6 +161,9 @@ export default function AdminPage() {
               ))}
             </div>
           )}
+
+          {/* MOMENT Discovery leads */}
+          {stats && <DiscoveryLeads token={token} />}
 
           {/* Message */}
           {actionMsg && (

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 
 // MOMENT Discovery: a free five-minute guided questionnaire, scored in the browser.
@@ -52,6 +52,21 @@ const WA = '918355904017';
 // Turn on only once an email and WhatsApp sender actually delivers the queued copies.
 const AUTO_SEND = false;
 const SAVE_ENDPOINT = 'https://kmngwicqfohaczxmpeyk.supabase.co/functions/v1/discovery-save';
+const EVENT_ENDPOINT = 'https://kmngwicqfohaczxmpeyk.supabase.co/functions/v1/discovery-event';
+
+// Anonymous step counts (no names or contact details): a random id kept for this browser tab only.
+function logStep(step: 'view' | 'start' | 'goals' | 'ratings' | 'completed') {
+  try {
+    let sid = sessionStorage.getItem('n369_dsid');
+    if (!sid) { sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); sessionStorage.setItem('n369_dsid', sid); }
+    const sp = new URLSearchParams(window.location.search);
+    let referrer_host = '';
+    try { referrer_host = document.referrer ? new URL(document.referrer).hostname : ''; } catch { /* ignore */ }
+    if (referrer_host === window.location.hostname) referrer_host = '';
+    fetch(EVENT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ session_id: sid, step, utm_source: (sp.get('utm_source') || '').slice(0, 100), referrer_host }) }).catch(() => {});
+  } catch { /* counting must never block the visitor */ }
+}
 
 type Goal = 'career' | 'relationships' | 'family' | 'money' | 'learning' | 'happiness' | 'wellbeing' | 'business';
 const GOALS: { v: Goal; t: string; insight: string }[] = [
@@ -92,6 +107,12 @@ export default function Discovery() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [tried, setTried] = useState(false);
+
+  useEffect(() => { logStep('view'); }, []);
+  useEffect(() => { if (track) logStep('start'); }, [track]);
+  useEffect(() => { if (goalsDone) logStep('goals'); }, [goalsDone]);
+  useEffect(() => { if (detailsStep) logStep('ratings'); }, [detailsStep]);
+  useEffect(() => { if (done) logStep('completed'); }, [done]);
 
   const complete = ans.every(a => a > 0);
   const scores = ans.map(a => a * 20);
@@ -169,6 +190,7 @@ export default function Discovery() {
   };
   const ownWa = f.whatsapp.replace(/[^\d]/g, '');
   const copyWa = `https://wa.me/${ownWa}?text=${encodeURIComponent(summary())}`;
+  const fromNaksh = `https://wa.me/${WA}?text=${encodeURIComponent(`Hello NAKSH369, please send me my MOMENT Discovery result on WhatsApp.\n\n${summary()}`)}`;
   const copyMail = `mailto:${encodeURIComponent(f.email.trim())}?subject=${encodeURIComponent('My MOMENT Discovery result')}&body=${encodeURIComponent(summary())}`;
 
   const waApp = `https://wa.me/${WA}?text=${encodeURIComponent('Hello NAKSH369, I took the MOMENT Discovery. Please tell me when the NAKSH369 app launches.')}`;
@@ -275,7 +297,7 @@ export default function Discovery() {
               <label style={check}><input type="checkbox" checked={disclaimer} onChange={e => setDisclaimer(e.target.checked)} /> <span>I have read and accept this disclaimer.</span></label>
               <label style={check}><input type="checkbox" checked={store} onChange={e => setStore(e.target.checked)} /> <span>I agree that NAKSH369 (Mehtta Nova FZCO, Dubai) may store my answers and contact details and send my result to my email and WhatsApp, as described in the <Link href="/privacy" style={{ color: 'var(--gold-deep)' }}>privacy policy</Link>. They are never sold or shared, and I can ask for them to be deleted at any time.</span></label>
             </div>
-            {tried && missing.length > 0 && <p style={{ color: '#a33', fontSize: '14px' }}>To see your result, please add {missing.join(', ')}.</p>}
+            {tried && missing.length > 0 && <p style={{ color: '#a33', fontSize: '14px' }}>To see your result, please add {missing.length > 1 ? `${missing.slice(0, -1).join(', ')} and ${missing[missing.length - 1]}` : missing[0]}.</p>}
             {err && <p style={{ color: '#a33', fontSize: '14px' }}>{err}</p>}
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '10px' }}>
               <button type="submit" disabled={busy} style={{ ...btn(true), opacity: saveReady && !busy ? 1 : 0.6, padding: '12px 22px' }}>{busy ? 'Preparing your result…' : 'See my result'}</button>
@@ -331,7 +353,8 @@ export default function Discovery() {
               ? 'Your result is saved, and a copy is on its way to your email and WhatsApp. You can also keep one now.'
               : 'Your result is saved. Keep a copy now with one tap.'}</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-              {ownWa && <a href={copyWa} target="_blank" rel="noopener noreferrer" style={{ ...btn(true), textDecoration: 'none' }}>Send to my WhatsApp</a>}
+              <a href={fromNaksh} target="_blank" rel="noopener noreferrer" style={{ ...btn(true), textDecoration: 'none' }}>Get it on WhatsApp from NAKSH369</a>
+              {ownWa && <a href={copyWa} target="_blank" rel="noopener noreferrer" style={{ ...btn(false), textDecoration: 'none' }}>Save it in my own WhatsApp</a>}
               {f.email.trim() && <a href={copyMail} style={{ ...btn(false), textDecoration: 'none' }}>Email it to me</a>}
               <button type="button" onClick={() => window.print()} style={btn(false)}>Print or save as PDF</button>
             </div>
