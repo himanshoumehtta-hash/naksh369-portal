@@ -1,11 +1,13 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 
 // MOMENT Discovery: a free five-minute guided questionnaire, scored in the browser.
-// Goal questions (his wording, 24 Dec 2026) come first. Nothing is sent unless the visitor chooses "Save my results",
-// which stores the result in the private funnel.discovery_results table through the discovery-save edge function (test mode, sends nothing).
+// Goal questions (his wording, 24 Dec 2026) come first. Form v2 (24 Dec): before the result shows, the visitor gives name, country,
+// email and WhatsApp, accepts the disclaimer and agrees to storage. The result is stored in the private funnel.discovery_results table
+// through the discovery-save edge function, with email and WhatsApp copies marked "queued". Nothing is sent automatically until
+// AUTO_SEND is switched on with a sender; meanwhile the visitor keeps a copy with the WhatsApp, email and print buttons.
 // Six self-ratings from 1 to 5, each scored x20. 20 to 40 = priority to explore, 60 = developing, 80 to 100 = relative strength.
 
 type Track = 'life' | 'business';
@@ -47,7 +49,24 @@ function band(score: number) {
 }
 
 const WA = '918355904017';
+// Turn on only once an email and WhatsApp sender actually delivers the queued copies.
+const AUTO_SEND = false;
 const SAVE_ENDPOINT = 'https://kmngwicqfohaczxmpeyk.supabase.co/functions/v1/discovery-save';
+const EVENT_ENDPOINT = 'https://kmngwicqfohaczxmpeyk.supabase.co/functions/v1/discovery-event';
+
+// Anonymous step counts (no names or contact details): a random id kept for this browser tab only.
+function logStep(step: 'view' | 'start' | 'goals' | 'ratings' | 'completed') {
+  try {
+    let sid = sessionStorage.getItem('n369_dsid');
+    if (!sid) { sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); sessionStorage.setItem('n369_dsid', sid); }
+    const sp = new URLSearchParams(window.location.search);
+    let referrer_host = '';
+    try { referrer_host = document.referrer ? new URL(document.referrer).hostname : ''; } catch { /* ignore */ }
+    if (referrer_host === window.location.hostname) referrer_host = '';
+    fetch(EVENT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ session_id: sid, step, utm_source: (sp.get('utm_source') || '').slice(0, 100), referrer_host }) }).catch(() => {});
+  } catch { /* counting must never block the visitor */ }
+}
 
 type Goal = 'career' | 'relationships' | 'family' | 'money' | 'learning' | 'happiness' | 'wellbeing' | 'business';
 const GOALS: { v: Goal; t: string; insight: string }[] = [
@@ -78,15 +97,22 @@ export default function Discovery() {
   const [goalsDone, setGoalsDone] = useState(false);
   const [ans, setAns] = useState<number[]>(Array(6).fill(0));
   const [done, setDone] = useState(false);
-  // Save my results (optional)
-  const [showSave, setShowSave] = useState(false);
+  // Details step (required before the result shows)
+  const [detailsStep, setDetailsStep] = useState(false);
   const [f, setF] = useState({ name: '', country: '', language: 'English', email: '', whatsapp: '', instagram: '', facebook: '', company: '' });
-  const [channel, setChannel] = useState<'email' | 'whatsapp' | ''>('');
+  const [channel, setChannel] = useState<'email' | 'whatsapp'>('whatsapp');
   const [opt, setOpt] = useState({ email: false, whatsapp: false, app: false, fit: false });
+  const [disclaimer, setDisclaimer] = useState(false);
   const [store, setStore] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  const [saved, setSaved] = useState(false);
+  const [tried, setTried] = useState(false);
+
+  useEffect(() => { logStep('view'); }, []);
+  useEffect(() => { if (track) logStep('start'); }, [track]);
+  useEffect(() => { if (goalsDone) logStep('goals'); }, [goalsDone]);
+  useEffect(() => { if (detailsStep) logStep('ratings'); }, [detailsStep]);
+  useEffect(() => { if (done) logStep('completed'); }, [done]);
 
   const complete = ans.every(a => a > 0);
   const scores = ans.map(a => a * 20);
@@ -102,15 +128,20 @@ export default function Discovery() {
 
   function reset() {
     setTrack(null); setGoal(null); setOutcome(''); setBlocker(''); setGoalsDone(false);
-    setAns(Array(6).fill(0)); setDone(false); setShowSave(false); setSaved(false); setErr('');
+    setAns(Array(6).fill(0)); setDone(false); setDetailsStep(false); setErr(''); setTried(false);
   }
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF(p => ({ ...p, [k]: e.target.value }));
   const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim());
   const waOk = /^\+?\d{7,15}$/.test(f.whatsapp.replace(/[\s()-]/g, ''));
-  const saveReady = f.name.trim() && channel && (channel === 'email' ? emailOk : waOk) && (!f.email.trim() || emailOk) && store;
+  const saveReady = !!(f.name.trim() && f.country.trim() && emailOk && waOk && disclaimer && store);
+  const missing = [
+    !f.name.trim() && 'your name', !f.country.trim() && 'your country', !emailOk && 'a valid email',
+    !waOk && 'a WhatsApp number with country code', !disclaimer && 'the disclaimer tick', !store && 'the consent tick',
+  ].filter(Boolean) as string[];
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
+    setTried(true);
     if (!saveReady || busy || !track || !goal) return;
     setBusy(true); setErr('');
     try {
@@ -119,23 +150,48 @@ export default function Discovery() {
       const utm: Record<string, string> = {};
       const sp = new URLSearchParams(window.location.search);
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(k => { const v = sp.get(k); if (v) utm[k] = v.slice(0, 100); });
+      const referrer = (document.referrer || '').slice(0, 300);
       const r = await fetch(SAVE_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          source: 'website_discovery', utm, track, goal_area: goal, outcome, blocker, scores,
+          form_version: 2, source: 'website_discovery', utm, referrer, track, goal_area: goal, outcome, blocker, scores,
           name: f.name, country: f.country, tz, language: f.language, preferred_channel: channel,
           email: f.email, whatsapp: f.whatsapp.replace(/[\s()-]/g, ''), instagram: f.instagram, facebook: f.facebook, company: f.company,
-          consent_store: store, optin_email_insights: opt.email, optin_whatsapp_insights: opt.whatsapp, optin_app_launch: opt.app, optin_fit_contact: opt.fit,
+          consent_store: store, disclaimer_accepted: disclaimer, optin_email_insights: opt.email, optin_whatsapp_insights: opt.whatsapp, optin_app_launch: opt.app, optin_fit_contact: opt.fit,
         }),
       });
       const d = await r.json().catch(() => ({}));
+      if (d.error === 'rate_limited') { setErr('This email or WhatsApp number has already taken the Discovery several times today. Please come back tomorrow, or message us on WhatsApp.'); return; }
       if (!r.ok || !d.ok) throw new Error(d.error || 'failed');
-      setSaved(true);
+      setDone(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
-      setErr('Your results could not be saved just now. Please try again in a minute.');
+      setErr('We could not prepare your result just now. Please try again in a minute, or message us on WhatsApp.');
     } finally { setBusy(false); }
   }
+
+  const summary = () => {
+    if (!track) return '';
+    const lines = [
+      'My MOMENT Discovery result (NAKSH369)',
+      `Goal: ${goalInfo?.t || ''}${outcome.trim() ? ` - ${outcome.trim()}` : ''}`,
+      `Idea for this week: ${goalInfo?.insight || ''}`,
+      '',
+      'Scores:',
+      ...ITEMS.map((it, i) => `${it.letter} ${it.name}: ${scores[i]} (${band(scores[i])})`),
+      '',
+      'Three actions for this week:',
+      ...actions.map((a, i) => `${i + 1}. ${a}`),
+      '',
+      path === 'growth_blueprint' ? 'Next step: a free 20-minute fit call, https://www.naksh369.com/apply' : 'Next step: my free personal report, https://www.naksh369.com/free-chart',
+    ];
+    return lines.join('\n');
+  };
+  const ownWa = f.whatsapp.replace(/[^\d]/g, '');
+  const copyWa = `https://wa.me/${ownWa}?text=${encodeURIComponent(summary())}`;
+  const fromNaksh = `https://wa.me/${WA}?text=${encodeURIComponent(`Hello NAKSH369, please send me my MOMENT Discovery result on WhatsApp.\n\n${summary()}`)}`;
+  const copyMail = `mailto:${encodeURIComponent(f.email.trim())}?subject=${encodeURIComponent('My MOMENT Discovery result')}&body=${encodeURIComponent(summary())}`;
 
   const waApp = `https://wa.me/${WA}?text=${encodeURIComponent('Hello NAKSH369, I took the MOMENT Discovery. Please tell me when the NAKSH369 app launches.')}`;
 
@@ -144,7 +200,7 @@ export default function Discovery() {
       <Link href="/" style={{ fontFamily: 'var(--f-caps)', fontSize: '11px', letterSpacing: '2px', color: 'var(--gold-deep)', textDecoration: 'none' }}>NAKSH369 · Know Your Moment®</Link>
       <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(28px,4vw,44px)', lineHeight: 1.15, color: 'var(--teal-deep)', margin: '18px 0 12px' }}>The MOMENT Discovery</h1>
       <p style={{ fontSize: '16px', lineHeight: 1.6, margin: '0 0 8px' }}>A free five-minute check on where you stand. Start with the goal that matters to you, then rate <strong>M</strong>indset, <strong>O</strong>bjectives, <strong>M</strong>arket, <strong>E</strong>xecution, <strong>N</strong>avigation and <strong>T</strong>echnology. You get a score for each, three actions for this week, and a free next step for your goal.</p>
-      <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '0 0 24px', opacity: 0.8 }}>This is a guided questionnaire, not AI. It is scored on your device, and nothing you enter is sent unless you choose to save your results at the end. It asks no birth details, and it says nothing about personality, health or destiny.</p>
+      <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '0 0 24px', opacity: 0.8 }}>This is a guided questionnaire, not AI. Before your result shows, we ask for your name, country, email and WhatsApp so your result can be kept and a copy can reach you. It asks no birth details, and it says nothing about personality, health or destiny.</p>
 
       {!track && (
         <section style={box}>
@@ -181,7 +237,7 @@ export default function Discovery() {
         </>
       )}
 
-      {track && goalsDone && !done && (
+      {track && goalsDone && !detailsStep && !done && (
         <>
           {ITEMS.map((it, i) => (
             <section key={i} style={box}>
@@ -196,10 +252,59 @@ export default function Discovery() {
             </section>
           ))}
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-            <button type="button" disabled={!complete} onClick={() => setDone(true)} style={{ ...btn(true), opacity: complete ? 1 : 0.5, padding: '12px 22px' }}>See my result</button>
+            <button type="button" disabled={!complete} onClick={() => { setDetailsStep(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ ...btn(true), opacity: complete ? 1 : 0.5, padding: '12px 22px' }}>Next: where to send your result</button>
             <button type="button" onClick={reset} style={btn(false)}>Start again</button>
           </div>
         </>
+      )}
+
+      {track && detailsStep && !done && (
+        <section style={box}>
+          <h2 style={h2}>Where should we send your result?</h2>
+          <p style={{ lineHeight: 1.6, margin: '0 0 14px' }}>Your result is ready. Add your details so we can keep it for you and send you a copy. Optional extras are clearly marked, and nothing is ticked for you.</p>
+              <form onSubmit={save} noValidate>
+            <label htmlFor="s_name" style={q}>Your name</label>
+            <input id="s_name" style={input} autoComplete="name" value={f.name} onChange={set('name')} maxLength={120} />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: '12px', marginTop: '12px' }}>
+              <div><label htmlFor="s_country" style={q}>Country you live in</label><input id="s_country" style={input} autoComplete="country-name" value={f.country} onChange={set('country')} maxLength={80} /></div>
+              <div><label htmlFor="s_lang" style={q}>Preferred language</label>
+                <select id="s_lang" style={input} value={f.language} onChange={set('language')}>{LANGS_OPT.map(l => <option key={l}>{l}</option>)}</select></div>
+            </div>
+            <span style={{ ...q, marginTop: '16px' }}>Where do you prefer to hear from us?</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} role="radiogroup" aria-label="Preferred contact channel">
+              <button type="button" role="radio" aria-checked={channel === 'email'} style={btn(channel === 'email')} onClick={() => setChannel('email')}>Email</button>
+              <button type="button" role="radio" aria-checked={channel === 'whatsapp'} style={btn(channel === 'whatsapp')} onClick={() => setChannel('whatsapp')}>WhatsApp</button>
+            </div>
+            <p style={small}>Your result goes to both. This only sets which one we use first.</p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: '12px', marginTop: '12px' }}>
+              <div><label htmlFor="s_email" style={q}>Email</label><input id="s_email" type="email" style={input} autoComplete="email" value={f.email} onChange={set('email')} maxLength={200} /></div>
+              <div><label htmlFor="s_wa" style={q}>WhatsApp, with country code</label><input id="s_wa" type="tel" style={input} autoComplete="tel" placeholder="+971..." value={f.whatsapp} onChange={set('whatsapp')} maxLength={30} /></div>
+              <div><label htmlFor="s_ig" style={q}>Instagram handle (optional)</label><input id="s_ig" style={input} placeholder="@yourname" value={f.instagram} onChange={set('instagram')} maxLength={80} /></div>
+              <div><label htmlFor="s_fb" style={q}>Facebook profile or page link (optional)</label><input id="s_fb" style={input} value={f.facebook} onChange={set('facebook')} maxLength={200} /></div>
+            </div>
+            <p style={small}>Social handles help Himanshou understand your work or business before a call. We never ask for passwords, and a handle is not permission to message you there.</p>
+            <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.company} onChange={set('company')} style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px' }} />
+            <div style={{ marginTop: '14px' }}>
+              <span style={q}>What would you like from us? Tick only what you want.</span>
+              {<label style={check}><input type="checkbox" checked={opt.email} onChange={e => setOpt(o => ({ ...o, email: e.target.checked }))} /> <span>Free MOMENT insights by email, at most twice a week.</span></label>}
+              {<label style={check}><input type="checkbox" checked={opt.whatsapp} onChange={e => setOpt(o => ({ ...o, whatsapp: e.target.checked }))} /> <span>Free MOMENT insights on WhatsApp, at most once a week. Reply STOP at any time.</span></label>}
+              <label style={check}><input type="checkbox" checked={opt.app} onChange={e => setOpt(o => ({ ...o, app: e.target.checked }))} /> <span>Tell me when the NAKSH369 app launches.</span></label>
+              <label style={check}><input type="checkbox" checked={opt.fit} onChange={e => setOpt(o => ({ ...o, fit: e.target.checked }))} /> <span>Contact me about a free fit call with Himanshou.</span></label>
+            </div>
+            <div style={{ marginTop: '18px', padding: '14px', borderRadius: '10px', background: '#faf6ee', border: '1px solid #eee6d8' }}>
+              <span style={{ ...q, margin: '0 0 6px' }}>Please read before you see your result</span>
+              <p style={{ fontSize: '14px', lineHeight: 1.6, margin: 0 }}>The MOMENT Discovery is a self-reflection exercise to help you see your strengths and your next practical steps. It does not predict the future or guarantee any result. It is not medical, psychological, legal or financial advice, so for those please speak to a qualified professional. Your choices and your next steps stay yours.</p>
+              <label style={check}><input type="checkbox" checked={disclaimer} onChange={e => setDisclaimer(e.target.checked)} /> <span>I have read and accept this disclaimer.</span></label>
+              <label style={check}><input type="checkbox" checked={store} onChange={e => setStore(e.target.checked)} /> <span>I agree that NAKSH369 (Mehtta Nova FZCO, Dubai) may store my answers and contact details and send my result to my email and WhatsApp, as described in the <Link href="/privacy" style={{ color: 'var(--gold-deep)' }}>privacy policy</Link>. They are never sold or shared, and I can ask for them to be deleted at any time.</span></label>
+            </div>
+            {tried && missing.length > 0 && <p style={{ color: '#a33', fontSize: '14px' }}>To see your result, please add {missing.length > 1 ? `${missing.slice(0, -1).join(', ')} and ${missing[missing.length - 1]}` : missing[0]}.</p>}
+            {err && <p style={{ color: '#a33', fontSize: '14px' }}>{err}</p>}
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '10px' }}>
+              <button type="submit" disabled={busy} style={{ ...btn(true), opacity: saveReady && !busy ? 1 : 0.6, padding: '12px 22px' }}>{busy ? 'Preparing your result…' : 'See my result'}</button>
+              <button type="button" onClick={() => setDetailsStep(false)} style={btn(false)}>Back to my ratings</button>
+            </div>
+          </form>
+        </section>
       )}
 
       {track && done && (
@@ -243,49 +348,17 @@ export default function Discovery() {
           )}
 
           <section style={box}>
-            <h2 style={h2}>Save my results</h2>
-            {saved ? (
-              <p style={{ lineHeight: 1.6, margin: 0 }}>Your results are saved. We will only contact you on the channel and for the topics you ticked, and you can ask us to delete your details at any time.</p>
-            ) : !showSave ? (
-              <>
-                <p style={{ lineHeight: 1.6, margin: '0 0 12px' }}>Optional. Save your goal and scores, and choose whether you would like a free MOMENT insight now and then. Your result above is yours either way.</p>
-                <button type="button" style={btn(false)} onClick={() => setShowSave(true)}>Save my results</button>
-              </>
-            ) : (
-              <form onSubmit={save} noValidate>
-                <label htmlFor="s_name" style={q}>Your name</label>
-                <input id="s_name" style={input} autoComplete="name" value={f.name} onChange={set('name')} maxLength={120} />
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: '12px', marginTop: '12px' }}>
-                  <div><label htmlFor="s_country" style={q}>Country</label><input id="s_country" style={input} autoComplete="country-name" value={f.country} onChange={set('country')} maxLength={80} /></div>
-                  <div><label htmlFor="s_lang" style={q}>Preferred language</label>
-                    <select id="s_lang" style={input} value={f.language} onChange={set('language')}>{LANGS_OPT.map(l => <option key={l}>{l}</option>)}</select></div>
-                </div>
-                <span style={{ ...q, marginTop: '16px' }}>How should we reach you?</span>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} role="radiogroup" aria-label="Preferred contact channel">
-                  <button type="button" role="radio" aria-checked={channel === 'email'} style={btn(channel === 'email')} onClick={() => setChannel('email')}>Email</button>
-                  <button type="button" role="radio" aria-checked={channel === 'whatsapp'} style={btn(channel === 'whatsapp')} onClick={() => setChannel('whatsapp')}>WhatsApp</button>
-                </div>
-                <p style={small}>We only need the one you choose. You can add the other if you like.</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: '12px', marginTop: '12px' }}>
-                  <div><label htmlFor="s_email" style={q}>Email{channel === 'email' ? '' : ' (optional)'}</label><input id="s_email" type="email" style={input} autoComplete="email" value={f.email} onChange={set('email')} maxLength={200} /></div>
-                  <div><label htmlFor="s_wa" style={q}>WhatsApp, with country code{channel === 'whatsapp' ? '' : ' (optional)'}</label><input id="s_wa" type="tel" style={input} autoComplete="tel" placeholder="+971..." value={f.whatsapp} onChange={set('whatsapp')} maxLength={30} /></div>
-                  <div><label htmlFor="s_ig" style={q}>Instagram handle (optional)</label><input id="s_ig" style={input} placeholder="@yourname" value={f.instagram} onChange={set('instagram')} maxLength={80} /></div>
-                  <div><label htmlFor="s_fb" style={q}>Facebook profile or page link (optional)</label><input id="s_fb" style={input} value={f.facebook} onChange={set('facebook')} maxLength={200} /></div>
-                </div>
-                <p style={small}>Social handles help Himanshou understand your work or business before a call. We never ask for passwords, and a handle is not permission to message you there.</p>
-                <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.company} onChange={set('company')} style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px' }} />
-                <div style={{ marginTop: '14px' }}>
-                  <span style={q}>What would you like from us? Tick only what you want.</span>
-                  {f.email.trim() && <label style={check}><input type="checkbox" checked={opt.email} onChange={e => setOpt(o => ({ ...o, email: e.target.checked }))} /> <span>Free MOMENT insights by email, at most twice a week.</span></label>}
-                  {f.whatsapp.trim() && <label style={check}><input type="checkbox" checked={opt.whatsapp} onChange={e => setOpt(o => ({ ...o, whatsapp: e.target.checked }))} /> <span>Free MOMENT insights on WhatsApp, at most once a week. Reply STOP at any time.</span></label>}
-                  <label style={check}><input type="checkbox" checked={opt.app} onChange={e => setOpt(o => ({ ...o, app: e.target.checked }))} /> <span>Tell me when the NAKSH369 app launches.</span></label>
-                  <label style={check}><input type="checkbox" checked={opt.fit} onChange={e => setOpt(o => ({ ...o, fit: e.target.checked }))} /> <span>Contact me about a free fit call with Himanshou.</span></label>
-                </div>
-                <label style={{ ...check, marginTop: '14px' }}><input type="checkbox" checked={store} onChange={e => setStore(e.target.checked)} /> <span>I agree that NAKSH369 (Mehtta Nova FZCO, Dubai) may store my answers and contact details to send what I ticked above, as described in the <Link href="/privacy" style={{ color: 'var(--gold-deep)' }}>privacy policy</Link>. They are never sold or shared, and I can ask for them to be deleted at any time.</span></label>
-                {err && <p style={{ color: '#a33', fontSize: '14px' }}>{err}</p>}
-                <button type="submit" disabled={!saveReady || busy} style={{ ...btn(true), opacity: saveReady && !busy ? 1 : 0.5, padding: '12px 22px', marginTop: '10px' }}>{busy ? 'Saving…' : 'Save my results'}</button>
-              </form>
-            )}
+            <h2 style={h2}>Keep a copy</h2>
+            <p style={{ lineHeight: 1.6, margin: '0 0 12px' }}>{AUTO_SEND
+              ? 'Your result is saved, and a copy is on its way to your email and WhatsApp. You can also keep one now.'
+              : 'Your result is saved. Keep a copy now with one tap.'}</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+              <a href={fromNaksh} target="_blank" rel="noopener noreferrer" style={{ ...btn(true), textDecoration: 'none' }}>Get it on WhatsApp from NAKSH369</a>
+              {ownWa && <a href={copyWa} target="_blank" rel="noopener noreferrer" style={{ ...btn(false), textDecoration: 'none' }}>Save it in my own WhatsApp</a>}
+              {f.email.trim() && <a href={copyMail} style={{ ...btn(false), textDecoration: 'none' }}>Email it to me</a>}
+              <button type="button" onClick={() => window.print()} style={btn(false)}>Print or save as PDF</button>
+            </div>
+            <p style={small}>We only contact you for the topics you ticked, and you can ask us to delete your details at any time.</p>
           </section>
 
           <button type="button" onClick={reset} style={btn(false)}>Take it again</button>
