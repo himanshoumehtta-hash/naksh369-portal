@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { fetchAstrologyChart, ChartError } from '@/lib/astrology';
-import { buildMomentReport } from '@/lib/freeReport';
+import { buildLifeMap } from '@/lib/freeReport';
 import { rateLimit, getClientIP, rateLimitResponse, sanitizeString } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
 
   try {
     const chart = await fetchAstrologyChart({ name, dob, birthTime: time, birthPlace: place, lat, lng: lon, tz });
-    const report = buildMomentReport(chart.blueprint, { name, dob, time: time || null, place, tz });
+    const report = buildLifeMap(chart.blueprint, { name, dob, time: time || null, place, tz });
     return NextResponse.json({ report }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (e: any) {
     console.error('free-report', e instanceof ChartError ? e.message : e);

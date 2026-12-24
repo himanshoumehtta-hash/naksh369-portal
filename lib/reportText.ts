@@ -169,3 +169,82 @@ export const DISCLAIMER = [
   'You remain free to make your own decisions, and you are responsible for them.',
   'NAKSH369 is a brand of Mehtta Nova FZCO, IFZA, Dubai, UAE.',
 ];
+
+// ── Golden Life Map format (24 Dec 2026, from Himanshou's sample PDF). DRAFT for his review. ──
+
+// "A message for you", keyed on the main life chapter (mahadasha) running now.
+export const MESSAGE: Record<string, string> = {
+  Sun: 'This chapter of your life asks you to step forward. The confidence you have built is ready to be seen, and the work you put your name to now can define the years ahead.',
+  Moon: 'This chapter of your life is about the people and places that make you feel at home. Caring for what matters most to you is also what makes you strong.',
+  Mars: 'This chapter of your life rewards courage. The plans you have carried for a while are ready to be started, one bold and practical step at a time.',
+  Mercury: 'This chapter of your life belongs to learning and communication. What you know, and how clearly you share it, can open many new doors.',
+  Jupiter: 'This chapter of your life is a season of growth and wisdom. The right teachers, mentors and opportunities tend to find you when you stay open to them.',
+  Venus: 'This chapter of your life is about relationships, creativity and the good things in life. It invites you to build a life that feels as rewarding as it looks.',
+  Saturn: 'This chapter of your life is about building something that lasts. Patient, steady effort now lays the foundation you will be proud of for years to come.',
+  Rahu: 'This chapter of your life opens unfamiliar doors. New ideas, new places and new ways of working can take you further than the path you know.',
+  Ketu: 'This chapter of your life invites depth and focus. Simplifying, finishing what matters and listening to your intuition will serve you beautifully.',
+};
+
+// "Your central theme", keyed on the rising sign (or the Moon sign when the birth time is not known).
+export const THEME: Record<string, { headline: string; text: string }> = {
+  Aries: { headline: 'Courage that leads the way', text: 'Your chart shows a natural pioneer. You are at your best when there is something new to start, a goal to win or people to lead into action.' },
+  Taurus: { headline: 'Steady strength that lasts', text: 'Your chart shows patience, loyalty and a gift for building things of real value. What you grow slowly, you keep for a long time.' },
+  Gemini: { headline: 'A mind that connects', text: 'Your chart shows curiosity and a gift for communication. You link ideas and people, and you keep learning all your life.' },
+  Cancer: { headline: 'Care that builds trust', text: 'Your chart shows emotional intelligence and a deep sense of care. People feel safe with you, and that trust becomes your greatest strength.' },
+  Leo: { headline: 'Warmth that inspires', text: 'Your chart shows a generous heart and a natural presence. When you lead with warmth, people want to follow and grow with you.' },
+  Virgo: { headline: 'Skill that makes a difference', text: 'Your chart shows precision, judgement and a love of doing things well. Your care for detail turns good work into excellent work.' },
+  Libra: { headline: 'Balance that brings people together', text: 'Your chart shows grace, fairness and a gift for partnership. You create harmony and help others find common ground.' },
+  Scorpio: { headline: 'Depth that transforms', text: 'Your chart shows focus, loyalty and real insight. You see beneath the surface and have the strength to renew yourself again and again.' },
+  Sagittarius: { headline: 'Vision with meaning', text: 'Your chart shows optimism, honesty and a love of learning. You are drawn to the big picture and to work that means something.' },
+  Capricorn: { headline: 'Ambition that builds', text: 'Your chart shows discipline, a long view and quiet authority. You grow stronger with time, and your achievements stand on solid ground.' },
+  Aquarius: { headline: 'Ideas that move the world', text: 'Your chart shows original thinking and a wish to improve things for everyone. Your ideas are often ahead of their time.' },
+  Pisces: { headline: 'Intuition that guides', text: 'Your chart shows imagination, compassion and strong intuition. You understand people deeply and bring beauty and meaning into their lives.' },
+};
+
+export const CARDS = { lead: 'How you lead', heart: 'What your heart needs', gifts: 'Your natural gifts', purpose: 'Your life purpose' };
+
+// Headline for a dated chapter in "Your golden opportunities".
+export const CHAPTER_HEADLINE: Record<string, string> = {
+  Sun: 'Step into visibility', Moon: 'Nurture what matters', Mars: 'Act with courage', Mercury: 'Share your voice', Jupiter: 'Wisdom, purpose and expansion',
+  Venus: 'Create and connect', Saturn: 'Build your foundation', Rahu: 'Explore new horizons', Ketu: 'Focus and refine',
+};
+
+export const PAGES = {
+  personal: { kicker: 'Your personal message', title: 'The strength within you', sub: 'A warm introduction to the story your Life Map invites you to explore.' },
+  work: { kicker: 'Career and professional life', title: 'Lead with your strengths', sub: 'Two important themes: the direction of your career and the impact you create every day.' },
+  money: { kicker: 'Business and wealth', title: 'Build value that lasts', sub: 'Growth is most meaningful when it serves your life and supports your choices.' },
+  love: { kicker: 'Marriage and family', title: 'Make connection a priority', sub: 'A loving personal life grows through respect, shared effort and the little moments that build trust.' },
+  joy: { kicker: 'Happiness and health', title: 'Make joy part of success', sub: 'Success can include peace, energy, connection and days that feel true to what matters.' },
+  learn: { kicker: 'Education and personal growth', title: 'Your knowledge is an asset', sub: 'Learning is not confined to a classroom. What you learn can become a lasting contribution.' },
+  golden: { kicker: 'Golden period', title: 'Your golden opportunities', sub: 'Each chapter of your chart invites its own kind of effort. Use the dates as positive planning themes, not predictions.' },
+  next: { kicker: 'Your next moment', title: 'Make it meaningful', sub: 'A beautiful life is built one small intention, one conversation and one meaningful action at a time.' },
+};
+
+// Per area: a headline and one positive step. Lines and favourable windows come from AREAS and the chart.
+export const AREA_EXTRA: Record<string, { headline: string; step: string; opener?: string }> = {
+  career: { headline: 'A rewarding path ahead', step: 'Write down the three problems you solve better than anyone around you, and use that list in your next career conversation.' },
+  professional: { headline: 'Become a trusted guide', step: 'Choose one thing you have learned this year and share it with a colleague or your team.' },
+  business: { headline: 'Create something uniquely yours', step: 'Write one sentence on the problem your work or business solves, and test it with three people you trust.' },
+  wealth: { headline: 'Create lasting security', step: 'Set one clear goal for the year ahead and review it each month, with a qualified adviser where you need one.' },
+  marriage: { headline: 'Deepen meaningful connection', step: 'Set aside unhurried time this week for a genuine conversation or a thoughtful gesture of appreciation.' },
+  family: { headline: 'Create memories that stay', step: 'Plan one family activity or quality conversation each week, with your attention fully present.' },
+  education: { headline: 'Learn, apply and share', step: 'Protect a short block each week for learning, and one for applying or teaching what you learned.' },
+  happiness: { headline: 'Find your own definition of joy', step: 'Choose one activity you love and give it a protected place in your week.' },
+  health: { headline: 'Nurture your energy', step: 'Choose one simple routine you can keep, such as a daily walk, a regular bedtime or a calming practice.', opener: 'This section is about positive habits, not medical astrology. ' },
+};
+
+export const LEARNING_JOURNEY = { kicker: 'Your learning journey', title: 'From knowledge to contribution', steps: ['Learn: finish one topic that excites you.', 'Apply: turn it into one practical example.', 'Share: explain it in plain words to someone who can benefit.', 'Reflect: ask what helped and what could be better.'] };
+
+export const GOLDEN_NOTE = { title: 'What “golden period” means', text: 'A positive theme to plan around. Timing is approximate, depends on your exact birth details, and does not guarantee any particular event, relationship or financial outcome.' };
+
+export const INTENTION = (lean: string) => `Make the year ahead a time to ${lean}, while keeping success, relationships and inner contentment in balance.`;
+
+export const NEXT_MOMENT = [
+  { when: 'Next 30 days', title: 'Clarity', text: 'Choose one meaningful goal for your work or business, one activity that brings you joy and one way to be present with your loved ones.' },
+  { when: 'Next 60 days', title: 'Connection', text: 'Share what you know with someone who benefits, try one small new idea and give quality time to the relationships that matter.' },
+  { when: 'Next 90 days', title: 'Contribution', text: 'Look back at what brought you satisfaction and results. Celebrate small wins, build on the habits you enjoy and choose your next step.' },
+];
+
+export const QUOTE = '“Your moment is not something to wait for. It is yours to create.”';
+
+export const ABOUT = 'About your Life Map: prepared from your birth details with traditional Vedic astrology by NAKSH369’s own chart engine. It offers positive prompts for reflection, not a forecast, and it is not medical, legal or financial advice. No outcome is guaranteed. Your decisions remain yours.';

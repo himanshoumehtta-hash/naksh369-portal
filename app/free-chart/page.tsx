@@ -7,7 +7,7 @@ import ConsentCheck from '@/components/ConsentCheck';
 import LegalLinks from '@/components/LegalLinks';
 import { localClockInfo, fixedOffsetToUtc } from '@/lib/localTime';
 import MomentReport from '@/components/MomentReport';
-import type { MomentReport as Report } from '@/lib/freeReport';
+import type { LifeMap as Report } from '@/lib/freeReport';
 import { computeChart, localToUtc, SIGNS, SIGNS_HI, SIGN_LORDS, birthNumber, destinyNumber, type Chart } from '@/lib/jyotish';
 
 // ── Settings ────────────────────────────────────────────────────────────────
@@ -232,8 +232,8 @@ export default function FreeChartPage() {
     <main style={{ background: 'var(--cream-2)', minHeight: '100vh', padding: 'clamp(28px,5vw,64px) 16px', fontFamily: 'var(--f-sans)', color: 'var(--warm-mid)' }}>
       <div style={{ maxWidth: '760px', margin: '0 auto' }}>
         <Link href="/" style={{ fontFamily: 'var(--f-caps)', fontSize: '11px', letterSpacing: '2px', color: 'var(--gold-deep)', textDecoration: 'none' }}>NAKSH369 · Know Your Moment®</Link>
-        <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(30px,5vw,48px)', lineHeight: 1.1, color: 'var(--teal-deep)', margin: '14px 0 10px' }}>Your free Moment Report.</h1>
-        <p style={{ fontSize: '16px', lineHeight: 1.65, color: 'var(--warm-dark)', marginBottom: '24px' }}>Enter your birth details for a free personal report from NAKSH369’s own KP engine: your Lagna, Moon and nakshatra, the chapter of life you are in now with dated periods ahead, your KP cusp sub lords for work and partnerships, and your numerology numbers. It takes a few seconds, costs nothing, and you can save it as a PDF. When you want the full picture, you can book a reading below.</p>
+        <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(30px,5vw,48px)', lineHeight: 1.1, color: 'var(--teal-deep)', margin: '14px 0 10px' }}>Your free Golden Life Map.</h1>
+        <p style={{ fontSize: '16px', lineHeight: 1.65, color: 'var(--warm-dark)', marginBottom: '24px' }}>Enter your birth details for a free, personal Golden Life Map from NAKSH369’s own chart engine: your strengths and best times for career, business, wealth, marriage, family, education, happiness and well-being, and your golden period. It takes a few seconds, costs nothing, and you can save it as a PDF. When you want the full picture, you can book a reading below.</p>
 
         {/* ── Step 1: details ── */}
         <form onSubmit={calculate} style={card} noValidate>
@@ -287,16 +287,16 @@ export default function FreeChartPage() {
               : 'NAKSH369 receives your details only if you send a booking on WhatsApp.'} They are used only to prepare your reading and contact you about it, and are never sold or shared. To have them deleted, message us on WhatsApp at +91 83559 04017. See also our <Link href="/privacy" style={{ color: 'var(--gold-deep)' }}>Privacy Policy</Link>.
           </p>
           {err && <p role="alert" style={{ fontSize: '13px', color: 'var(--saff-deep)', marginBottom: '12px' }}>{err}</p>}
-          <button type="submit" disabled={!consent} style={{ ...btn, opacity: consent ? 1 : 0.45, cursor: consent ? 'pointer' : 'not-allowed' }}>Show my free report →</button>
+          <button type="submit" disabled={!consent} style={{ ...btn, opacity: consent ? 1 : 0.45, cursor: consent ? 'pointer' : 'not-allowed' }}>Show my free Life Map →</button>
         </form>
 
         {/* ── Step 2: result ── */}
         {chart && place && (
           <div ref={resultRef}>
-            {reportState === 'loading' && <section style={card}><p style={{ ...small, margin: 0 }}>Preparing your Moment Report from NAKSH369’s KP engine…</p></section>}
+            {reportState === 'loading' && <section style={card}><p style={{ ...small, margin: 0 }}>Preparing your Golden Life Map from NAKSH369’s chart engine…</p></section>}
             {report && <MomentReport report={report} priceLifeMap={PRICES[cur].bp} bookHref="#book" />}
             {!report && reportState !== 'loading' && (<>
-            {reportState === 'failed' && <p style={{ ...small, color: 'var(--saff-deep)' }}>Your full report couldn’t be prepared just now, so here is your basic chart. Please try again in a minute.</p>}
+            {reportState === 'failed' && <p style={{ ...small, color: 'var(--saff-deep)' }}>Your Golden Life Map couldn’t be prepared just now, so here is your basic chart. Please try again in a minute.</p>}
             <section style={card}>
               <h2 style={h2}>2 · Your chart{name ? `, ${name.split(' ')[0]}` : ''}</h2>
               <p style={{ ...small, marginTop: '-6px', marginBottom: '18px' }}>
