@@ -120,18 +120,21 @@ export const AREAS: Area[] = [
   { id: 'health', title: 'Health and well-being', houses: [1, 5, 11], cusp: 1, line: 'Your energy is at its best with a steady routine, good rest and time outdoors.', act: 'build healthy habits, a fitness routine and a calmer pace' },
 ];
 
+// NAKSH369 communication standard (Himanshou, 24 Dec 2026): his exact line for less favourable timing.
+export const LESS_FAVOURABLE = 'This may be a better period for preparation and reflection. Consider taking the next step once you feel ready.';
+
 export const GOLDEN = {
   title: 'Your golden period',
   houses: [2, 10, 11],
   line: (lord: string, from: string, to: string, a: number, b: number) => `The ${lord} from ${from} to ${to}, from about age ${a} to ${b}, is the stretch your chart lights up most for growth, recognition and reaching your goals.`,
   act: 'It is a good time to act on the plans that matter most to you.',
-  none: 'Your chart supports steady progress across the years ahead. A full reading maps your strongest years one by one.',
+  none: `${LESS_FAVOURABLE} A full reading maps your strongest years one by one.`,
 };
 
 export const WINDOW = {
   now: (lord: string, to: string, act: string) => `The ${lord} you are in now, until ${to}, is a favourable time to ${act}.`,
   next: (lord: string, from: string, age: number, act: string) => `The ${lord} from ${from}, when you will be about ${age}, is a favourable time to ${act}.`,
-  none: 'Your chart supports steady progress here. A full reading picks out your best years for it.',
+  none: LESS_FAVOURABLE,
 };
 
 export const NUMBER: Record<number, string> = {
@@ -180,9 +183,9 @@ export const MESSAGE: Record<string, string> = {
   Mercury: 'This chapter of your life belongs to learning and communication. What you know, and how clearly you share it, can open many new doors.',
   Jupiter: 'This chapter of your life is a season of growth and wisdom. The right teachers, mentors and opportunities tend to find you when you stay open to them.',
   Venus: 'This chapter of your life is about relationships, creativity and the good things in life. It invites you to build a life that feels as rewarding as it looks.',
-  Saturn: 'This chapter of your life is about building something that lasts. Patient, steady effort now lays the foundation you will be proud of for years to come.',
+  Saturn: 'This chapter of your life is about building something that lasts. Patient, steady effort now can lay a foundation you are proud of for years to come.',
   Rahu: 'This chapter of your life opens unfamiliar doors. New ideas, new places and new ways of working can take you further than the path you know.',
-  Ketu: 'This chapter of your life invites depth and focus. Simplifying, finishing what matters and listening to your intuition will serve you beautifully.',
+  Ketu: 'This chapter of your life invites depth and focus. Simplifying, finishing what matters and listening to your intuition can serve you beautifully.',
 };
 
 // "Your central theme", keyed on the rising sign (or the Moon sign when the birth time is not known).
@@ -288,7 +291,7 @@ export const ACTIVATION: Record<string, { daily: string; weekly: string; season:
   Mercury: { daily: 'Read or learn for fifteen minutes.', weekly: 'Write one clear note, post or proposal about what you know.', season: 'Learn one new skill and use it in your work.' },
   Jupiter: { daily: 'Note one thing you are grateful for and one thing you learned.', weekly: 'Spend an hour with a mentor, a teacher or a good book.', season: 'Teach or guide someone through what you know.' },
   Venus: { daily: 'Give a few minutes to something beautiful or creative.', weekly: 'Plan quality time with your partner or closest friend.', season: 'Improve one space you live or work in.' },
-  Saturn: { daily: 'Do the one important task before anything else.', weekly: 'Review your commitments and keep only the ones you can honour.', season: 'Build one system or habit that will still serve you in five years.' },
+  Saturn: { daily: 'Do the one important task before anything else.', weekly: 'Review your commitments and keep only the ones you can honour.', season: 'Build one system or habit that can still serve you in five years.' },
   Rahu: { daily: 'Spend fifteen minutes exploring a new idea or tool.', weekly: 'Reach out to one new contact, market or community.', season: 'Test one new direction with a small, clear experiment.' },
   Ketu: { daily: 'Sit quietly for ten minutes.', weekly: 'Finish or let go of one open item.', season: 'Simplify your commitments and go deep on what matters most.' },
 };

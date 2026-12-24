@@ -4,6 +4,7 @@ import type { AreaCard } from './freeReport';
 import { fmtDay } from './freeReport';
 import { LIFEMAP_CSS } from './lifeMapCss';
 import { escapeHtml as e } from './escape';
+import { LESS_FAVOURABLE } from './reportText';
 
 const ABBR: Record<string, string> = { Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me', Jupiter: 'Ju', Venus: 'Ve', Saturn: 'Sa', Rahu: 'Ra', Ketu: 'Ke' };
 const HOUSE_XY: [number, number][] = [[200, 108], [100, 50], [48, 100], [108, 200], [48, 300], [100, 352], [200, 300], [300, 352], [352, 300], [292, 200], [352, 100], [300, 50]];
@@ -66,7 +67,7 @@ export function renderPaidLifeMap(r: PaidLifeMap): string {
     <div class="box"><div class="k">Your question</div>${r.question.text ? `<h4>“${e(r.question.text)}”</h4>` : ''}<p style="margin:0">${e(r.question.intro)}</p></div>
     ${qArea ? `<div class="gold"><div class="k">What your chart shows</div><p>${e(qArea.text)}</p><p style="margin:0">${e(qArea.opportunity)}</p></div>` : ''}
     <div class="k">Your best years for every area</div>
-    ${table(['Area', 'First window', 'Next window'], r.bestYears.map(b => [`<b>${e(b.label)}</b>`, b.windows[0] ? winText(b.windows[0]) : 'Steady progress', b.windows[1] ? winText(b.windows[1]) : '']), i => r.bestYears[i].id === r.question.areaId)}`);
+    ${table(['Area', 'First window', 'Next window'], r.bestYears.map(b => [`<b>${e(b.label)}</b>`, b.windows[0] ? winText(b.windows[0]) : 'Preparation and reflection', b.windows[1] ? winText(b.windows[1]) : '']), i => r.bestYears[i].id === r.question.areaId)}`);
 
   const p4 = page(4, who, `${head(3, P.work)}${area(1, r.areas.career)}${area(2, r.areas.professional)}${area(3, r.areas.business)}`);
   const p5 = page(5, who, `${head(4, P.home)}${area(4, r.areas.wealth)}${area(5, r.areas.marriage)}${area(6, r.areas.family)}`);
@@ -74,7 +75,8 @@ export function renderPaidLifeMap(r: PaidLifeMap): string {
 
   const p7 = page(7, who, `${head(6, P.golden)}
     <div class="gold"><div class="k">★ Your golden period</div><p style="margin:0">${e(r.goldenLine)}</p></div>
-    ${table(['When', 'Age', 'Chapter', 'Favours'], r.decade.map(d => [`${e(d.dates)}${d.now ? '<br><b>Now</b>' : ''}`, e(d.ages), `<b>${e(d.headline)}</b><br>${e(d.label)}${d.golden ? ' <span class="badge">GOLDEN</span>' : ''}`, e(d.areas.join(', ') || 'Steady growth')]), i => r.decade[i].golden)}
+    ${table(['When', 'Age', 'Chapter', 'Favours'], r.decade.map(d => [`${e(d.dates)}${d.now ? '<br><b>Now</b>' : ''}`, e(d.ages), `<b>${e(d.headline)}</b><br>${e(d.label)}${d.golden ? ' <span class="badge">GOLDEN</span>' : ''}`, e(d.areas.join(', ') || 'Preparation and reflection')]), i => r.decade[i].golden)}
+    <p class="note" style="margin:-6px 0 14px">Where a row says preparation and reflection: ${e(LESS_FAVOURABLE)}</p>
     <div class="box"><div class="k">${e(r.goldenNote.title)}</div><p style="margin:0">${e(r.goldenNote.text)}</p></div>`);
 
   const p8 = page(8, who, `${head(7, P.year)}
