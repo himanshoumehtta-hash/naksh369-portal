@@ -52,7 +52,7 @@ export const NAKSHATRA: Record<string, string> = {
   Krittika: 'Krittika, the blade of fire: sharp, honest and protective of what is right.',
   Rohini: 'Rohini, the growing one: creative, magnetic and drawn to beauty and abundance.',
   Mrigashira: 'Mrigashira, the seeker: curious, gentle and always searching for the next answer.',
-  Ardra: 'Ardra, the storm: intense, inventive and able to renew yourself after hard times.',
+  Ardra: 'Ardra, the storm: intense, inventive and gifted at reinventing yourself.',
   Punarvasu: 'Punarvasu, the return of light: hopeful, generous and good at starting again.',
   Pushya: 'Pushya, the nourisher: caring, dependable and at your best when you are supporting others to grow.',
   Ashlesha: 'Ashlesha, the coiled one: perceptive, strategic and hard to fool.',
