@@ -39,6 +39,8 @@ export default function AdminPage() {
   };
 
   const renderReport = (html: string, name: string) => {
+    // New Life Map Readings are complete documents with their own design and Download PDF button.
+    if (/^<!DOCTYPE/i.test(html.trim())) { const w = window.open('', '_blank'); if (w) { w.document.write(html); w.document.close(); } return; }
     const fullHtml = `<!DOCTYPE html>
 <html>
 <head>
@@ -111,7 +113,7 @@ export default function AdminPage() {
 
   const generate = async (id: string) => {
     setGenerating(id);
-    setActionMsg('⏳ Generating blueprint with Claude AI... please wait 30–60 seconds.');
+    setActionMsg('⏳ Generating the Life Map Reading... please wait a few seconds.');
     try {
       const res = await fetch('/api/readings/generate', {
         method: 'POST',

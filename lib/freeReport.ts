@@ -64,39 +64,9 @@ export function buildLifeMap(bp: any, ctx: { name: string; dob: string; time: st
     cautions.push('Your rising sign is close to changing at your birth time, so it is worth checking the time on your birth record.');
   }
 
-  // Houses a planet stands for. With a birth time: KP significations from the engine.
-  // Without one: lordship and placement counted from the Moon sign.
-  const moonIdx = moon ? signIndex(moon.sign) : 0;
-  const fromMoon = (h: number) => (moonIdx + h - 1) % 12;
-  const planetHouses = (pl: string): number[] => {
-    if (timeKnown) return (bp.planets || []).find((p: any) => p.name === pl)?.signifies || [];
-    const out = new Set<number>();
-    for (let h = 1; h <= 12; h++) if (SIGN_LORDS[fromMoon(h)] === pl) out.add(h);
-    const p = (bp.planets || []).find((x: any) => x.name === pl);
-    if (p) out.add(((signIndex(p.sign) - moonIdx + 12) % 12) + 1);
-    return [...out];
-  };
-  const hits = (pl: string, houses: number[]) => planetHouses(pl).filter(h => houses.includes(h)).length;
-  const strengthOf = (cusp: number) => (timeKnown ? bp.cusps?.[cusp - 1]?.subLord : SIGN_LORDS[fromMoon(cusp)]);
-
-  // Sub-periods from now, up to twelve years ahead, with their own shorter periods.
-  const horizon = new Date(now.getTime() + 12 * 365.25 * 864e5).toISOString();
-  type Sub = { md: string; lord: string; from: string; to: string; now: boolean; parts: { lord: string; from: string; to: string; start: string; end: string }[] };
-  const subs: Sub[] = [];
-  for (const maha of bp.dasha?.list || []) for (const sub of maha.periods || []) {
-    const start = iso(sub.start), end = iso(sub.end);
-    if (end < nowIso || start > horizon) continue;
-    subs.push({ md: maha.lord, lord: sub.lord, from: sub.from, to: sub.to, now: start <= nowIso, parts: (sub.periods || []).map((p: any) => ({ lord: p.lord, from: p.from, to: p.to, start: iso(p.start), end: iso(p.end) })) });
-  }
-  const need = timeKnown ? 2 : 1;
-  const label = (s: { md: string; lord: string }) => (md && s.md !== md.lord ? (s.lord === s.md ? `start of your ${s.md} chapter` : `${s.lord} period of your ${s.md} chapter`) : `${s.lord} period`);
-
-  // Golden period: the sub-period linking most strongly to growth, recognition and goals.
-  let best: Sub | null = null, bestScore = 0;
-  for (const s of subs) { const sc = hits(s.lord, GOLDEN.houses) * 2 + hits(s.md, GOLDEN.houses); if (sc > bestScore) { best = s; bestScore = sc; } }
-  if (bestScore < 2) best = null;
-  const goldenFrom = best ? (best.now ? nowIso.slice(0, 10) : best.from) : '';
-  const goldenLine = best ? `${GOLDEN.line(label(best), fmtDay(goldenFrom), fmtDay(best.to), ageAt(ctx.dob, goldenFrom), ageAt(ctx.dob, best.to))} ${GOLDEN.act}` : GOLDEN.none;
+  const T = analyseChart(bp, { dob: ctx.dob, timeKnown, now });
+  const { hits, strengthOf, subs, need, label, best, goldenFrom, goldenLine } = T;
+  type Sub = ChartSub;
 
   // Dated chapters: the next shorter periods of the one running now, then the sub-periods after it.
   const chapters: Chapter[] = [];
@@ -157,4 +127,50 @@ export function buildLifeMap(bp: any, ctx: { name: string; dob: string; time: st
     next: NEXT_MOMENT, quote: QUOTE, about: ABOUT,
     cta: CTA, disclaimer: DISCLAIMER,
   };
+}
+
+export interface ChartSub { md: string; lord: string; from: string; to: string; now: boolean; parts: { lord: string; from: string; to: string; start: string; end: string }[] }
+
+/** Shared reading of the engine output: which houses each planet stands for, the sub-periods ahead and the golden period. */
+export function analyseChart(bp: any, ctx: { dob: string; timeKnown: boolean; now: Date; years?: number }) {
+  const { timeKnown, now } = ctx;
+  const nowIso = now.toISOString();
+  const iso = (v: any) => (typeof v === 'string' ? v : new Date(v).toISOString());
+  const moon = bp.luminaries?.moon;
+  const md = bp.dasha?.running?.mahadasha;
+  // Houses a planet stands for. With a birth time: KP significations from the engine.
+  // Without one: lordship and placement counted from the Moon sign.
+  const moonIdx = moon ? signIndex(moon.sign) : 0;
+  const fromMoon = (h: number) => (moonIdx + h - 1) % 12;
+  const planetHouses = (pl: string): number[] => {
+    if (timeKnown) return (bp.planets || []).find((p: any) => p.name === pl)?.signifies || [];
+    const out = new Set<number>();
+    for (let h = 1; h <= 12; h++) if (SIGN_LORDS[fromMoon(h)] === pl) out.add(h);
+    const p = (bp.planets || []).find((x: any) => x.name === pl);
+    if (p) out.add(((signIndex(p.sign) - moonIdx + 12) % 12) + 1);
+    return [...out];
+  };
+  const hits = (pl: string, houses: number[]) => planetHouses(pl).filter(h => houses.includes(h)).length;
+  const strengthOf = (cusp: number) => (timeKnown ? bp.cusps?.[cusp - 1]?.subLord : SIGN_LORDS[fromMoon(cusp)]);
+
+  // Sub-periods from now, up to twelve years ahead, with their own shorter periods.
+  const horizon = new Date(now.getTime() + (ctx.years || 12) * 365.25 * 864e5).toISOString();
+  const subs: ChartSub[] = [];
+  for (const maha of bp.dasha?.list || []) for (const sub of maha.periods || []) {
+    const start = iso(sub.start), end = iso(sub.end);
+    if (end < nowIso || start > horizon) continue;
+    subs.push({ md: maha.lord, lord: sub.lord, from: sub.from, to: sub.to, now: start <= nowIso, parts: (sub.periods || []).map((p: any) => ({ lord: p.lord, from: p.from, to: p.to, start: iso(p.start), end: iso(p.end) })) });
+  }
+  const need = timeKnown ? 2 : 1;
+  const label = (s: { md: string; lord: string }) => (md && s.md !== md.lord ? (s.lord === s.md ? `start of your ${s.md} chapter` : `${s.lord} period of your ${s.md} chapter`) : `${s.lord} period`);
+
+  // Golden period: the sub-period linking most strongly to growth, recognition and goals.
+  let best: ChartSub | null = null, bestScore = 0;
+  for (const s of subs) { const sc = hits(s.lord, GOLDEN.houses) * 2 + hits(s.md, GOLDEN.houses); if (sc > bestScore) { best = s; bestScore = sc; } }
+  if (bestScore < 2) best = null;
+  const goldenFrom = best ? (best.now ? nowIso.slice(0, 10) : best.from) : '';
+  const goldenLine = best ? `${GOLDEN.line(label(best), fmtDay(goldenFrom), fmtDay(best.to), ageAt(ctx.dob, goldenFrom), ageAt(ctx.dob, best.to))} ${GOLDEN.act}` : GOLDEN.none;
+
+  const cur = subs.find(s => s.now) || null;
+  return { moonIdx, planetHouses, hits, strengthOf, subs, need, label, best, goldenFrom, goldenLine, cur, nowIso };
 }

@@ -248,3 +248,65 @@ export const NEXT_MOMENT = [
 export const QUOTE = '“Your moment is not something to wait for. It is yours to create.”';
 
 export const ABOUT = 'About your Life Map: prepared from your birth details with traditional Vedic astrology by NAKSH369’s own chart engine. It offers positive prompts for reflection, not a forecast, and it is not medical, legal or financial advice. No outcome is guaranteed. Your decisions remain yours.';
+
+// ── Paid Life Map Reading (9 pages, ₹1,499). DRAFT for Himanshou's review, 24 Dec 2026. ──
+
+export const PAID_PAGES = {
+  personal: { kicker: 'Your personal message', title: 'The strength within you', sub: 'Who you are at your best, and the chapter of life you are in now.' },
+  question: { kicker: 'Your question and your best years', title: 'Where your chart points', sub: 'Your question, the part of life it touches, and the strongest windows for every area of your life.' },
+  work: { kicker: 'Career, profession and business', title: 'Lead with your strengths', sub: 'How you grow at work, and the times that favour each step.' },
+  home: { kicker: 'Wealth, marriage and family', title: 'Build what lasts', sub: 'Security, partnership and the people who matter most.' },
+  joy: { kicker: 'Happiness, health and learning', title: 'Make joy part of success', sub: 'Peace of mind, energy and a life of learning.' },
+  golden: { kicker: 'Golden period and the decade ahead', title: 'Your golden opportunities', sub: 'Every chapter of the next ten years, with your age at each step. Use the dates as planning themes, not predictions.' },
+  year: { kicker: 'Your next twelve months', title: 'Your year, season by season', sub: 'The shorter periods running through the coming year, and your Activation Stack for this season.' },
+  numbers: { kicker: 'Your numbers and next steps', title: 'Make it meaningful', sub: 'Your numerology for the years ahead, and how to keep the momentum going.' },
+};
+
+// Which life area a client's question touches, by keywords in the question.
+export const QUESTION_KEYS: [string, string[]][] = [
+  ['marriage', ['marriage', 'marry', 'married', 'partner', 'spouse', 'wife', 'husband', 'relationship', 'love', 'wedding', 'shaadi', 'shadi', 'vivah']],
+  ['business', ['business', 'startup', 'start-up', 'venture', 'company', 'client', 'shop', 'restaurant', 'partnership', 'founder']],
+  ['career', ['career', 'job', 'work', 'promotion', 'role', 'boss', 'office', 'interview', 'offer', 'naukri', 'switch', 'resign']],
+  ['wealth', ['money', 'wealth', 'finance', 'financial', 'savings', 'property', 'house', 'home loan', 'income', 'salary', 'debt', 'investment']],
+  ['education', ['study', 'studies', 'exam', 'education', 'course', 'degree', 'college', 'university', 'mba', 'school', 'learning']],
+  ['family', ['family', 'child', 'children', 'son', 'daughter', 'parents', 'mother', 'father', 'baby', 'kids']],
+  ['health', ['health', 'energy', 'fitness', 'stress', 'sleep', 'wellbeing', 'well-being']],
+  ['happiness', ['happy', 'happiness', 'peace', 'purpose', 'meaning', 'joy', 'calm']],
+];
+
+export const QUESTION_TEXT = {
+  none: 'You did not send a question with your order, so this page looks at the strongest windows across your whole life. If a question comes up, my AED 199 astrologer session can take it further.',
+  intro: (area: string) => `Your question touches on ${area.toLowerCase()}. Here is what your chart shows for it.`,
+  general: 'Your question touches several parts of life at once. The table below shows the strongest windows for each of them.',
+};
+
+// Activation Stack: simple, positive practices for the period running now (no remedies, no purchases).
+export const ACTIVATION: Record<string, { daily: string; weekly: string; season: string }> = {
+  Sun: { daily: 'Start the day with ten minutes of planning in morning light.', weekly: 'Take on one task where your name and judgement are visible.', season: 'Lead one project from start to finish and share the result.' },
+  Moon: { daily: 'Keep a regular bedtime and a short evening reflection.', weekly: 'Call or meet one person who makes you feel at home.', season: 'Create one family or home ritual you can keep.' },
+  Mars: { daily: 'Move your body for twenty minutes.', weekly: 'Set one deadline and meet it.', season: 'Start the bold project you have been putting off, in small steps.' },
+  Mercury: { daily: 'Read or learn for fifteen minutes.', weekly: 'Write one clear note, post or proposal about what you know.', season: 'Learn one new skill and use it in your work.' },
+  Jupiter: { daily: 'Note one thing you are grateful for and one thing you learned.', weekly: 'Spend an hour with a mentor, a teacher or a good book.', season: 'Teach or guide someone through what you know.' },
+  Venus: { daily: 'Give a few minutes to something beautiful or creative.', weekly: 'Plan quality time with your partner or closest friend.', season: 'Improve one space you live or work in.' },
+  Saturn: { daily: 'Do the one important task before anything else.', weekly: 'Review your commitments and keep only the ones you can honour.', season: 'Build one system or habit that will still serve you in five years.' },
+  Rahu: { daily: 'Spend fifteen minutes exploring a new idea or tool.', weekly: 'Reach out to one new contact, market or community.', season: 'Test one new direction with a small, clear experiment.' },
+  Ketu: { daily: 'Sit quietly for ten minutes.', weekly: 'Finish or let go of one open item.', season: 'Simplify your commitments and go deep on what matters most.' },
+};
+
+export const PERSONAL_YEAR: Record<number, string> = {
+  1: 'a year of new beginnings and fresh starts',
+  2: 'a year of patience, partnership and cooperation',
+  3: 'a year of expression, creativity and connection',
+  4: 'a year of building foundations and steady work',
+  5: 'a year of change, travel and new experiences',
+  6: 'a year of home, family and responsibility',
+  7: 'a year of reflection, study and inner growth',
+  8: 'a year of ambition, achievement and recognition',
+  9: 'a year of completion, generosity and making room for what comes next',
+};
+
+export const PAID_CTA = {
+  title: 'Keep the momentum going',
+  session: 'If you would like to talk your Life Map through, a 30-minute session with a NAKSH369 astrologer is AED 199.',
+  growth: 'If you lead a business or carry a big decision, the Growth Blueprint is my 90-day programme with 12 weekly one-to-one sessions. It starts with a free 20-minute fit call.',
+};
