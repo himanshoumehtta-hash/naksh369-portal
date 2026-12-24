@@ -16,6 +16,7 @@ const sections: Section[] = [
       'Birth details: date, time and place of birth, and the name you give.',
       'Contact details: mobile or WhatsApp number, and your email address if you create an account.',
       'Your questions and the messages you send us, and any palm or other photos you choose to send for a reading.',
+      'If you choose to save your MOMENT Discovery results: your goal and answers, your six scores, your name, country, preferred language, the contact channel you choose, and any Instagram or Facebook link you add.',
       'Payment details: the amount, date and payment reference, or a screenshot you send. We do not receive or store full card or bank details on this website.',
       'Basic technical data, such as your browser type, and settings saved in your own browser (your currency, language and sign-in).',
     ] },
@@ -24,6 +25,7 @@ const sections: Section[] = [
     { list: [
       'to prepare and deliver your reading or consultation;',
       'to contact you about your order on WhatsApp, email or phone;',
+      'to send the free insights, app launch news or fit-call contact you ticked when saving your Discovery results, and only on the channel you chose;',
       'to take payments, give refunds and keep accounting records the law requires;',
       'to keep the website secure and working.',
     ] },
