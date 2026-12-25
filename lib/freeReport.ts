@@ -6,6 +6,7 @@ import {
   MESSAGE, THEME, CARDS, CHAPTER_HEADLINE, PAGES, AREA_EXTRA, LEARNING_JOURNEY, GOLDEN_NOTE, INTENTION, NEXT_MOMENT, QUOTE, ABOUT,
 } from './reportText';
 import { birthNumber, destinyNumber, SIGNS, SIGN_LORDS } from './jyotish';
+import { buildYearMap, type YearMap } from './yearMap';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -32,6 +33,8 @@ export interface LifeMap {
   next: typeof NEXT_MOMENT;
   quote: string; about: string;
   cta: typeof CTA; disclaimer: string[];
+  /** Free 2027 Personal Year Map (lead magnet), from the same engine blueprint. */
+  year2027?: YearMap;
 }
 
 export const fmtDay = (iso: string) => { const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
@@ -126,6 +129,7 @@ export function buildLifeMap(bp: any, ctx: { name: string; dob: string; time: st
     chapters, goldenLine, goldenNote: GOLDEN_NOTE,
     next: NEXT_MOMENT, quote: QUOTE, about: ABOUT,
     cta: CTA, disclaimer: DISCLAIMER,
+    year2027: buildYearMap(bp, { dob: ctx.dob, timeKnown }),
   };
 }
 
