@@ -172,7 +172,7 @@ export default function ReadingPage() {
                 {loading ? 'Submitting...' : 'Submit for Reading →'}
               </button>
               <p style={{ textAlign: 'center', fontFamily: 'var(--f-display)', fontStyle: 'italic', fontSize: '12px', color: 'var(--warm-muted)', marginTop: '12px', lineHeight: 1.5 }}>
-                For spiritual guidance purposes only · Delivered within 24–48 hours
+                For spiritual guidance purposes only · Delivered within 24 hours
               </p>
             </form>
           </div>

@@ -25,7 +25,7 @@ const sections: Section[] = [
     { list: [
       'to prepare and deliver your reading or consultation;',
       'to contact you about your order on WhatsApp, email or phone;',
-      'to send your MOMENT Discovery result to your email and WhatsApp, and to send only the free insights, app launch news or fit-call contact that you ticked;',
+      'to keep your free Life Map contact details (name, email and WhatsApp, never your birth details) and follow up about your report; to send your MOMENT Discovery result to your email and WhatsApp, and to send only the free insights, app launch news or fit-call contact that you ticked;',
       'to take payments, give refunds and keep accounting records the law requires;',
       'to keep the website secure and working.',
     ] },

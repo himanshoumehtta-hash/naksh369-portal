@@ -56,7 +56,7 @@ function PaymentContent() {
               Thank you, <span className="text-gold-400">{name}</span>. Your payment has been notified to NAKSH369.
             </p>
             <p className="text-gray-400 text-sm mt-3">
-              Your Life Map Reading will be delivered to your email within <span className="text-gold-400">24–48 hours</span>.
+              Your Life Map Reading, a 9-page personal report, will reach you on WhatsApp within <span className="text-gold-400">24 hours</span>.
             </p>
           </div>
           <Link href="/dashboard" className="btn-gold inline-block">View Dashboard →</Link>
@@ -103,7 +103,7 @@ function PaymentContent() {
         </>)}
 
         <p className="text-center text-gray-600 text-xs mt-4">
-          Life Map Reading delivered within 24–48 hours after payment verification
+          Life Map Reading delivered on WhatsApp within 24 hours of your payment being confirmed
         </p>
 
         <div className="section-divider" />

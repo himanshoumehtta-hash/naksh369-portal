@@ -52,7 +52,7 @@ export default function DashboardPage() {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--cream)', border: '1px solid var(--line)', padding: '20px 24px', marginBottom: '32px', flexWrap: 'wrap', gap: '16px' }}>
             <div>
               <div style={{ fontFamily: 'var(--f-caps)', fontSize: '11px', fontWeight: 600, color: 'var(--teal-deep)', letterSpacing: '1px', marginBottom: '4px' }}>Request a New Reading</div>
-              <div style={{ fontFamily: 'var(--f-sans)', fontSize: '12px', color: 'var(--warm-muted)' }}>Life Map Reading · Personalised · Delivered within 48 hours</div>
+              <div style={{ fontFamily: 'var(--f-sans)', fontSize: '12px', color: 'var(--warm-muted)' }}>Life Map Reading · 9 pages · Delivered within 24 hours</div>
             </div>
             <Link href="/reading" className="btn-naksh btn-saffron" style={{ flexShrink: 0 }}>New Reading →</Link>
           </div>
