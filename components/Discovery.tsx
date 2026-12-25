@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { FIT_CALL_BOOKING_URL } from '@/lib/booking';
 
 // MOMENT Discovery: a free five-minute guided questionnaire, scored in the browser.
 // Goal questions (his wording, 24 Dec 2026) come first. Form v2 (24 Dec): before the result shows, the visitor gives name, country,
@@ -343,7 +344,12 @@ export default function Discovery() {
           ) : (
             <section style={box}>
               <h2 style={h2}>Your next step</h2>
-              <p style={{ lineHeight: 1.6, margin: '0 0 8px' }}><strong>Ready to act in the next 90 days?</strong> Apply for a free 20-minute fit call. Himanshou checks honestly whether the Growth Blueprint fits: AED 7,500 for 90 days and 12 weekly one-to-one sessions, with AI automation planned in. <Link href="/apply" style={{ color: 'var(--gold-deep)' }}>Apply for a fit call</Link>.</p>
+              {FIT_CALL_BOOKING_URL ? (<>
+                <p style={{ lineHeight: 1.6, margin: '0 0 8px' }}><strong>Ready to act in the next 90 days?</strong> Book a free 20-minute fit call. Himanshou checks honestly whether the Growth Blueprint fits: AED 7,500 for 90 days and 12 weekly one-to-one sessions, with AI automation planned in.</p>
+                <p style={{ margin: '0 0 10px' }}><a href={FIT_CALL_BOOKING_URL} target="_blank" rel="noopener noreferrer" style={{ ...btn(true), display: 'inline-block', textDecoration: 'none', padding: '12px 22px' }}>Choose a time in Himanshou's calendar</a></p>
+              </>) : (
+                <p style={{ lineHeight: 1.6, margin: '0 0 8px' }}><strong>Ready to act in the next 90 days?</strong> Apply for a free 20-minute fit call. Himanshou checks honestly whether the Growth Blueprint fits: AED 7,500 for 90 days and 12 weekly one-to-one sessions, with AI automation planned in. <Link href="/apply" style={{ color: 'var(--gold-deep)' }}>Apply for a fit call</Link>.</p>
+              )}
               <p style={{ lineHeight: 1.6, margin: 0 }}><strong>Not ready yet?</strong> Keep the three actions above, and take the Discovery again in a week to see what moved.</p>
             </section>
           )}

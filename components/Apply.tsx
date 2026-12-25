@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { FIT_CALL_BOOKING_URL } from '@/lib/booking';
 
 // Fit-call application. Sends the answers to the NAKSH369 funnel (Supabase edge function), which scores and
 // routes them in a private database. Test mode: answers are saved, follow-up emails are not sent yet.
@@ -154,8 +155,16 @@ export default function Apply() {
         <section style={{ ...box, marginTop: '24px' }}>
           {res.route === 'fit_call' && (<>
             <h1 style={h2}>You're a good fit for a call</h1>
-            <p style={{ lineHeight: 1.6 }}>Thank you. Based on your answers, a free 20-minute fit call is the right next step. Please message us on WhatsApp to choose a time, and Himanshou will confirm it.</p>
-            <p><a href={waCall} style={{ ...pill(true), display: 'inline-block', textDecoration: 'none', padding: '12px 22px' }}>Choose my time on WhatsApp</a></p>
+            {FIT_CALL_BOOKING_URL ? (<>
+              <p style={{ lineHeight: 1.6 }}>Thank you. Based on your answers, a free 20-minute fit call is the right next step. Pick a time that suits you in Himanshou's calendar, and you'll get a confirmation by email.</p>
+              <p style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <a href={FIT_CALL_BOOKING_URL} target="_blank" rel="noopener noreferrer" style={{ ...pill(true), display: 'inline-block', textDecoration: 'none', padding: '12px 22px' }}>Choose my time</a>
+                <a href={waCall} style={{ ...pill(false), display: 'inline-block', textDecoration: 'none', padding: '12px 22px' }}>Or ask on WhatsApp</a>
+              </p>
+            </>) : (<>
+              <p style={{ lineHeight: 1.6 }}>Thank you. Based on your answers, a free 20-minute fit call is the right next step. Please message us on WhatsApp to choose a time, and Himanshou will confirm it.</p>
+              <p><a href={waCall} style={{ ...pill(true), display: 'inline-block', textDecoration: 'none', padding: '12px 22px' }}>Choose my time on WhatsApp</a></p>
+            </>)}
           </>)}
           {res.route === 'masterclass' && (<>
             <h1 style={h2}>Thank you for applying</h1>
