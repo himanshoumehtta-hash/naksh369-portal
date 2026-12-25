@@ -18,6 +18,8 @@ const PAY: Record<Cur, 'aani' | 'upi' | 'none'> = { AED: 'aani', INR: 'none', US
 // Optional: the n8n lead-intake webhook. When set, consented leads are saved to the private leads sheet.
 const LEAD_WEBHOOK = process.env.NEXT_PUBLIC_LEAD_WEBHOOK || '';
 const PLACES = process.env.NEXT_PUBLIC_PLACES_BASE || '/places/';
+// 25 Dec 2026: name, email, WhatsApp and consent are saved in NAKSH369's own Supabase before the report shows (birth details are not stored).
+const LEAD_SAVE = 'https://kmngwicqfohaczxmpeyk.supabase.co/functions/v1/free-chart-lead';
 const CUR_COUNTRY: Record<Cur, string> = { AED: 'UAE', INR: 'India', SGD: 'Singapore', GBP: 'UK', AUD: 'Australia', USD: 'USA', EUR: 'Other' };
 
 const TIERS = [
@@ -110,6 +112,9 @@ export default function FreeChartPage() {
   const [place, setPlace] = useState<Place | null>(null);
   const [options, setOptions] = useState<Place[]>([]);
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [hp, setHp] = useState('');
+  const [saving, setSaving] = useState(false);
   const [consent, setConsent] = useState(false);
   const [consentAt, setConsentAt] = useState('');
   const [err, setErr] = useState('');
@@ -162,18 +167,40 @@ export default function FreeChartPage() {
     }).catch(() => {});
   }
 
-  function calculate(e: React.FormEvent) {
+  async function calculate(e: React.FormEvent) {
     e.preventDefault();
+    if (saving) return;
     setErr('');
+    if (!name.trim()) return setErr('Please enter your name, so your report can be kept for you.');
     if (!dob) return setErr('Please enter your date of birth.');
     if (!noTime && !tob) return setErr('Please enter your time of birth, or tick “I don’t know my exact birth time”.');
     if (!place) return setErr('Please choose your place of birth from the list. If your town isn’t there, choose the nearest city.');
     const digits = phone.replace(/[^0-9]/g, '');
     if (!phone.trim().startsWith('+') || digits.length < 8 || digits.length > 15) return setErr('Please enter your mobile number with the country code, for example +971 50 123 4567.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setErr('Please enter a valid email address, so a copy of your report can reach you.');
     if (!consent) return setErr('Please tick the box to accept the Legal Disclaimer, Terms and Conditions and Privacy Policy.');
     const [y, m, d] = dob.split('-').map(Number);
     const [hh, mm] = noTime ? [12, 0] : tob.split(':').map(Number);
     if (y < 1900 || y > new Date().getFullYear()) return setErr('Please check the year of birth.');
+    // Save the lead first. The report opens only once the server confirms a saved record.
+    setSaving(true);
+    try {
+      const utm: Record<string, string> = {};
+      const sp = new URLSearchParams(window.location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(k => { const v = sp.get(k); if (v) utm[k] = v.slice(0, 100); });
+      const r = await fetch(LEAD_SAVE, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), whatsapp: phone.trim(), country: CUR_COUNTRY[cur], language: lang.split(' ')[0],
+          consent: true, consent_version: CONSENT_VERSION, consent_at: consentAt, utm, referrer: (document.referrer || '').slice(0, 300), company: hp }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (j?.error === 'rate_limited') { setSaving(false); return setErr('This email or number has already been used several times today. Please try again tomorrow, or message us on WhatsApp.'); }
+      if (!r.ok || !j?.ok || typeof j.id !== 'string') throw new Error('save');
+    } catch {
+      setSaving(false);
+      return setErr('We could not prepare your report just now. Please try again in a minute, or message us on WhatsApp.');
+    }
+    setSaving(false);
     try {
       const pick = noTime ? undefined : clockInfo?.choices.find(c => c.id === clockId);
       const utc = pick && pick.offsetMin !== null ? fixedOffsetToUtc(y, m, d, hh, mm, pick.offsetMin) : localToUtc(y, m, d, hh, mm, place.tz);
@@ -238,7 +265,7 @@ export default function FreeChartPage() {
         {/* ── Step 1: details ── */}
         <form onSubmit={calculate} style={card} noValidate>
           <h2 style={h2}>1 · Your birth details</h2>
-          <label style={label} htmlFor="fc_name">Name (optional)</label>
+          <label style={label} htmlFor="fc_name">Your name</label>
           <input id="fc_name" style={{ ...input, marginBottom: '14px' }} value={name} onChange={e => setName(e.target.value)} autoComplete="name" placeholder="Your name" />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: '14px', marginBottom: '8px' }}>
             <div>
@@ -278,16 +305,17 @@ export default function FreeChartPage() {
             </div>
           )}
           <label style={label} htmlFor="fc_phone">Mobile number (WhatsApp)</label>
-          <input id="fc_phone" type="tel" style={{ ...input, marginBottom: '16px' }} value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" placeholder="+971 50 123 4567" />
+          <input id="fc_phone" type="tel" style={{ ...input, marginBottom: '14px' }} value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" placeholder="+971 50 123 4567" />
+          <label style={label} htmlFor="fc_email">Email</label>
+          <input id="fc_email" type="email" style={{ ...input, marginBottom: '16px' }} value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com" />
+          <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={e => setHp(e.target.value)} style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px' }} />
 
           <ConsentCheck id="fc_consent" checked={consent} onChange={v => { setConsent(v); setConsentAt(v ? nowUtc() : ''); }} />
           <p style={{ ...small, marginBottom: '18px' }}>
-            <strong>How your details are used.</strong> Your birth details are sent to NAKSH369’s own chart engine to prepare your free report, and are not stored. {LEAD_WEBHOOK
-              ? 'When you tick the box above and press the button, your name, birth details and mobile number are saved in NAKSH369’s private client records.'
-              : 'NAKSH369 receives your details only if you send a booking on WhatsApp.'} They are used only to prepare your reading and contact you about it, and are never sold or shared. To have them deleted, message us on WhatsApp at +91 83559 04017. See also our <Link href="/privacy" style={{ color: 'var(--gold-deep)' }}>Privacy Policy</Link>.
+            <strong>How your details are used.</strong> Your birth details are sent to NAKSH369’s own chart engine to prepare your free report, and are not stored. When you press the button, your name, email and WhatsApp number are saved in NAKSH369’s private records, so we can keep your report for you and follow up about it. They are never sold or shared. To have them deleted, message us on WhatsApp at +91 83559 04017. See also our <Link href="/privacy" style={{ color: 'var(--gold-deep)' }}>Privacy Policy</Link>.
           </p>
           {err && <p role="alert" style={{ fontSize: '13px', color: 'var(--saff-deep)', marginBottom: '12px' }}>{err}</p>}
-          <button type="submit" disabled={!consent} style={{ ...btn, opacity: consent ? 1 : 0.45, cursor: consent ? 'pointer' : 'not-allowed' }}>Show my free Life Map →</button>
+          <button type="submit" disabled={!consent || saving} style={{ ...btn, opacity: consent && !saving ? 1 : 0.45, cursor: consent && !saving ? 'pointer' : 'not-allowed' }}>{saving ? 'Preparing your Life Map…' : 'Show my free Life Map →'}</button>
         </form>
 
         {/* ── Step 2: result ── */}
