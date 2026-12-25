@@ -7,6 +7,7 @@ import ConsentCheck from '@/components/ConsentCheck';
 import LegalLinks from '@/components/LegalLinks';
 import { localClockInfo, fixedOffsetToUtc } from '@/lib/localTime';
 import MomentReport from '@/components/MomentReport';
+import YearMap from '@/components/YearMap';
 import type { LifeMap as Report } from '@/lib/freeReport';
 import { computeChart, localToUtc, SIGNS, SIGNS_HI, SIGN_LORDS, birthNumber, destinyNumber, type Chart } from '@/lib/jyotish';
 
@@ -260,7 +261,7 @@ export default function FreeChartPage() {
       <div style={{ maxWidth: '760px', margin: '0 auto' }}>
         <Link href="/" style={{ fontFamily: 'var(--f-caps)', fontSize: '11px', letterSpacing: '2px', color: 'var(--gold-deep)', textDecoration: 'none' }}>NAKSH369 · Know Your Moment®</Link>
         <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(30px,5vw,48px)', lineHeight: 1.1, color: 'var(--teal-deep)', margin: '14px 0 10px' }}>Your free Golden Life Map.</h1>
-        <p style={{ fontSize: '16px', lineHeight: 1.65, color: 'var(--warm-dark)', marginBottom: '24px' }}>Enter your birth details for a free, personal Golden Life Map from NAKSH369’s own chart engine: your strengths and best times for career, business, wealth, marriage, family, education, happiness and well-being, and your golden period. It takes a few seconds, costs nothing, and you can save it as a PDF. When you want the full picture, you can book a reading below.</p>
+        <p style={{ fontSize: '16px', lineHeight: 1.65, color: 'var(--warm-dark)', marginBottom: '24px' }}>Enter your birth details for a free, personal Golden Life Map from NAKSH369’s own chart engine: your strengths and best times for career, business, wealth, marriage, family, education, happiness and well-being, and your golden period, plus your free 2027 Personal Year Map. It takes a few seconds, costs nothing, and you can save it as a PDF. When you want the full picture, you can book a reading below.</p>
 
         {/* ── Step 1: details ── */}
         <form onSubmit={calculate} style={card} noValidate>
@@ -323,6 +324,7 @@ export default function FreeChartPage() {
           <div ref={resultRef}>
             {reportState === 'loading' && <section style={card}><p style={{ ...small, margin: 0 }}>Preparing your Golden Life Map from NAKSH369’s chart engine…</p></section>}
             {report && <MomentReport report={report} priceLifeMap={PRICES[cur].bp} bookHref="#book" />}
+            {report?.year2027 && <YearMap map={report.year2027} firstName={report.firstName} />}
             {!report && reportState !== 'loading' && (<>
             {reportState === 'failed' && <p style={{ ...small, color: 'var(--saff-deep)' }}>Your Golden Life Map couldn’t be prepared just now, so here is your basic chart. Please try again in a minute.</p>}
             <section style={card}>
