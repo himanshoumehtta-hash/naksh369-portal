@@ -1,3 +1,4 @@
+import { escapeHtml } from './escape';
 // Email via SendGrid REST API (no SDK needed)
 // WhatsApp via Twilio REST API (no SDK needed)
 
@@ -74,7 +75,7 @@ export async function sendWelcomeEmail(
             value: `
 <div style="font-family:Georgia,serif;background:#0A0612;color:#E8E8F0;padding:40px 20px;max-width:600px;margin:0 auto;">
   <h1 style="color:#D4A820;letter-spacing:3px;font-size:24px;">NAKSH369</h1>
-  <p>Dear ${clientName},</p>
+  <p>Dear ${escapeHtml(clientName)},</p>
   <p>Welcome. Your journey inward begins here.</p>
   <p>We have received your reading request. Your Life Map Reading will be delivered within 24–48 hours.</p>
   <p>With light,<br><strong>NAKSH369</strong></p>
@@ -160,7 +161,7 @@ function buildEmailHtml(clientName: string, pdfUrl: string): string {
       <h1 style="color:#D4A820;font-size:24px;letter-spacing:4px;margin:0 0 6px;">NAKSH369</h1>
       <p style="color:#A0A0C0;font-size:13px;margin:0;">Your Life Map Reading Has Arrived</p>
     </div>
-    <p style="color:#C8C8E0;line-height:1.8;">Dear ${clientName},</p>
+    <p style="color:#C8C8E0;line-height:1.8;">Dear ${escapeHtml(clientName)},</p>
     <p style="color:#C8C8E0;line-height:1.8;">
       Your personalized Life Map Reading has been prepared with care and cosmic precision.
       Within it you will find deep insights into your life path, purpose, relationships,
