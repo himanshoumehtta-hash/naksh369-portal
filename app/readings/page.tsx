@@ -183,7 +183,7 @@ export default function ReadingsPage() {
             <span style={{width:'6px',height:'6px',borderRadius:'50%',background:'var(--saffron)',display:'inline-block'}}/>
             <span style={{fontFamily:'var(--f-sans)',fontSize:'10px',fontWeight:500,letterSpacing:'2px',textTransform:'uppercase',color:'var(--saff-deep)'}}>NAKSH369® · Life & Growth Strategy with Himanshou Mehtta</span>
           </div>
-          <p className="reveal" style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'clamp(16px,1.8vw,20px)',color:'var(--gold-deep)',margin:'0 0 18px'}}>Know your moment. Make better decisions. Build a better future.</p>
+          <p className="reveal" style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'clamp(16px,1.8vw,20px)',color:'var(--gold-deep)',margin:'0 0 18px'}}>Know Your Moment. Grow Your Business. Elevate Your Life.</p>
           <h1 className="reveal" style={{fontFamily:'var(--f-display)',fontWeight:300,fontSize:'clamp(48px,7vw,100px)',lineHeight:0.96,letterSpacing:'-0.02em',color:'var(--teal-deep)',marginBottom:'24px',maxWidth:'780px'}}>
             <span style={{fontStyle:'italic',color:'var(--saff-deep)'}}>Know</span>
             <span style={{display:'block',background:'linear-gradient(135deg,var(--gold-deep),var(--saffron))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>Your Moment.®</span>
@@ -466,7 +466,7 @@ export default function ReadingsPage() {
             <div>
               <div style={{fontFamily:'var(--f-caps)',fontSize:'24px',fontWeight:600,letterSpacing:'2px',marginBottom:'4px',color:'var(--gold-pale)'}}>NAKSH<span style={{color:'var(--gold)'}}>369</span>®</div>
               <div style={{fontFamily:'var(--f-display)',fontStyle:'italic',fontSize:'14px',color:'rgba(253,248,239,0.7)',marginBottom:'12px'}}>Know Your Moment.®</div>
-              <div style={{fontFamily:'var(--f-sans)',fontSize:'12px',lineHeight:1.65,color:'rgba(253,248,239,0.55)',maxWidth:'280px'}}>Life & Growth Strategy with Himanshou Mehtta. Know your moment. Make better decisions. Build a better future. Dubai · Worldwide.</div>
+              <div style={{fontFamily:'var(--f-sans)',fontSize:'12px',lineHeight:1.65,color:'rgba(253,248,239,0.55)',maxWidth:'280px'}}>Life & Growth Strategy with Himanshou Mehtta. Know Your Moment. Grow Your Business. Elevate Your Life. Dubai · Worldwide.</div>
               <div style={{fontFamily:'var(--f-sans)',fontSize:'11px',lineHeight:1.6,color:'rgba(253,248,239,0.55)',marginTop:'10px'}}>A brand of Mehtta Nova FZCO<br/>Premises 92937-001, IFZA Business Park, Building A1, Dubai Digital Park<br/>Dubai Silicon Oasis, Dubai, UAE<br/>Trade Licence No. 92937</div>
               <div style={{display:'flex',gap:'12px',alignItems:'center',flexWrap:'wrap',marginTop:'14px',fontFamily:'var(--f-sans)',fontSize:'10px',color:'rgba(253,248,239,0.55)',letterSpacing:'1px'}}>
                 <span>India · UPI</span><span>·</span><span>UAE · Mashreq QR</span>

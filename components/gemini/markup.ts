@@ -110,7 +110,7 @@ export const HOME_HTML = `
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-gold/30 text-xs text-goldLight">
               <span class="w-2 h-2 rounded-full bg-gold"></span>
-              <span id="heroEyebrow">Life &amp; Growth Strategist · Know your moment. Make better decisions. Build a better future. · Dubai · Singapore · Australia · London · US</span>
+              <span id="heroEyebrow">Life &amp; Growth Strategist · Know Your Moment. Grow Your Business. Elevate Your Life. · Dubai · Singapore · Australia · London · US</span>
             </div>
 
             <h1 id="heroHeadline" class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-ivory leading-[1.08] tracking-tight">
@@ -342,7 +342,7 @@ export const HOME_HTML = `
           <div class="lg:col-span-7 space-y-5">
             <div class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold">About Himanshou</div>
             <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink leading-tight">
-              Himanshou Mehtta: Life &amp; Growth Strategist. Know your moment. Make better decisions. Build a better future.
+              Himanshou Mehtta: Life &amp; Growth Strategist. Know Your Moment. Grow Your Business. Elevate Your Life.
             </h2>
             <p class="text-sm sm:text-base text-ink leading-relaxed">
               For years Himanshou sat in boardrooms helping banks and enterprises make big technology decisions. He learned that the best plan fails at the wrong time, and the right time needs a calm mind. Today he is a Life &amp; Growth Strategist: he uses Vedic astrology to read the moment, ancient stories to explain it, and his sales and AI experience to turn it into growth.

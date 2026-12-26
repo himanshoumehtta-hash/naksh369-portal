@@ -6,7 +6,7 @@ import { premiumJsonLd } from '@/components/premium/jsonld';
 
 export const metadata: Metadata = {
   title: 'NAKSH369® · Vedic timing advisory, personal readings and AI automation',
-  description: 'Himanshou Mehtta is a Life & Growth Strategist and student of Vedic astrology in Dubai. Know your moment. Make better decisions. Build a better future. He helps executives, founders and families in Dubai, Singapore, Australia, London and the US time and plan their biggest decisions, then strategises and hand-holds while they lead the change. Free 20-minute fit call.',
+  description: 'Himanshou Mehtta is a Life & Growth Strategist and student of Vedic astrology in Dubai. Know Your Moment. Grow Your Business. Elevate Your Life. He helps executives, founders and families in Dubai, Singapore, Australia, London and the US time and plan their biggest decisions, then strategises and hand-holds while they lead the change. Free 20-minute fit call.',
   alternates: { canonical: '/', languages: { en: '/', hi: '/hi', ar: '/ar', es: '/es', fr: '/fr', de: '/de' } },
   openGraph: { title: 'NAKSH369® · Know Your Moment®', description: 'Vedic timing advisory for leaders and founders, personal readings, and AI automation, from Dubai.', url: 'https://www.naksh369.com/', siteName: 'NAKSH369', type: 'website', images: ['/images/naksh-astrolabe.jpg'] },
 };
