@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { FIT_CALL_BOOKING_URL, fitCallLink } from '@/lib/booking';
 
 // MOMENT Discovery: a free five-minute guided questionnaire, scored in the browser.
 // Goal questions (his wording, 24 Dec 2026) come first. Form v2 (24 Dec): before the result shows, the visitor gives name, country,
@@ -102,6 +103,7 @@ export default function Discovery() {
   const [f, setF] = useState({ name: '', country: '', language: 'English', email: '', whatsapp: '', instagram: '', facebook: '', company: '' });
   const [channel, setChannel] = useState<'email' | 'whatsapp'>('whatsapp');
   const [opt, setOpt] = useState({ email: false, whatsapp: false, app: false, fit: false });
+  const [savedId, setSavedId] = useState('');
   const [disclaimer, setDisclaimer] = useState(false);
   const [store, setStore] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -165,6 +167,7 @@ export default function Discovery() {
       if (d.error === 'rate_limited') { setErr('This email or WhatsApp number has already taken the Discovery several times today. Please come back tomorrow, or message us on WhatsApp.'); return; }
       // The result opens only once the server confirms a saved record (it returns the record's id).
       if (!r.ok || !d.ok || typeof d.id !== 'string' || !d.id) throw new Error(d.error || 'failed');
+      setSavedId(d.id);
       setDone(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
@@ -343,7 +346,12 @@ export default function Discovery() {
           ) : (
             <section style={box}>
               <h2 style={h2}>Your next step</h2>
-              <p style={{ lineHeight: 1.6, margin: '0 0 8px' }}><strong>Ready to act in the next 90 days?</strong> Apply for a free 20-minute fit call. Himanshou checks honestly whether the Growth Blueprint fits: AED 7,500 for 90 days and 12 weekly one-to-one sessions, with AI automation planned in. <Link href="/apply" style={{ color: 'var(--gold-deep)' }}>Apply for a fit call</Link>.</p>
+              {FIT_CALL_BOOKING_URL ? (<>
+                <p style={{ lineHeight: 1.6, margin: '0 0 8px' }}><strong>Ready to act in the next 90 days?</strong> Book a free 20-minute fit call. Himanshou checks honestly whether the Growth Blueprint fits: AED 7,500 for 90 days and 12 weekly one-to-one sessions, with AI automation planned in.</p>
+                <p style={{ margin: '0 0 10px' }}><a href={fitCallLink({ name: f.name, email: f.email, ref: savedId, source: 'discovery' })} target="_blank" rel="noopener noreferrer" style={{ ...btn(true), display: 'inline-block', textDecoration: 'none', padding: '12px 22px' }}>Choose a time in Himanshou's calendar</a></p>
+              </>) : (
+                <p style={{ lineHeight: 1.6, margin: '0 0 8px' }}><strong>Ready to act in the next 90 days?</strong> Apply for a free 20-minute fit call. Himanshou checks honestly whether the Growth Blueprint fits: AED 7,500 for 90 days and 12 weekly one-to-one sessions, with AI automation planned in. <Link href="/apply" style={{ color: 'var(--gold-deep)' }}>Apply for a fit call</Link>.</p>
+              )}
               <p style={{ lineHeight: 1.6, margin: 0 }}><strong>Not ready yet?</strong> Keep the three actions above, and take the Discovery again in a week to see what moved.</p>
             </section>
           )}
