@@ -16,6 +16,7 @@ const sections: Section[] = [
       'Birth details: date, time and place of birth, and the name you give.',
       'Contact details: mobile or WhatsApp number, and your email address if you create an account.',
       'Your questions and the messages you send us, and any palm or other photos you choose to send for a reading.',
+      'If you use the chat on this website: your messages, the name and email you give before chatting, and basic technical data such as your browser and the page you were on.',
       'When you take the MOMENT Discovery: your goal and answers, your six scores, your name, country, email, WhatsApp number, preferred language and contact channel, any Instagram or Facebook link you add, your acceptance of the disclaimer, and the page or campaign that brought you to the site.',
       'Payment details: the amount, date and payment reference, or a screenshot you send. We do not receive or store full card or bank details on this website.',
       'Basic technical data, such as your browser type, and settings saved in your own browser (your currency, language and sign-in).',
@@ -36,7 +37,7 @@ const sections: Section[] = [
     { list: [
       'website hosting and security (Netlify and Cloudflare);',
       'account and database services (Supabase) and email delivery (SendGrid);',
-      'messaging (WhatsApp, run by Meta);',
+      'messaging (WhatsApp, run by Meta) and our own website chat inbox, which runs on our own server and database;',
       'astrology calculation and AI services that help us prepare some reports;',
       'our bank and payment providers.',
     ] },
@@ -56,7 +57,7 @@ const sections: Section[] = [
     'Our services are for adults. A parent or guardian may share a child’s birth details for a reading about that child. We do not knowingly collect data directly from children under 18.',
   ] },
   { h: 'Browser storage and cookies', body: [
-    'We do not use advertising cookies. Our website saves a few settings in your own browser, such as your chosen currency and language, and your sign-in if you have an account. Our security provider may set a cookie that protects the site from abuse. You can clear these at any time in your browser settings.',
+    'We do not use advertising cookies. Our website saves a few settings in your own browser, such as your chosen currency and language, and your sign-in if you have an account. Our security provider may set a cookie that protects the site from abuse. If you open the website chat, it saves a cookie so your conversation stays open when you come back. You can clear these at any time in your browser settings.',
   ] },
   { h: 'Security', body: [
     'We use encrypted connections, access controls and trusted providers to protect your data. No system is completely secure, so please tell us at once if you think your data has been misused.',

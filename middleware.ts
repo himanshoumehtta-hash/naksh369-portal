@@ -22,6 +22,9 @@ export function middleware(request: NextRequest) {
              'unknown';
 
   const response = NextResponse.next();
+  // Website chat (self-hosted Chatwoot). Empty until NEXT_PUBLIC_CHATWOOT_BASE_URL is set.
+  const chat = (process.env.NEXT_PUBLIC_CHATWOOT_BASE_URL || '').replace(/\/$/, '');
+  const chatWs = chat ? chat.replace(/^https:/, 'wss:') : '';
 
   // ── Security Headers (all routes) ────────────────────────────────────────
   response.headers.set('X-Content-Type-Options', 'nosniff');
@@ -35,11 +38,12 @@ export function middleware(request: NextRequest) {
   // problems in the browser console, rename the header to 'Content-Security-Policy'.
   response.headers.set('Content-Security-Policy-Report-Only', [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://unpkg.com",
+    `script-src 'self' 'unsafe-inline' https://unpkg.com ${chat}`.trim(),
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' data: https://fonts.gstatic.com",
     "img-src 'self' data: blob: https:",
-    "connect-src 'self' https://*.supabase.co",
+    `connect-src 'self' https://*.supabase.co ${chat} ${chatWs}`.trim(),
+    `frame-src 'self' ${chat}`.trim(),
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "object-src 'none'",
