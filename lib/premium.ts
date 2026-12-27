@@ -37,6 +37,8 @@ export type Market = {
   themes: [string, string][];
   example?: { t: string; b: string };
   q: [string, string][];
+  /** Founder section (27 Dec 2026): decisions founders there bring, session hours in their time, and local questions. */
+  founder: { decisions: string[]; hours: string; faq: [string, string][] };
 };
 
 // Illustrative examples already live on naksh369.com (not testimonials or predictions).
@@ -49,40 +51,54 @@ const EX = {
 
 export const MARKETS: Market[] = [
   { slug: 'dubai', label: 'Dubai', place: 'Dubai and the UAE', cur: 'AED', tz: 'Gulf time',
-    h1: 'Vedic astrology advice on decision timing for leaders in Dubai.',
+    h1: 'Growth strategy and decision timing for founders and leaders in Dubai.',
     intro: 'For executives, founders and families in the Emirates who want to make a big decision with a clear head and a clear calendar.',
     local: 'Himanshou is based in Dubai, so sessions run on Gulf time.',
     themes: [['Launches and signings', 'Choosing dates for a launch, a partnership or a contract.'], ['Moves in the region', 'A new role in the Gulf, or a move to or from the UAE.'], ['Family decisions', 'Marriage, compatibility, parenting teenagers and big family moves for Indian and NRI families.'], ['Restaurants and cafés', 'Opening dates, names and when to add a branch, for owners in Dubai’s food scene.']],
-    q: [['online-vedic-astrologer-dubai', 'Online Vedic astrologer in Dubai'], ['vedic-astrology-career-reading-dubai', 'Career reading in Dubai'], ['change-jobs-uae-birth-chart', 'Changing jobs in the UAE'], ['move-to-dubai-astrology', 'Moving to Dubai']] },
+    q: [['founder-only-closer-dubai', 'When every big deal still depends on you'], ['online-vedic-astrologer-dubai', 'Online Vedic astrologer in Dubai'], ['vedic-astrology-career-reading-dubai', 'Career reading in Dubai'], ['change-jobs-uae-birth-chart', 'Changing jobs in the UAE'], ['move-to-dubai-astrology', 'Moving to Dubai']],
+    founder: { decisions: ['Handing big deals to a sales team without losing them', 'Expanding into Saudi Arabia or the wider Gulf', 'Hiring a first sales head', 'Using AI in sales and follow-up', 'Passing the business to the next generation'], hours: 'Sessions run on Gulf time, between 7 am and 9 pm.', faq: [['Do I need to believe in astrology?', 'No. The Growth Blueprint is a business method first. Vedic timing is an optional lens, and every decision stays yours.'], ['How do I start?', 'Book a free 20-minute fit call. If the programme fits, you get a written scope and payment details before anything is booked.']] },
+  },
   { slug: 'singapore', label: 'Singapore', place: 'Singapore', cur: 'SGD', tz: 'Singapore time',
-    h1: 'Vedic astrology advice on decision timing for leaders in Singapore.',
+    h1: 'Growth strategy and decision timing for founders and leaders in Singapore.',
     intro: 'For regional heads, founders and families in Singapore weighing a move across Asia Pacific or a bigger role.',
     local: 'Himanshou lived and worked in Singapore for eight years, serving markets across Asia Pacific.',
     themes: [['Regional roles', 'A bigger APAC mandate, or a move to another hub.'], ['Expansion', 'When to expand a business across the region, and how fast.'], ['Family and marriage', 'Kundli matching and family decisions for Indian families in Singapore.']],
     example: EX.singapore,
-    q: [['indian-astrologer-singapore-online', 'Indian astrologer in Singapore, online'], ['vedic-astrology-career-reading-singapore', 'Career reading in Singapore'], ['saturn-return-reading-singapore', 'Saturn return reading'], ['kundli-matching-singapore', 'Kundli matching in Singapore']] },
+    q: [['leave-regional-role-start-business-singapore', 'Leaving a regional role to start your own business'], ['indian-astrologer-singapore-online', 'Indian astrologer in Singapore, online'], ['vedic-astrology-career-reading-singapore', 'Career reading in Singapore'], ['saturn-return-reading-singapore', 'Saturn return reading'], ['kundli-matching-singapore', 'Kundli matching in Singapore']],
+    founder: { decisions: ['Moving from a regional role to your own venture', 'Expanding across Asia Pacific, one market at a time', 'Building a sales team that sells without you', 'Using AI in sales and follow-up'], hours: 'Sessions run between 11 am and 2 pm or after 7 pm Singapore time.', faq: [['Is the programme only for people in Dubai?', 'No. Sessions are online, on Singapore time, and fees are in Singapore dollars.'], ['How do I start?', 'Book a free 20-minute fit call. If the programme fits, you get a written scope and payment details before anything is booked.']] },
+  },
   { slug: 'australia', label: 'Australia', place: 'Sydney, Melbourne and across Australia', cur: 'AUD', tz: 'your Australian time zone',
-    h1: 'Vedic astrology advice on decision timing for leaders in Australia.',
+    h1: 'Growth strategy and decision timing for founders and leaders in Australia.',
     intro: 'For senior professionals and founders in Australia deciding whether to stay, step up or step out.',
     local: 'Sessions are offered in your Australian time zone.',
     themes: [['Corporate or consulting', 'Leaving a corporate role, or testing a practice on the side first.'], ['A new venture', 'When to launch, and what to have in place before you do.'], ['Moving countries', 'A move to Australia, or back home, and how to time it.']],
     example: EX.australia,
-    q: [['birth-chart-moving-abroad', 'Your birth chart and moving abroad'], ['sade-sati-career', 'Sade Sati and your career']] },
+    q: [['plan-expansion-india-asia-australia', 'Planning expansion into India or Asia'], ['birth-chart-moving-abroad', 'Your birth chart and moving abroad'], ['sade-sati-career', 'Sade Sati and your career']],
+    founder: { decisions: ['Expanding into India or Asia', 'Leaving a corporate role to build a practice', 'Making sales repeatable before you hire', 'Using AI in sales and follow-up'], hours: 'Sessions run in the afternoon in Sydney and Melbourne, which is the morning in Dubai.', faq: [['Can sessions fit an Australian working day?', 'Yes. Most run between 2 pm and 4 pm in Sydney and Melbourne, and fees are in Australian dollars.'], ['How do I start?', 'Book a free 20-minute fit call. If the programme fits, you get a written scope and payment details before anything is booked.']] },
+  },
   { slug: 'london', label: 'London', place: 'London and the UK', cur: 'GBP', tz: 'UK time',
-    h1: 'Vedic astrology advice on decision timing for leaders in London.',
+    h1: 'Growth strategy and decision timing for founders and leaders in the UK.',
     intro: 'For executives, founders and NRI families in the UK facing a step up, a transition or a family decision.',
     local: 'Himanshou has worked in London, and sessions are offered in UK time.',
     themes: [['The top job', 'Taking a CEO or MD role now, or negotiating a transition.'], ['Career moves', 'A move between firms, sectors or countries.'], ['NRI families', 'Marriage matching and family decisions for Indian families in the UK.']],
     example: EX.london,
-    q: [['online-vedic-astrologer-london', 'Online Vedic astrologer in London'], ['career-astrology-reading-uk', 'Career reading in the UK'], ['kundli-matching-nri-uk', 'Kundli matching for NRIs in the UK']] },
+    q: [['family-business-growth-uk', 'Growing or handing over a family business in the UK'], ['online-vedic-astrologer-london', 'Online Vedic astrologer in London'], ['career-astrology-reading-uk', 'Career reading in the UK'], ['kundli-matching-nri-uk', 'Kundli matching for NRIs in the UK']],
+    founder: { decisions: ['Handing over or growing a family business', 'Planning the year ahead before the new tax year in April', 'Building a sales team that sells without you', 'Using AI in sales and follow-up'], hours: 'Sessions run between 9 am and 5 pm UK time.', faq: [['Can sessions fit a UK working day?', 'Yes. Sessions run in UK working hours, and fees are in pounds.'], ['How do I start?', 'Book a free 20-minute fit call. If the programme fits, you get a written scope and payment details before anything is booked.']] },
+  },
   { slug: 'usa', label: 'USA', place: 'New York, the Bay Area and across the US', cur: 'USD', tz: 'your US time zone',
-    h1: 'Vedic astrology advice on decision timing for leaders in the US.',
+    h1: 'Growth strategy and decision timing for founders and leaders in the US.',
     intro: 'For VPs, founders and Indian-American families in the US who want a calm second view on a big decision.',
     local: 'Himanshou has worked in the USA, and sessions are offered in your US time zone, Eastern to Pacific.',
     themes: [['The next title', 'Taking the VP or C-level role, or staying where you have influence.'], ['Founders', 'Timing a launch, a hire or a partnership.'], ['Family decisions', 'Marriage, compatibility and big family moves.']],
     example: EX.usa,
-    q: [['birth-chart-moving-abroad', 'Your birth chart and moving abroad'], ['sade-sati-career', 'Sade Sati and your career']] },
+    q: [['founder-led-sales-new-york', 'Scaling sales beyond the founder in New York'], ['birth-chart-moving-abroad', 'Your birth chart and moving abroad'], ['sade-sati-career', 'Sade Sati and your career']],
+    founder: { decisions: ['Scaling sales beyond the founder', 'Hiring a first sales leader', 'Going from VP to founder', 'Using AI in sales and follow-up'], hours: 'Sessions run in the New York morning, between 9 am and 1 pm Eastern time.', faq: [['Can sessions fit a US working day?', 'Yes. Most run in the Eastern morning, and fees are in US dollars.'], ['How do I start?', 'Book a free 20-minute fit call. If the programme fits, you get a written scope and payment details before anything is booked.']] },
+  },
 ];
+/** Regional hreflang for the five country pages (27 Dec 2026). Each page lists all five and itself; the homepage is the default. */
+export const REGION_ALTERNATES: Record<string, string> = {
+  'en-AE': '/dubai', 'en-GB': '/london', 'en-US': '/usa', 'en-SG': '/singapore', 'en-AU': '/australia', 'x-default': '/',
+};
 export const marketBySlug = (s: string) => MARKETS.find(m => m.slug === s);
 export const EXAMPLES = [EX.usa, EX.london, EX.singapore, EX.australia].map((e, i) => ({ ...e, where: ['USA', 'UK', 'Singapore', 'Australia'][i] }));
 

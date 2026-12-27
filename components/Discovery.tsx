@@ -99,6 +99,8 @@ export default function Discovery() {
   const [done, setDone] = useState(false);
   // Details step (required before the result shows)
   const [detailsStep, setDetailsStep] = useState(false);
+  // Short first result (27 Dec): one strength, one area to explore and one action show before any contact details are asked.
+  const [preview, setPreview] = useState(false);
   const [f, setF] = useState({ name: '', country: '', language: 'English', email: '', whatsapp: '', instagram: '', facebook: '', company: '' });
   const [channel, setChannel] = useState<'email' | 'whatsapp'>('whatsapp');
   const [opt, setOpt] = useState({ email: false, whatsapp: false, app: false, fit: false });
@@ -111,7 +113,8 @@ export default function Discovery() {
   useEffect(() => { logStep('view'); }, []);
   useEffect(() => { if (track) logStep('start'); }, [track]);
   useEffect(() => { if (goalsDone) logStep('goals'); }, [goalsDone]);
-  useEffect(() => { if (detailsStep) logStep('ratings'); }, [detailsStep]);
+  // 'ratings' now means the six ratings are done and the short first result is showing.
+  useEffect(() => { if (preview) logStep('ratings'); }, [preview]);
   useEffect(() => { if (done) logStep('completed'); }, [done]);
 
   const complete = ans.every(a => a > 0);
@@ -125,10 +128,13 @@ export default function Discovery() {
   }, [track, scores.join(',')]); // eslint-disable-line react-hooks/exhaustive-deps
   const path: 'personal' | 'growth_blueprint' = track === 'business' || goal === 'business' ? 'growth_blueprint' : 'personal';
   const goalInfo = GOALS.find(g => g.v === goal);
+  const hiIdx = scores.reduce((b, s, i) => (s > scores[b] ? i : b), 0);
+  const loIdx = scores.reduce((b, s, i) => (s < scores[b] ? i : b), 0);
+  const even = scores[hiIdx] === scores[loIdx];
 
   function reset() {
     setTrack(null); setGoal(null); setOutcome(''); setBlocker(''); setGoalsDone(false);
-    setAns(Array(6).fill(0)); setDone(false); setDetailsStep(false); setErr(''); setTried(false);
+    setAns(Array(6).fill(0)); setDone(false); setPreview(false); setDetailsStep(false); setErr(''); setTried(false);
   }
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF(p => ({ ...p, [k]: e.target.value }));
   const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim());
@@ -200,8 +206,11 @@ export default function Discovery() {
     <main style={{ maxWidth: '760px', margin: '0 auto', padding: 'clamp(40px,6vw,80px) 20px', fontFamily: 'var(--f-sans)', color: 'var(--warm-mid)' }}>
       <Link href="/" style={{ fontFamily: 'var(--f-caps)', fontSize: '11px', letterSpacing: '2px', color: 'var(--gold-deep)', textDecoration: 'none' }}>NAKSH369 · Know Your Moment®</Link>
       <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(28px,4vw,44px)', lineHeight: 1.15, color: 'var(--teal-deep)', margin: '18px 0 12px' }}>The MOMENT Discovery</h1>
-      <p style={{ fontSize: '16px', lineHeight: 1.6, margin: '0 0 8px' }}>A free five-minute check on where you stand. Start with the goal that matters to you, then rate <strong>M</strong>indset, <strong>O</strong>bjectives, <strong>M</strong>arket, <strong>E</strong>xecution, <strong>N</strong>avigation and <strong>T</strong>echnology. You get a score for each, three actions for this week, and a free next step for your goal.</p>
-      <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '0 0 24px', opacity: 0.8 }}>This is a guided questionnaire, not AI. Before your result shows, we ask for your name, country, email and WhatsApp so your result can be kept and a copy can reach you. It asks no birth details, and it says nothing about personality, health or destiny.</p>
+      <p style={{ fontSize: '17px', lineHeight: 1.6, margin: '0 0 8px', color: 'var(--ink, #1c1a17)' }}>For founders and professionals with a big decision or a growth goal in front of them. Free, about 3 minutes.</p>
+      <p style={{ fontSize: '16px', lineHeight: 1.6, margin: '0 0 8px' }}>Pick the goal that matters to you, then rate <strong>M</strong>indset, <strong>O</strong>bjectives, <strong>M</strong>arket, <strong>E</strong>xecution, <strong>N</strong>avigation and <strong>T</strong>echnology. You see your strongest area, the area to explore first and one action straight away. Your full result, with all six scores and three actions, can follow by email or WhatsApp.</p>
+      <p style={{ fontSize: '14px', lineHeight: 1.6, margin: '0 0 8px' }}>Built by Himanshou Mehtta, Life &amp; Growth Strategist, who spent a decade building services businesses for global technology companies.</p>
+      <p style={{ fontSize: '14px', lineHeight: 1.6, margin: '0 0 8px' }}>Prefer to talk it through? <Link href="/apply" style={{ color: 'var(--gold-deep)' }}>Book a free 20-minute fit call</Link>.</p>
+      <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '0 0 24px', opacity: 0.8 }}>This is a guided questionnaire, not AI. It asks no birth details, and it says nothing about personality, health or destiny.</p>
 
       {!track && (
         <section style={box}>
@@ -238,7 +247,7 @@ export default function Discovery() {
         </>
       )}
 
-      {track && goalsDone && !detailsStep && !done && (
+      {track && goalsDone && !preview && !detailsStep && !done && (
         <>
           {ITEMS.map((it, i) => (
             <section key={i} style={box}>
@@ -253,16 +262,37 @@ export default function Discovery() {
             </section>
           ))}
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-            <button type="button" disabled={!complete} onClick={() => { setDetailsStep(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ ...btn(true), opacity: complete ? 1 : 0.5, padding: '12px 22px' }}>Next: where to send your result</button>
+            <button type="button" disabled={!complete} onClick={() => { setPreview(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ ...btn(true), opacity: complete ? 1 : 0.5, padding: '12px 22px' }}>See my first result</button>
             <button type="button" onClick={reset} style={btn(false)}>Start again</button>
           </div>
         </>
       )}
 
+      {track && preview && !detailsStep && !done && (
+        <section style={box}>
+          <h2 style={h2}>Your first result</h2>
+          {even ? (
+            <p style={{ lineHeight: 1.6, margin: '0 0 8px', color: 'var(--ink, #1c1a17)' }}>You rated all six areas the same, at {scores[0]} ({band(scores[0])}). A good place to start is <strong>{ITEMS[loIdx].name}</strong>.</p>
+          ) : (
+            <>
+              <p style={{ lineHeight: 1.6, margin: '0 0 8px', color: 'var(--ink, #1c1a17)' }}><strong>Your strongest area:</strong> {ITEMS[hiIdx].name}, at {scores[hiIdx]} ({band(scores[hiIdx])}).</p>
+              <p style={{ lineHeight: 1.6, margin: '0 0 8px', color: 'var(--ink, #1c1a17)' }}><strong>The area to explore first:</strong> {ITEMS[loIdx].name}, at {scores[loIdx]} ({band(scores[loIdx])}).</p>
+            </>
+          )}
+          <p style={{ lineHeight: 1.6, margin: '0 0 14px' }}><strong>One action for this week:</strong> {ITEMS[loIdx].action[track]}</p>
+          <p style={{ lineHeight: 1.6, margin: '0 0 14px' }}>Your full result has all six scores, three actions for this week and a free next step for your goal. Tell us where to send it, and we keep a copy for you.</p>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <button type="button" onClick={() => { setDetailsStep(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ ...btn(true), padding: '12px 22px' }}>Get my full result</button>
+            <button type="button" onClick={() => setPreview(false)} style={btn(false)}>Change my ratings</button>
+          </div>
+          {path === 'growth_blueprint' && <p style={{ lineHeight: 1.6, margin: '14px 0 0' }}>Prefer to talk it through? <Link href="/apply" style={{ color: 'var(--gold-deep)' }}>Book a free 20-minute fit call</Link> with Himanshou.</p>}
+        </section>
+      )}
+
       {track && detailsStep && !done && (
         <section style={box}>
           <h2 style={h2}>Where should we send your result?</h2>
-          <p style={{ lineHeight: 1.6, margin: '0 0 14px' }}>Your result is ready. Add your details so we can keep it for you and send you a copy. Optional extras are clearly marked, and nothing is ticked for you.</p>
+          <p style={{ lineHeight: 1.6, margin: '0 0 14px' }}>Your full result is ready. Add your details so we can keep it for you and send you a copy. Optional extras are clearly marked, and nothing is ticked for you.</p>
               <form onSubmit={save} noValidate>
             <label htmlFor="s_name" style={q}>Your name</label>
             <input id="s_name" style={input} autoComplete="name" value={f.name} onChange={set('name')} maxLength={120} />
@@ -293,7 +323,7 @@ export default function Discovery() {
               <label style={check}><input type="checkbox" checked={opt.fit} onChange={e => setOpt(o => ({ ...o, fit: e.target.checked }))} /> <span>Contact me about a free fit call with Himanshou.</span></label>
             </div>
             <div style={{ marginTop: '18px', padding: '14px', borderRadius: '10px', background: '#faf6ee', border: '1px solid #eee6d8' }}>
-              <span style={{ ...q, margin: '0 0 6px' }}>Please read before you see your result</span>
+              <span style={{ ...q, margin: '0 0 6px' }}>Please read before you see your full result</span>
               <p style={{ fontSize: '14px', lineHeight: 1.6, margin: 0 }}>The MOMENT Discovery is a self-reflection exercise to help you see your strengths and your next practical steps. It does not predict the future or guarantee any result. It is not medical, psychological, legal or financial advice, so for those please speak to a qualified professional. Your choices and your next steps stay yours.</p>
               <label style={check}><input type="checkbox" checked={disclaimer} onChange={e => setDisclaimer(e.target.checked)} /> <span>I have read and accept this disclaimer.</span></label>
               <label style={check}><input type="checkbox" checked={store} onChange={e => setStore(e.target.checked)} /> <span>I agree that NAKSH369 (Mehtta Nova FZCO, Dubai) may store my answers and contact details and send my result to my email and WhatsApp, as described in the <Link href="/privacy" style={{ color: 'var(--gold-deep)' }}>privacy policy</Link>. They are never sold or shared, and I can ask for them to be deleted at any time.</span></label>
@@ -301,8 +331,8 @@ export default function Discovery() {
             {tried && missing.length > 0 && <p style={{ color: '#a33', fontSize: '14px' }}>To see your result, please add {missing.length > 1 ? `${missing.slice(0, -1).join(', ')} and ${missing[missing.length - 1]}` : missing[0]}.</p>}
             {err && <p style={{ color: '#a33', fontSize: '14px' }}>{err}</p>}
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '10px' }}>
-              <button type="submit" disabled={busy} style={{ ...btn(true), opacity: saveReady && !busy ? 1 : 0.6, padding: '12px 22px' }}>{busy ? 'Preparing your result…' : 'See my result'}</button>
-              <button type="button" onClick={() => setDetailsStep(false)} style={btn(false)}>Back to my ratings</button>
+              <button type="submit" disabled={busy} style={{ ...btn(true), opacity: saveReady && !busy ? 1 : 0.6, padding: '12px 22px' }}>{busy ? 'Preparing your result…' : 'See my full result'}</button>
+              <button type="button" onClick={() => setDetailsStep(false)} style={btn(false)}>Back to my first result</button>
             </div>
           </form>
         </section>
