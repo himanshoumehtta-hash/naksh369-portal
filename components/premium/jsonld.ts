@@ -8,7 +8,7 @@ export function premiumJsonLd(market?: Market) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'ProfessionalService', '@id': 'https://www.naksh369.com/#business', name: 'NAKSH369', slogan: 'Know Your Moment®. Grow Your Business. Elevate Your Life.',
+        '@type': 'ProfessionalService', '@id': 'https://www.naksh369.com/#business', name: 'NAKSH369', slogan: 'Know Your Moment. Grow Your Business. Elevate Your Life.®',
         description: 'NAKSH369 Private Advisory: one-to-one growth strategy and decision timing for founders, senior leaders and families, by Himanshou Mehtta, Life & Growth Strategist, with Vedic astrology and numerology as an optional lens. Online from Dubai for clients in the UAE, Singapore, Australia, the UK and the US.',
         url: 'https://www.naksh369.com/', telephone: '+918355904017', priceRange: 'AED 7,500–48,000',
         areaServed: ['United Arab Emirates', 'Singapore', 'Australia', 'United Kingdom', 'United States'],

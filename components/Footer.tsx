@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="naksh-footer-brand">
         <span>N</span>AKSH<span>369</span>®
       </div>
-      <div className="naksh-footer-tag">Know Your Moment®. Grow Your Business. Elevate Your Life.</div>
+      <div className="naksh-footer-tag">Know Your Moment. Grow Your Business. Elevate Your Life.®</div>
       <div className="naksh-footer-legal">
         <div>© {new Date().getFullYear()} NAKSH369. All rights reserved.</div>
         <div style={{marginTop: '4px'}}>
