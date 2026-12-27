@@ -325,7 +325,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
         <div className="pv-wrap pv-foot-in">
           <div>
             <p className="pv-logo pv-logo-f">NAKSH<b>369</b><sup>®</sup></p>
-            <p>Know Your Moment®. Grow Your Business. Elevate Your Life.</p>
+            <p>Know Your Moment. Grow Your Business. Elevate Your Life.®</p>
             <p className="pv-small">A brand of Mehtta Nova FZCO<br />Premises 92937-001, IFZA Business Park, Building A1, Dubai Digital Park<br />Dubai Silicon Oasis, Dubai, UAE<br />Trade Licence No. 92937</p>
           </div>
           <div><h3>Advisory</h3><ul><li><a href="#offers">Options and fees</a></li><li><a href="/apply">Book a fit call</a></li>{MARKETS.map(m => <li key={m.slug}><Link href={'/' + m.slug}>{m.label}</Link></li>)}</ul></div>
