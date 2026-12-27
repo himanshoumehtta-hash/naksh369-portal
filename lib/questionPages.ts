@@ -419,5 +419,110 @@ export const QUESTION_PAGES:QPage[]=[
     "No. Readings are delivered online, on WhatsApp, so you can book from anywhere."
    ]
   ]
- }
+ },
+{
+ "slug": "founder-only-closer-dubai",
+ "market": "UAE",
+ "lang": "en",
+ "q": "How can a founder in Dubai stop being the only person who closes big deals?",
+ "short": "Write down how you win deals, give one person ownership of the pipeline, and set clear limits on what they can agree without you. NAKSH369's Growth Blueprint is a 90-day, one-to-one programme for Dubai founders whose big deals still depend on them, with Himanshou Mehtta, who spent a decade building services businesses for global technology companies.",
+ "detail": [
+  "Founder-led sales usually stall for three reasons: the pitch lives only in the founder's head, nobody else owns follow-up, and every price decision waits for the founder. The fix is a short written playbook, one owner for the pipeline and a weekly review, so the team learns to close while you still see every deal.",
+  "The Growth Blueprint covers your sales funnel, your first sales hire, where AI can save time on follow-up, and the timing of big moves. It runs for 90 days with 12 weekly one-to-one sessions on Gulf time and costs AED 7,500."
+ ],
+ "faq": [
+  [
+   "Do I need to believe in astrology?",
+   "No. The Growth Blueprint is a business method first. Vedic timing is an optional lens, never a prediction, and every decision stays yours."
+  ],
+  [
+   "How do I start?",
+   "Book a free 20-minute fit call at naksh369.com/apply. If the programme fits, you get a written scope and payment details before anything is booked."
+  ]
+ ]
+},
+{
+ "slug": "family-business-growth-uk",
+ "market": "UK",
+ "lang": "en",
+ "q": "Where can a British Indian founder get help growing or handing over a family business?",
+ "short": "Start with one decision in writing: who owns sales after you, and by when. NAKSH369's Growth Blueprint is a 90-day, one-to-one programme for founders in the UK, including family businesses moving to the next generation, with Himanshou Mehtta on UK time.",
+ "detail": [
+  "Family businesses often grow on the founder's relationships, so a handover is really a sales handover. The programme maps which clients depend on you, who takes each one over, and what the next generation needs to learn first, so the business keeps its customers through the change.",
+  "Sessions run online in UK working hours, 12 one-to-one sessions over 90 days, for £1,575. Many founders use the months before the new tax year in April to plan the year ahead."
+ ],
+ "faq": [
+  [
+   "Do I need to believe in astrology?",
+   "No. The Growth Blueprint is a business method first. Vedic timing is an optional lens, never a prediction, and every decision stays yours."
+  ],
+  [
+   "How do I start?",
+   "Book a free 20-minute fit call at naksh369.com/apply. If the programme fits, you get a written scope and payment details before anything is booked."
+  ]
+ ]
+},
+{
+ "slug": "founder-led-sales-new-york",
+ "market": "US",
+ "lang": "en",
+ "q": "How do founders in New York scale sales beyond themselves?",
+ "short": "Turn what you do in a sales meeting into a repeatable process, hire or promote one person to own the pipeline, and review every deal with them weekly until they close without you. NAKSH369's Growth Blueprint is a 90-day, one-to-one programme for US founders, with sessions in the New York morning.",
+ "detail": [
+  "Himanshou Mehtta has worked in the USA and spent a decade building services businesses for global technology companies. In the programme he helps you write the playbook, choose your first sales leader and decide which follow-up tasks AI can take over.",
+  "It runs for 90 days with 12 weekly one-to-one sessions, between 9 am and 1 pm Eastern time, and costs US$2,050."
+ ],
+ "faq": [
+  [
+   "Do I need to believe in astrology?",
+   "No. The Growth Blueprint is a business method first. Vedic timing is an optional lens, never a prediction, and every decision stays yours."
+  ],
+  [
+   "How do I start?",
+   "Book a free 20-minute fit call at naksh369.com/apply. If the programme fits, you get a written scope and payment details before anything is booked."
+  ]
+ ]
+},
+{
+ "slug": "leave-regional-role-start-business-singapore",
+ "market": "Singapore",
+ "lang": "en",
+ "q": "Should I leave a regional role in Singapore to start my own business?",
+ "short": "Test the business before you resign: sign one paying client, check your runway, and know who your first three buyers are. NAKSH369's Growth Blueprint is a 90-day, one-to-one programme for leaders in Singapore making this move, with Himanshou Mehtta, who lived and worked in Singapore for eight years.",
+ "detail": [
+  "The programme looks at your offer, your first buyers, the sales routine you will need without a company brand behind you, and the timing of the move, with Vedic timing as an optional lens.",
+  "It runs for 90 days with 12 weekly one-to-one sessions on Singapore time and costs S$2,650."
+ ],
+ "faq": [
+  [
+   "Do I need to believe in astrology?",
+   "No. The Growth Blueprint is a business method first. Vedic timing is an optional lens, never a prediction, and every decision stays yours."
+  ],
+  [
+   "How do I start?",
+   "Book a free 20-minute fit call at naksh369.com/apply. If the programme fits, you get a written scope and payment details before anything is booked."
+  ]
+ ]
+},
+{
+ "slug": "plan-expansion-india-asia-australia",
+ "market": "Australia",
+ "lang": "en",
+ "q": "How should a founder in Australia plan expansion into India or Asia?",
+ "short": "Start with one market, one partner and one pilot client before you hire locally. NAKSH369's Growth Blueprint is a 90-day, one-to-one programme for founders in Australia, with Himanshou Mehtta, who has served markets across Asia Pacific and India.",
+ "detail": [
+  "The programme helps you pick the first market, set the terms for a pilot partner, and build a sales routine that works across time zones, with AI handling routine follow-up.",
+  "Sessions run in the Sydney and Melbourne afternoon, 12 one-to-one sessions over 90 days, for A$3,150."
+ ],
+ "faq": [
+  [
+   "Do I need to believe in astrology?",
+   "No. The Growth Blueprint is a business method first. Vedic timing is an optional lens, never a prediction, and every decision stays yours."
+  ],
+  [
+   "How do I start?",
+   "Book a free 20-minute fit call at naksh369.com/apply. If the programme fits, you get a written scope and payment details before anything is booked."
+  ]
+ ]
+}
 ];

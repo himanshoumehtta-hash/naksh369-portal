@@ -142,6 +142,14 @@ export default function PremiumPage({ market }: { market?: Market }) {
                 <p>{market.local}</p>
               </div>
             )}
+            {market && (
+              <div className="pv-local" id="founders">
+                <h3>Founder decisions we work on in {market.label === 'USA' ? 'the US' : market.label}</h3>
+                <ul>{market.founder.decisions.map(d => <li key={d}>{d}</li>)}</ul>
+                <p>{market.founder.hours} The Growth Blueprint is {price('lt', market.cur)} for 90 days and 12 one-to-one sessions, and it starts with a free 20-minute fit call. <Link href="/apply">Book a fit call</Link></p>
+                {market.founder.faq.map(([fq, fa]) => <p key={fq}><strong>{fq}</strong> {fa}</p>)}
+              </div>
+            )}
           </div>
         </section>
 
