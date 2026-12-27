@@ -53,7 +53,7 @@ export default function LocalHome({ lang }: { lang: Lang }) {
       </nav>
 
       <section style={{ ...sec, textAlign: 'center' }}>
-        <div lang="en" style={{ fontFamily: 'var(--f-display)', fontStyle: 'italic', color: 'var(--gold-deep)', marginBottom: '10px' }}>Know Your Moment.®</div>
+        <div lang="en" style={{ fontFamily: 'var(--f-display)', fontStyle: 'italic', color: 'var(--gold-deep)', marginBottom: '10px' }}>Know Your Moment®. Grow Your Business. Elevate Your Life.</div>
         <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(30px,5vw,54px)', lineHeight: 1.2, color: 'var(--teal-deep)', margin: '0 0 18px' }}>{t.h1}</h1>
         <p style={{ fontSize: '17px', lineHeight: 1.8, maxWidth: '680px', margin: '0 auto 26px' }}>{t.intro}</p>
         <a href={ok ? waHref : '#consent'} style={{ display: 'inline-block', background: 'var(--teal-deep)', color: 'var(--cream)', padding: '13px 26px', textDecoration: 'none', fontSize: '15px' }}>{t.cta}</a>
