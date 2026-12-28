@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { STYLE_QUESTIONS, STYLES, decisionStyle } from '@/lib/decisionStyle';
 
 // MOMENT Discovery: a free five-minute guided questionnaire, scored in the browser.
 // Goal questions (his wording, 24 Dec 2026) come first. Form v2 (24 Dec): before the result shows, the visitor gives name, country,
@@ -97,6 +98,9 @@ export default function Discovery() {
   const [goalsDone, setGoalsDone] = useState(false);
   const [ans, setAns] = useState<number[]>(Array(6).fill(0));
   const [done, setDone] = useState(false);
+  // Decision-style quiz (28 Dec 2026): five multiple-choice questions after the six ratings.
+  const [styleStep, setStyleStep] = useState(false);
+  const [sAns, setSAns] = useState<number[]>(Array(STYLE_QUESTIONS.length).fill(-1));
   // Details step (required before the result shows)
   const [detailsStep, setDetailsStep] = useState(false);
   // Short first result (27 Dec): one strength, one area to explore and one action show before any contact details are asked.
@@ -128,13 +132,17 @@ export default function Discovery() {
   }, [track, scores.join(',')]); // eslint-disable-line react-hooks/exhaustive-deps
   const path: 'personal' | 'growth_blueprint' = track === 'business' || goal === 'business' ? 'growth_blueprint' : 'personal';
   const goalInfo = GOALS.find(g => g.v === goal);
+  const style = decisionStyle(sAns);
+  const styleInfo = style ? STYLES[style.main] : null;
+  const styleAlso = style?.also ? STYLES[style.also] : null;
+  const styleComplete = sAns.every(a => a >= 0);
   const hiIdx = scores.reduce((b, s, i) => (s > scores[b] ? i : b), 0);
   const loIdx = scores.reduce((b, s, i) => (s < scores[b] ? i : b), 0);
   const even = scores[hiIdx] === scores[loIdx];
 
   function reset() {
     setTrack(null); setGoal(null); setOutcome(''); setBlocker(''); setGoalsDone(false);
-    setAns(Array(6).fill(0)); setDone(false); setPreview(false); setDetailsStep(false); setErr(''); setTried(false);
+    setAns(Array(6).fill(0)); setSAns(Array(STYLE_QUESTIONS.length).fill(-1)); setStyleStep(false); setDone(false); setPreview(false); setDetailsStep(false); setErr(''); setTried(false);
   }
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF(p => ({ ...p, [k]: e.target.value }));
   const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim());
@@ -161,7 +169,7 @@ export default function Discovery() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          form_version: 2, source: 'website_discovery', utm, referrer, track, goal_area: goal, outcome, blocker, scores,
+          form_version: 2, source: 'website_discovery', utm, referrer, track, goal_area: goal, outcome, blocker, scores, style_answers: styleComplete ? sAns : [], decision_style: style?.main || '',
           name: f.name, country: f.country, tz, language: f.language, preferred_channel: channel,
           email: f.email, whatsapp: f.whatsapp.replace(/[\s()-]/g, ''), instagram: f.instagram, facebook: f.facebook, company: f.company,
           consent_store: store, disclaimer_accepted: disclaimer, optin_email_insights: opt.email, optin_whatsapp_insights: opt.whatsapp, optin_app_launch: opt.app, optin_fit_contact: opt.fit,
@@ -184,6 +192,7 @@ export default function Discovery() {
       'My MOMENT Discovery result (NAKSH369)',
       `Goal: ${goalInfo?.t || ''}${outcome.trim() ? ` - ${outcome.trim()}` : ''}`,
       `Idea for this week: ${goalInfo?.insight || ''}`,
+      ...(styleInfo ? [`Decision style: ${styleInfo.name}${styleAlso ? ` (with ${styleAlso.name})` : ''}. ${styleInfo.tip}`] : []),
       '',
       'Scores:',
       ...ITEMS.map((it, i) => `${it.letter} ${it.name}: ${scores[i]} (${band(scores[i])})`),
@@ -207,10 +216,10 @@ export default function Discovery() {
       <Link href="/" style={{ fontFamily: 'var(--f-caps)', fontSize: '11px', letterSpacing: '2px', color: 'var(--gold-deep)', textDecoration: 'none' }}>NAKSH369 · Know Your Moment®</Link>
       <h1 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: 'clamp(28px,4vw,44px)', lineHeight: 1.15, color: 'var(--teal-deep)', margin: '18px 0 12px' }}>The MOMENT Discovery</h1>
       <p style={{ fontSize: '17px', lineHeight: 1.6, margin: '0 0 8px', color: 'var(--ink, #1c1a17)' }}>For founders and professionals with a big decision or a growth goal in front of them. Free, about 3 minutes.</p>
-      <p style={{ fontSize: '16px', lineHeight: 1.6, margin: '0 0 8px' }}>Pick the goal that matters to you, then rate <strong>M</strong>indset, <strong>O</strong>bjectives, <strong>M</strong>arket, <strong>E</strong>xecution, <strong>N</strong>avigation and <strong>T</strong>echnology. You see your strongest area, the area to explore first and one action straight away. Your full result, with all six scores and three actions, can follow by email or WhatsApp.</p>
+      <p style={{ fontSize: '16px', lineHeight: 1.6, margin: '0 0 8px' }}>Pick the goal that matters to you, rate <strong>M</strong>indset, <strong>O</strong>bjectives, <strong>M</strong>arket, <strong>E</strong>xecution, <strong>N</strong>avigation and <strong>T</strong>echnology, then answer five quick questions on how you like to decide. You see your decision style, your strongest area, the area to explore first and one action straight away. Your full result, with all six scores and three actions, can follow by email or WhatsApp.</p>
       <p style={{ fontSize: '14px', lineHeight: 1.6, margin: '0 0 8px' }}>Built by Himanshou Mehtta, Life &amp; Growth Strategist, who spent a decade building services businesses for global technology companies.</p>
       <p style={{ fontSize: '14px', lineHeight: 1.6, margin: '0 0 8px' }}>Prefer to talk it through? <Link href="/apply" style={{ color: 'var(--gold-deep)' }}>Book a free 20-minute fit call</Link>.</p>
-      <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '0 0 24px', opacity: 0.8 }}>This is a guided questionnaire, not AI. It asks no birth details, and it says nothing about personality, health or destiny.</p>
+      <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '0 0 24px', opacity: 0.8 }}>This is a guided questionnaire, not AI. It asks no birth details, and it says nothing about health or destiny. The decision-style questions are a light reflection, not a psychological or personality test.</p>
 
       {!track && (
         <section style={box}>
@@ -247,7 +256,7 @@ export default function Discovery() {
         </>
       )}
 
-      {track && goalsDone && !preview && !detailsStep && !done && (
+      {track && goalsDone && !styleStep && !preview && !detailsStep && !done && (
         <>
           {ITEMS.map((it, i) => (
             <section key={i} style={box}>
@@ -262,8 +271,33 @@ export default function Discovery() {
             </section>
           ))}
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-            <button type="button" disabled={!complete} onClick={() => { setPreview(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ ...btn(true), opacity: complete ? 1 : 0.5, padding: '12px 22px' }}>See my first result</button>
+            <button type="button" disabled={!complete} onClick={() => { setStyleStep(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ ...btn(true), opacity: complete ? 1 : 0.5, padding: '12px 22px' }}>Next: your decision style</button>
             <button type="button" onClick={reset} style={btn(false)}>Start again</button>
+          </div>
+        </>
+      )}
+
+      {track && styleStep && !preview && !detailsStep && !done && (
+        <>
+          <section style={box}>
+            <h2 style={h2}>Your decision style</h2>
+            <p style={{ lineHeight: 1.6, margin: 0 }}>Five quick questions on how you like to make decisions. Pick the answer that sounds most like you. There are no right or wrong answers, and every style has its own strengths.</p>
+            <p style={small}>A light reflection to help you decide well, not a psychological or personality test.</p>
+          </section>
+          {STYLE_QUESTIONS.map((sq, i) => (
+            <section key={i} style={box}>
+              <span style={q}>{i + 1}. {sq.q}</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }} role="radiogroup" aria-label={sq.q}>
+                {sq.options.map((o, j) => (
+                  <button key={j} type="button" role="radio" aria-checked={sAns[i] === j} style={{ ...btn(sAns[i] === j), textAlign: 'left', borderRadius: '12px' }}
+                    onClick={() => setSAns(a => a.map((x, k) => (k === i ? j : x)))}>{o}</button>
+                ))}
+              </div>
+            </section>
+          ))}
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <button type="button" disabled={!styleComplete} onClick={() => { setPreview(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ ...btn(true), opacity: styleComplete ? 1 : 0.5, padding: '12px 22px' }}>See my first result</button>
+            <button type="button" onClick={() => setStyleStep(false)} style={btn(false)}>Back to my ratings</button>
           </div>
         </>
       )}
@@ -271,6 +305,7 @@ export default function Discovery() {
       {track && preview && !detailsStep && !done && (
         <section style={box}>
           <h2 style={h2}>Your first result</h2>
+          {styleInfo && <p style={{ lineHeight: 1.6, margin: '0 0 8px', color: 'var(--ink, #1c1a17)' }}><strong>Your decision style: {styleInfo.name}.</strong> {styleInfo.line}</p>}
           {even ? (
             <p style={{ lineHeight: 1.6, margin: '0 0 8px', color: 'var(--ink, #1c1a17)' }}>You rated all six areas the same, at {scores[0]} ({band(scores[0])}). A good place to start is <strong>{ITEMS[loIdx].name}</strong>.</p>
           ) : (
@@ -280,10 +315,10 @@ export default function Discovery() {
             </>
           )}
           <p style={{ lineHeight: 1.6, margin: '0 0 14px' }}><strong>One action for this week:</strong> {ITEMS[loIdx].action[track]}</p>
-          <p style={{ lineHeight: 1.6, margin: '0 0 14px' }}>Your full result has all six scores, three actions for this week and a free next step for your goal. Tell us where to send it, and we keep a copy for you.</p>
+          <p style={{ lineHeight: 1.6, margin: '0 0 14px' }}>Your full result has your decision style in full, all six scores, three actions for this week and a free next step for your goal. Tell us where to send it, and we keep a copy for you.</p>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <button type="button" onClick={() => { setDetailsStep(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ ...btn(true), padding: '12px 22px' }}>Get my full result</button>
-            <button type="button" onClick={() => setPreview(false)} style={btn(false)}>Change my ratings</button>
+            <button type="button" onClick={() => setPreview(false)} style={btn(false)}>Change my answers</button>
           </div>
           {path === 'growth_blueprint' && <p style={{ lineHeight: 1.6, margin: '14px 0 0' }}>Prefer to talk it through? <Link href="/apply" style={{ color: 'var(--gold-deep)' }}>Book a free 20-minute fit call</Link> with Himanshou.</p>}
         </section>
@@ -345,6 +380,16 @@ export default function Discovery() {
             <p style={{ lineHeight: 1.6, margin: 0, color: 'var(--ink, #1c1a17)' }}><strong>{goalInfo?.t}</strong>{outcome.trim() ? <>: “{outcome.trim()}”</> : null}</p>
             <p style={{ lineHeight: 1.6, margin: '10px 0 0' }}><strong>One idea for this week:</strong> {goalInfo?.insight}</p>
           </section>
+          {styleInfo && (
+            <section style={box}>
+              <h2 style={h2}>Your decision style: {styleInfo.name}</h2>
+              <p style={{ lineHeight: 1.6, margin: '0 0 8px', color: 'var(--ink, #1c1a17)' }}>{styleInfo.line}{styleAlso ? ` You also share a lot with ${styleAlso.name}.` : ''}</p>
+              <p style={{ lineHeight: 1.6, margin: '0 0 8px' }}><strong>Your strength:</strong> {styleInfo.strength}</p>
+              <p style={{ lineHeight: 1.6, margin: '0 0 8px' }}><strong>Worth watching:</strong> {styleInfo.watch}</p>
+              <p style={{ lineHeight: 1.6, margin: 0 }}><strong>Try this:</strong> {styleInfo.tip}</p>
+              <p style={small}>A light reflection on how you like to decide, not a psychological or personality assessment.</p>
+            </section>
+          )}
           <section style={box}>
             <h2 style={h2}>Your MOMENT scores</h2>
             {ITEMS.map((it, i) => (

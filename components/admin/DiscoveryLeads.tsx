@@ -5,10 +5,11 @@ import { useEffect, useState } from 'react';
 // plus anonymous step counts (visits, starts, finished) so drop-offs are visible.
 type Lead = {
   id: string; created_at: string; is_test: boolean; name: string; country: string | null; email: string | null; whatsapp: string | null;
-  preferred_channel: string; goal_area: string; outcome: string | null; recommended_path: string; source: string; next_action: string;
+  preferred_channel: string; goal_area: string; decision_style?: string | null; outcome: string | null; recommended_path: string; source: string; next_action: string;
   optin_email_insights: boolean; optin_whatsapp_insights: boolean; optin_app_launch: boolean; optin_fit_contact: boolean;
   report_email_status: string; report_whatsapp_status: string;
 };
+const STYLE_NAMES: Record<string, string> = { strategist: 'Strategist', pioneer: 'Pioneer', connector: 'Connector', builder: 'Steady Builder' };
 type ChartLead = { id: string; created_at: string; is_test: boolean; name: string; email: string; whatsapp: string; country: string | null; source: string };
 type Data = { leads: Lead[]; steps: Record<string, number>; sources: Record<string, number>; chart_leads?: ChartLead[] };
 
@@ -66,7 +67,7 @@ export default function DiscoveryLeads({ token }: { token: string | null }) {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ borderCollapse: 'collapse', width: '100%' }}>
             <thead><tr>
-              {['When', 'Name', 'Email', 'WhatsApp', 'Focus area', 'Source', 'Asked for', 'Next action'].map(h => <th key={h} style={head}>{h}</th>)}
+              {['When', 'Name', 'Email', 'WhatsApp', 'Focus area', 'Decision style', 'Source', 'Asked for', 'Next action'].map(h => <th key={h} style={head}>{h}</th>)}
             </tr></thead>
             <tbody>
               {data.leads.map(l => (
@@ -76,6 +77,7 @@ export default function DiscoveryLeads({ token }: { token: string | null }) {
                   <td style={cell}>{l.email ? <a href={`mailto:${l.email}`}>{l.email}</a> : '-'}</td>
                   <td style={cell}>{l.whatsapp ? <a href={`https://wa.me/${l.whatsapp.replace(/[^\d]/g, '')}`} target="_blank" rel="noopener noreferrer">{l.whatsapp}</a> : '-'}{l.preferred_channel === 'whatsapp' ? ' ★' : ''}</td>
                   <td style={cell}>{l.goal_area}{l.outcome ? <div style={{ fontSize: '11px', opacity: 0.7 }}>{l.outcome}</div> : null}</td>
+                  <td style={cell}>{l.decision_style ? (STYLE_NAMES[l.decision_style] || l.decision_style) : '-'}</td>
                   <td style={cell}>{l.source}</td>
                   <td style={cell}>{optins(l)}</td>
                   <td style={cell}>{l.next_action}</td>
