@@ -11,7 +11,9 @@ type Lead = {
 };
 const STYLE_NAMES: Record<string, string> = { strategist: 'Strategist', pioneer: 'Pioneer', connector: 'Connector', builder: 'Steady Builder' };
 type ChartLead = { id: string; created_at: string; is_test: boolean; name: string; email: string; whatsapp: string; country: string | null; source: string };
-type Data = { leads: Lead[]; steps: Record<string, number>; sources: Record<string, number>; chart_leads?: ChartLead[] };
+type ToolLead = { id: string; created_at: string; is_test: boolean; tool: string; name: string; email: string; whatsapp: string; country: string | null; focus_area: string | null; optin_fit_contact: boolean; source: string };
+const TOOL_NAMES: Record<string, string> = { business_growth: 'Business Growth Diagnostic', career_scorecard: 'Career Growth Scorecard', ai_sales_readiness: 'AI Sales Readiness Test', planner_2027: '2027 Growth Planner' };
+type Data = { leads: Lead[]; steps: Record<string, number>; sources: Record<string, number>; chart_leads?: ChartLead[]; tool_leads?: ToolLead[] };
 
 const cell: React.CSSProperties = { padding: '8px 10px', borderBottom: '1px solid var(--line)', verticalAlign: 'top', fontSize: '13px' };
 const head: React.CSSProperties = { ...cell, fontFamily: 'var(--f-caps)', fontSize: '8px', letterSpacing: '1.5px', color: 'var(--gold-deep)', textAlign: 'left' };
@@ -90,6 +92,30 @@ export default function DiscoveryLeads({ token }: { token: string | null }) {
       )}
       {data && (
         <>
+          <h3 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: '20px', color: 'var(--teal-deep)', margin: '24px 0 8px' }}>Free tool leads</h3>
+          {(data.tool_leads || []).length === 0 ? (
+            <p style={{ fontStyle: 'italic', fontSize: '14px' }}>No free tool leads in this period yet.</p>
+          ) : (
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ borderCollapse: 'collapse', width: '100%' }}>
+                <thead><tr>{['When', 'Tool', 'Name', 'Email', 'WhatsApp', 'Work on first', 'Fit call?', 'Source'].map(h => <th key={h} style={head}>{h}</th>)}</tr></thead>
+                <tbody>
+                  {(data.tool_leads || []).map(l => (
+                    <tr key={l.id}>
+                      <td style={cell}>{new Date(l.created_at).toLocaleString()}{l.is_test ? ' (test)' : ''}</td>
+                      <td style={cell}>{TOOL_NAMES[l.tool] || l.tool}</td>
+                      <td style={cell}>{l.name}{l.country ? <div style={{ fontSize: '11px', opacity: 0.7 }}>{l.country}</div> : null}</td>
+                      <td style={cell}><a href={`mailto:${l.email}`}>{l.email}</a></td>
+                      <td style={cell}><a href={`https://wa.me/${l.whatsapp.replace(/[^\d]/g, '')}`} target="_blank" rel="noopener noreferrer">{l.whatsapp}</a></td>
+                      <td style={cell}>{l.focus_area || '-'}</td>
+                      <td style={cell}>{l.optin_fit_contact ? 'Yes' : '-'}</td>
+                      <td style={cell}>{l.source}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           <h3 style={{ fontFamily: 'var(--f-display)', fontWeight: 300, fontSize: '20px', color: 'var(--teal-deep)', margin: '24px 0 8px' }}>Free Life Map leads</h3>
           {(data.chart_leads || []).length === 0 ? (
             <p style={{ fontStyle: 'italic', fontSize: '14px' }}>No free Life Map leads in this period yet.</p>
