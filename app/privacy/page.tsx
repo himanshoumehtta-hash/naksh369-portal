@@ -17,6 +17,7 @@ const sections: Section[] = [
       'Contact details: mobile or WhatsApp number, and your email address if you create an account.',
       'Your questions and the messages you send us, and any palm or other photos you choose to send for a reading.',
       'When you take the MOMENT Discovery: your goal and answers, your six scores, your name, country, email, WhatsApp number, preferred language and contact channel, any Instagram or Facebook link you add, your acceptance of the disclaimer, and the page or campaign that brought you to the site.',
+      'When you use a free NAKSH369 tool (Business Growth Diagnostic, Career Growth Scorecard, AI Sales Readiness Test or the 2027 Personal Growth Planner): your answers and area scores, your name, country, email and WhatsApp number, the options you ticked, your acceptance of the disclaimer, and the page or campaign that brought you to the site. What you type inside the planner stays in your browser and is not sent to us.',
       'Payment details: the amount, date and payment reference, or a screenshot you send. We do not receive or store full card or bank details on this website.',
       'Basic technical data, such as your browser type, and settings saved in your own browser (your currency, language and sign-in).',
     ] },

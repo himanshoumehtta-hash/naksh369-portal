@@ -31,6 +31,7 @@ export default function YearMap({ map, firstName }: { map: YM; firstName?: strin
         {map.actions.map((a, i) => <li key={i} style={{ marginBottom: '6px' }}>{a}</li>)}
       </ol>
       <p style={small}>{map.note}</p>
+      <p style={{ ...p, marginTop: '12px' }}>Plan it out: the free <Link href="/tools/growth-planner-2027" style={{ color: 'var(--gold-deep)' }}>2027 Personal Growth Planner</Link> helps you set your goals, priorities, habits and quarterly milestones, and save them as a PDF.</p>
 
       <div style={{ borderTop: '1px solid var(--line-soft)', marginTop: '22px', paddingTop: '18px' }}>
         <p style={p}><strong>Turn your {map.year} map into one small step a day.</strong> The NAKSH369 Plus daily planner is coming soon: daily guidance built on your own chart, for AED 39 a month. The first 50 members after the beta get a founding price of AED 29 a month.</p>
