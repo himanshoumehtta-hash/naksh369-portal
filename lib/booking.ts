@@ -2,7 +2,7 @@
 // Cal.com (free plan) is the booking tool. Paste the event's public link below once it exists, for example
 // https://cal.com/<his-username>/fit-call. A Google Calendar appointment-schedule link still works as a fallback.
 // Only these two kinds of link are accepted; until one is set, the site keeps offering WhatsApp to choose a time.
-export const FIT_CALL_BOOKING_URL_RAW = '';
+export const FIT_CALL_BOOKING_URL_RAW = 'https://calendar.app.google/tJQd6LAkrXtZSqTEA';
 
 const CAL_COM = /^https:\/\/cal\.com\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/?$/;
 const GOOGLE_BOOKING = /^https:\/\/(calendar\.app\.google\/[A-Za-z0-9]+|calendar\.google\.com\/calendar\/(u\/\d+\/)?appointments\/schedules\/[A-Za-z0-9_-]+)\/?$/;
