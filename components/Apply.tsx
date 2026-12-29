@@ -25,7 +25,7 @@ const BUDGET: Opt[] = [{ v: 'now', t: 'Yes, now' }, { v: '3_months', t: 'Within 
 const SEEKING: Opt[] = [
   { v: 'guidance', t: 'Strategy and guidance' },
   { v: 'done_for_you', t: 'Someone to do the work for me' },
-  { v: 'predictions', t: 'Predictions' },
+  { v: 'predictions', t: 'Predictions of what will happen' },
 ];
 
 const box: React.CSSProperties = { background: '#fff', border: '1px solid var(--line, #e5ddd0)', borderRadius: '14px', padding: '20px', marginBottom: '16px' };
@@ -179,6 +179,11 @@ export default function Apply() {
             <p style={{ lineHeight: 1.6 }}>Himanshou's own work is strategy and guidance. For building systems and automation, our Mehtta Nova team can help.</p>
             <p><a href={waNova} style={link}>Message the team on WhatsApp</a></p>
           </>)}
+          {res.route === 'guidance_note' && (<>
+            <h1 style={h2}>Thank you for applying</h1>
+            <p style={{ lineHeight: 1.6 }}>NAKSH369 offers guidance on timing and decisions, rather than predictions of what will happen. Many people start with one of our <Link href="/readings" style={link}>readings</Link>, or with the free <Link href="/discovery" style={link}>MOMENT Discovery</Link>, which gives you three practical actions for this week.</p>
+            <p style={{ lineHeight: 1.6 }}>If you are facing a specific decision, you are welcome to apply again and choose "Strategy and guidance".</p>
+          </>)}
           {res.route === 'decline_predictions' && (<>
             <h1 style={h2}>Thank you for applying</h1>
             <p style={{ lineHeight: 1.6 }}>NAKSH369 offers guidance for reflection and planning. We don't predict death, gambling, share prices, or legal or financial outcomes, so we're not able to help with this request.</p>
@@ -187,7 +192,7 @@ export default function Apply() {
             <h1 style={h2}>Thank you for sharing this</h1>
             <p style={{ lineHeight: 1.6 }}>What you describe deserves proper care, and Himanshou is not a doctor or counsellor. Please speak with a doctor, a counsellor or someone you trust. If you are in danger right now, please call your local emergency number.</p>
           </>)}
-          {!['fit_call', 'masterclass', 'ai_reports', 'mehtta_nova', 'decline_predictions', 'care_referral'].includes(res.route) && (<>
+          {!['fit_call', 'masterclass', 'ai_reports', 'mehtta_nova', 'guidance_note', 'decline_predictions', 'care_referral'].includes(res.route) && (<>
             <h1 style={h2}>Thank you for applying</h1>
             <p style={{ lineHeight: 1.6 }}>We've received your application.</p>
           </>)}
