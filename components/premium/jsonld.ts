@@ -1,4 +1,5 @@
 import { OFFERS, PRICE, FAQ, type Market } from '@/lib/premium';
+import { FOUNDER, FOUNDER_URL } from '@/lib/founder';
 
 /** Structured data for the premium pages: business, founder, offers and the visible FAQ. */
 export function premiumJsonLd(market?: Market) {
@@ -15,7 +16,7 @@ export function premiumJsonLd(market?: Market) {
         parentOrganization: { '@type': 'Organization', name: 'Mehtta Nova FZCO' },
         address: { '@type': 'PostalAddress', streetAddress: 'Premises 92937-001, IFZA Business Park, Building A1, Dubai Digital Park, Dubai Silicon Oasis', addressLocality: 'Dubai', addressCountry: 'AE' },
         founder: { '@id': 'https://www.naksh369.com/#founder' },
-        sameAs: ['https://instagram.com/naksh3692026', 'https://www.facebook.com/share/1GmnRFiq7t/', 'https://www.youtube.com/@HimanshouMehtta-y5r'],
+        sameAs: ['https://www.instagram.com/naksh3692026', 'https://www.facebook.com/share/1GmnRFiq7t/', 'https://www.youtube.com/@naksh369official'],
         makesOffer: OFFERS.map(o => ({ id: o.id, name: o.name })).map(o => ({
           '@type': 'Offer', name: o.name, priceCurrency: 'AED', price: o.id === 'dr' ? 0 : PRICE[o.id].AED, url: url + '#offers',
         })),
@@ -25,7 +26,7 @@ export function premiumJsonLd(market?: Market) {
           { '@type': 'Review', author: { '@type': 'Person', name: 'Stock Market Professional, Mumbai' }, reviewRating: { '@type': 'Rating', ratingValue: 9, bestRating: 10, worstRating: 1 } },
         ],
       },
-      { '@type': 'Person', '@id': 'https://www.naksh369.com/#founder', name: 'Himanshou Mehtta', jobTitle: 'Life & Growth Strategist; student of Vedic astrology; Sutradhar, NAKSH369', worksFor: { '@id': 'https://www.naksh369.com/#business' }, sameAs: ['https://www.linkedin.com/in/himanshou-m-165b7a5', 'https://www.youtube.com/@HimanshouMehtta-y5r', 'https://instagram.com/hims_mehta', 'https://x.com/himanshouMehtta'] },
+      { '@type': 'Person', '@id': 'https://www.naksh369.com/#founder', name: 'Himanshou Mehtta', url: FOUNDER_URL, jobTitle: 'Life & Growth Strategist; founder and Sutradhar, NAKSH369; student of Vedic astrology', worksFor: { '@id': 'https://www.naksh369.com/#business' }, sameAs: FOUNDER.sameAs },
       { '@type': 'FAQPage', mainEntity: [...faq, ...(market ? market.founder.faq : [])].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   };

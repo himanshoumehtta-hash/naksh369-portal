@@ -353,6 +353,7 @@ export const HOME_HTML = `
             <p class="text-sm sm:text-base text-muted leading-relaxed">
               As an entrepreneur, he founded <strong class="text-ink">Annvika Process Outsourcing Private Limited</strong>, scaling it from 0 to 500 people in 18 months, with ₹1 crore in revenue. Today he combines second-year <strong class="text-ink">Jyotirvid</strong> studies at Jyotisha Bharati (Bharatiya Vidya Bhavan, Mumbai) with executive AI leadership (<strong class="text-ink">AI for Future Leaders, Indian School of Business</strong>; guest talks on AI at WeSchool, NMIMS, and Somaiya). He is an AI automation expert and a student of <strong class="text-ink">Future Agents</strong>.
             </p>
+            <p class="text-sm sm:text-base"><a href="/himanshou-mehtta" class="text-goldDark font-semibold underline underline-offset-4">Read Himanshou Mehtta’s full profile →</a></p>
             <div class="grid sm:grid-cols-2 gap-3 pt-2">
               <div class="card-ivory rounded-xl p-4">
                 <div class="text-xs uppercase tracking-wider text-goldDark font-semibold">Corporate &amp; Scale</div>
@@ -798,6 +799,7 @@ export const HOME_HTML = `
           <button type="button" data-view="advisory" class="hover:text-goldLight transition">Growth Blueprint</button>
           <button type="button" data-view="readings" class="hover:text-goldLight transition">Personal Growth</button>
           <a href="/blog" class="hover:text-goldLight transition">Guides</a>
+          <a href="/himanshou-mehtta" class="hover:text-goldLight transition">About Himanshou Mehtta</a>
         </div>
       </div>
     </div>

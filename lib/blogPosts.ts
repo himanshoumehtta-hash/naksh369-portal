@@ -20,11 +20,13 @@ export type BlogPost = {
   cta: 'advisory' | 'readings' | 'chart';
 };
 
+import { FOUNDER, FOUNDER_URL } from '@/lib/founder';
+
 export const BLOG_AUTHOR = {
   name: 'Himanshou Mehtta',
-  url: 'https://www.naksh369.com/',
+  url: FOUNDER_URL,
   bio: 'Himanshou Mehtta is a Life & Growth Strategist and the founder of NAKSH369, run from Dubai under Mehtta Nova FZCO. He has spent ten years building services businesses for global technology companies and has worked in London, Singapore, the USA and India. He is a student of Vedic astrology, in his second year of the Jyotirvid course at Jyotisha Bharati, Bharatiya Vidya Bhavan, Mumbai.',
-  sameAs: ['https://www.instagram.com/naksh3692026', 'https://www.youtube.com/@HimanshouMehtta-y5r', 'https://x.com/himanshouMehtta'],
+  sameAs: FOUNDER.sameAs,
 };
 
 export const BLOG_NOTE = 'Astrology is a tool for reflection. Nothing on this page is a prediction or a guarantee, and it is not medical, legal, financial or investment advice. Your decisions remain your own.';
