@@ -41,6 +41,14 @@ const FAQ: [string, string][] = [
   ['How do I start?', 'Book a free 20-minute fit call. Tell Himanshou where your team loses the most time, and he will tell you honestly whether automation would help, which task to start with and whether the Growth Blueprint fits. There is no cost and no obligation.'],
 ];
 
+// FAQ groups for the page, by position in FAQ. Every question sits in exactly one group.
+const FAQ_GROUPS: [string, number[]][] = [
+  ['Getting started', [0, 1, 2, 12, 14]],
+  ['Savings, cost and timing', [3, 4, 6, 7]],
+  ['How it works', [8, 11, 13]],
+  ['Safety and limits', [5, 9, 10]],
+];
+
 const STEPS: [string, string][] = [
   ['Measure', 'One week of your real workload: what comes in, who handles it and how long it takes. This is your baseline.'],
   ['Map', 'Your Growth Map picks the one task to automate first, the one with the clearest return and the lowest risk.'],
@@ -235,10 +243,15 @@ export default function AiAutomationPage() {
 
       <section aria-labelledby="faq">
         <h2 id="faq" style={h2}>Questions founders ask</h2>
-        {FAQ.map(([q, ans], i) => (
-          <div key={i} style={{ borderTop: '1px solid var(--line-soft)', padding: '14px 0' }}>
-            <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--teal-deep)', marginBottom: '6px' }}>{q}</h3>
-            <p style={{ fontSize: '15px', lineHeight: 1.7, margin: 0 }}>{ans}</p>
+        {FAQ_GROUPS.map(([group, idx], g) => (
+          <div key={group} style={{ marginTop: '18px' }}>
+            <h3 style={{ ...caps, fontSize: '12px', margin: '0 0 6px' }}>{group}</h3>
+            {idx.map((i, n) => (
+              <details key={i} open={g === 0 && n === 0} style={{ borderTop: '1px solid var(--line-soft)', padding: '12px 0' }}>
+                <summary style={{ fontSize: '16px', fontWeight: 600, color: 'var(--teal-deep)', cursor: 'pointer' }}>{FAQ[i][0]}</summary>
+                <p style={{ fontSize: '15px', lineHeight: 1.7, margin: '8px 0 0' }}>{FAQ[i][1]}</p>
+              </details>
+            ))}
           </div>
         ))}
       </section>
