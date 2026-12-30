@@ -4,6 +4,7 @@ import LegalLinks from '@/components/LegalLinks';
 import RoiCalculator from '@/components/RoiCalculator';
 import { AUTOMATION_INDUSTRIES, AUTOMATION_CITIES, MORE_INDUSTRIES, timeValue } from '@/lib/automation';
 import { FIT_CALL_BOOKING_URL } from '@/lib/booking';
+import { DUBAI_PAGES } from '@/lib/dubaiPages';
 
 // AI automation inside the Growth Blueprint. Rules for this page: sell outcomes, not technology;
 // every figure is an illustrative estimate and says so; no case studies, testimonials or client
@@ -132,6 +133,9 @@ export default function AiAutomationPage() {
       <section aria-labelledby="industries">
         <h2 id="industries" style={h2}>Use cases by industry</h2>
         <p style={para}>One repeatable approach, tuned to each industry. The hours below are estimates for an example firm, so read them as a starting point, not a result.</p>
+        <p style={{ ...para, fontSize: '15px' }}><strong>Industry guides for Dubai:</strong>{' '}
+          {DUBAI_PAGES.map((d, i) => <span key={d.slug}>{i > 0 ? ' · ' : ''}<Link href={`/ai-automation/${d.slug}`} style={{ color: 'var(--teal-deep)' }}>{d.short.replace(', Dubai', '')}</Link></span>)}
+        </p>
         {AUTOMATION_INDUSTRIES.map(ind => (
           <article key={ind.id} style={card} aria-label={ind.name}>
             <div style={{ ...caps, marginBottom: '6px' }}>{ind.tier === 'primary' ? 'Priority industry' : 'Also a good fit'}</div>
