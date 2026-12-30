@@ -72,6 +72,9 @@ export const HOME_HTML = `
           <button type="button" data-view="readings" class="nav-view-btn tab-pill-inactive px-4 py-1.5 rounded-full text-xs tracking-wide transition">
             Personal Growth
           </button>
+          <a href="/ai-automation" class="tab-pill-inactive px-4 py-1.5 rounded-full text-xs tracking-wide transition">
+            AI Automation
+          </a>
         </nav>
 
         <!-- Actions -->
@@ -92,6 +95,7 @@ export const HOME_HTML = `
           <button type="button" data-view="advisory" class="nav-view-btn tab-pill-active px-2 py-2 rounded-lg text-xs text-center transition">Growth Blueprint</button>
           <button type="button" data-view="readings" class="nav-view-btn tab-pill-inactive px-2 py-2 rounded-lg text-xs text-center transition">Personal Growth</button>
         </div>
+        <a href="/ai-automation" class="block w-full text-center bg-ivorySoft border border-sand text-obsidian font-medium text-sm py-2.5 rounded-xl transition">AI Automation: use cases and ROI</a>
         <button type="button" data-open-booking="Executive Advisory — 20-Min Fit Call" class="w-full bg-gold hover:bg-goldDark text-ivory font-semibold text-sm py-2.5 rounded-xl transition">
           Book Free 20-Minute Fit Call
         </button>
