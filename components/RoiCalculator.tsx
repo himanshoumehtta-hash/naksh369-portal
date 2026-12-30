@@ -13,11 +13,12 @@ const SIZES: [string, string, number][] = [
 
 function round10(n: number) { return Math.round(n / 10) * 10; }
 
-export default function RoiCalculator() {
-  const [industry, setIndustry] = useState(AUTOMATION_INDUSTRIES[0].id);
-  const [city, setCity] = useState(AUTOMATION_CITIES[0].id);
+export default function RoiCalculator({ initialIndustry, initialCity }: { initialIndustry?: string; initialCity?: string } = {}) {
+  const startCity = AUTOMATION_CITIES.find(x => x.id === initialCity) || AUTOMATION_CITIES[0];
+  const [industry, setIndustry] = useState(AUTOMATION_INDUSTRIES.find(i => i.id === initialIndustry)?.id || AUTOMATION_INDUSTRIES[0].id);
+  const [city, setCity] = useState(startCity.id);
   const [size, setSize] = useState('model');
-  const [tools, setTools] = useState<string>(String(DEFAULT_TOOL_COST[AUTOMATION_CITIES[0].currency]));
+  const [tools, setTools] = useState<string>(String(DEFAULT_TOOL_COST[startCity.currency]));
 
   const ind = AUTOMATION_INDUSTRIES.find(i => i.id === industry) || AUTOMATION_INDUSTRIES[0];
   const c = AUTOMATION_CITIES.find(x => x.id === city) || AUTOMATION_CITIES[0];
