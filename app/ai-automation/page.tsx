@@ -34,7 +34,7 @@ const FAQ: [string, string][] = [
   ['Do I need new software?', 'Usually not. Automations connect to what you already use, such as WhatsApp, Gmail or Outlook, Google Sheets, your CRM, or your property, booking or ticketing system. Where possible we use open-source and free tools, kept up to date, in accounts you own.'],
   ['Will AI talk to my customers without supervision?', 'Only for simple, low-risk replies you approve in advance, like a first acknowledgement or a booking confirmation. Anything about money, contracts, arrears, hiring decisions or health waits for a person on your team to approve. Your existing systems stay the record of truth.'],
   ['Is my data safe?', 'Security comes first, and it is built in from day one. Each client has their own set-up with the least access needed. Passwords, card details and ID documents never pass through an automation. No automation can change bank details or payee instructions; any such request is flagged for a phone check. Tools are kept patched, and every approval is logged.'],
-  ['Will Himanshou do the work for me?', 'Not on his own, and that is by design. He maps the work with you, chooses the first automations, designs them and guides your team or your chosen builder through the build and roll-out, then measures the result. You lead the change in your business, and he stays beside you while it happens.'],
+  ['Will Himanshou build the automations himself?', 'Yes. He maps the work with you, chooses the first automations, then designs and builds them himself in your tools, tests them with your team and measures the result. If you have your own developers or a preferred builder, he can work alongside them instead. Either way, your team stays in charge of the business and approves anything sensitive.'],
   ['Who is this not for?', 'Businesses that only need a basic website, buyers looking for the cheapest quote, and teams without an owner or manager ready to make changes. It works best for a business with recurring work, a real cost of staff time and a founder ready to act within the next 90 days.'],
   ['Where does astrology come in?', 'It doesn’t have to. AI automation is a business service and stands on its own. Vedic timing is an optional lens inside the Growth Blueprint, for founders who want it, and it is never a prediction.'],
   ['How do I start?', 'Book a free 20-minute fit call. Tell Himanshou where your team loses the most time, and he will tell you honestly whether automation would help, which task to start with and whether the Growth Blueprint fits. There is no cost and no obligation.'],
@@ -43,7 +43,7 @@ const FAQ: [string, string][] = [
 const STEPS: [string, string][] = [
   ['Measure', 'One week of your real workload: what comes in, who handles it and how long it takes. This is your baseline.'],
   ['Map', 'Your Growth Map picks the one task to automate first, the one with the clearest return and the lowest risk.'],
-  ['Build and pilot', 'The workflow is built into the tools you already use, with a person approving anything sensitive, then piloted for two weeks.'],
+  ['Build and pilot', 'I build the workflow into the tools you already use, with a person approving anything sensitive, then we pilot it for two weeks.'],
   ['Review and grow', 'We compare the pilot with your baseline at day 30 and day 90, keep what works, and plan the next automation.'],
 ];
 
@@ -102,7 +102,7 @@ export default function AiAutomationPage() {
         </h1>
         <p style={{ ...caps, fontSize: '12px', margin: '0 0 14px' }}>Himanshou Mehtta · Life &amp; Growth Strategist · Dubai, Singapore, Australia, London, New York</p>
         <p style={{ fontSize: '18px', lineHeight: 1.7, color: 'var(--warm-dark)', margin: '0 0 6px' }}>
-          Most growing businesses lose hours every week to the same work: answering the same questions, booking and rebooking, chasing documents and writing the same reports. I help founders find that work, automate the right part of it safely, and measure what it gives back, so your team spends its time on customers and you spend yours on growth.
+          Most growing businesses lose hours every week to the same work: answering the same questions, booking and rebooking, chasing documents and writing the same reports. I help founders find that work, build the automation for the right part of it safely, and measure what it gives back, so your team spends its time on customers and you spend yours on growth.
         </p>
         <a href={BOOK} {...ext} style={btn}>Book a free 20-minute fit call</a>
         <a href="#roi" style={ghost}>Estimate your time back</a>
