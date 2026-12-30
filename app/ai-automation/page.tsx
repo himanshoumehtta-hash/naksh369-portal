@@ -4,6 +4,7 @@ import LegalLinks from '@/components/LegalLinks';
 import RoiCalculator from '@/components/RoiCalculator';
 import { AUTOMATION_INDUSTRIES, AUTOMATION_CITIES, MORE_INDUSTRIES, timeValue } from '@/lib/automation';
 import { FIT_CALL_BOOKING_URL } from '@/lib/booking';
+import { DUBAI_PAGES } from '@/lib/dubaiPages';
 
 // AI automation inside the Growth Blueprint. Rules for this page: sell outcomes, not technology;
 // every figure is an illustrative estimate and says so; no case studies, testimonials or client
@@ -31,10 +32,10 @@ const FAQ: [string, string][] = [
   ['How do you work out the return?', 'Hours saved a month, multiplied by what an hour of that work costs you. We start from public wage data for your city and replace it with your own salary bands. Time saved becomes a cash saving only when it avoids overtime, a new hire, a temp or an outsourced service. Otherwise it is time back for sales, clients and decisions, which is often worth more. We then take off the monthly cost of the tools and their upkeep, and we show you honestly if that leaves the numbers negative, because then the automation is not worth it yet.'],
   ['What won’t you automate, and what can’t you promise?', 'We never send unsolicited bulk emails, messages or calls, scrape personal data, write fake reviews, pretend to be a customer or get around a platform’s security or rules. Automations never make hiring, medical, legal, financial or other regulated decisions on their own; a qualified person on your team decides. We can’t promise a number of leads, a saving or a return, only that we measure honestly against your own baseline.'],
   ['What does it cost?', 'AI automation is planned inside the Growth Blueprint, the 90-day programme with 12 weekly one-to-one sessions, at AED 7,500 (about US$2,050, £1,575, S$2,650 or A$3,150). Tool, hosting and WhatsApp Business message fees depend on your set-up and are priced with you before you commit. Any larger build is scoped and priced in writing first.'],
-  ['How long until the first automation is working?', 'Your Growth Map in week 1 names the one task to automate first. We aim to have it running as a pilot within the first month, measured against your baseline, and we review it with you at day 30 and day 90. The timing depends on your systems and your team’s availability, so it is agreed with you, not promised.'],
+  ['How long until the first automation is working?', 'Usually within the first month. Your Growth Map in week 1 names the one task to automate first, and we aim to have it running as a pilot within the first month, measured against your baseline, and we review it with you at day 30 and day 90. The timing depends on your systems and your team’s availability, so it is agreed with you, not promised.'],
   ['Do I need new software?', 'Usually not. Automations connect to what you already use, such as WhatsApp, Gmail or Outlook, Google Sheets, your CRM, or your property, booking or ticketing system. Where possible we use open-source and free tools, kept up to date, in accounts you own.'],
   ['Will AI talk to my customers without supervision?', 'Only for simple, low-risk replies you approve in advance, like a first acknowledgement or a booking confirmation. Anything about money, contracts, arrears, hiring decisions or health waits for a person on your team to approve. Your existing systems stay the record of truth.'],
-  ['Is my data safe?', 'Security comes first, and it is built in from day one. Each client has their own set-up with the least access needed. Passwords, card details and ID documents never pass through an automation. No automation can change bank details or payee instructions; any such request is flagged for a phone check. Tools are kept patched, and every approval is logged.'],
+  ['Is my data safe?', 'Yes, because security is built in from day one. Each client has their own set-up with the least access needed. Passwords, card details and ID documents never pass through an automation. No automation can change bank details or payee instructions; any such request is flagged for a phone check. Tools are kept patched, and every approval is logged.'],
   ['Will Himanshou build the automations himself?', 'Yes. He maps the work with you, chooses the first automations, then designs and builds them himself in your tools, tests them with your team and measures the result. If you have your own developers or a preferred builder, he can work alongside them instead. Either way, your team stays in charge of the business and approves anything sensitive.'],
   ['Who is this not for?', 'Businesses that only need a basic website, buyers looking for the cheapest quote, and teams without an owner or manager ready to make changes. It works best for a business with recurring work, a real cost of staff time and a founder ready to act within the next 90 days.'],
   ['Where does astrology come in?', 'It doesn’t have to. AI automation is a business service and stands on its own. Vedic timing is an optional lens inside the Growth Blueprint, for founders who want it, and it is never a prediction.'],
@@ -132,6 +133,9 @@ export default function AiAutomationPage() {
       <section aria-labelledby="industries">
         <h2 id="industries" style={h2}>Use cases by industry</h2>
         <p style={para}>One repeatable approach, tuned to each industry. The hours below are estimates for an example firm, so read them as a starting point, not a result.</p>
+        <p style={{ ...para, fontSize: '15px' }}><strong>Industry guides for Dubai:</strong>{' '}
+          {DUBAI_PAGES.map((d, i) => <span key={d.slug}>{i > 0 ? ' · ' : ''}<Link href={`/ai-automation/${d.slug}`} style={{ color: 'var(--teal-deep)' }}>{d.short.replace(', Dubai', '')}</Link></span>)}
+        </p>
         {AUTOMATION_INDUSTRIES.map(ind => (
           <article key={ind.id} style={card} aria-label={ind.name}>
             <div style={{ ...caps, marginBottom: '6px' }}>{ind.tier === 'primary' ? 'Priority industry' : 'Also a good fit'}</div>
@@ -245,10 +249,10 @@ export default function AiAutomationPage() {
         <h2 id="faq" style={h2}>Questions founders ask</h2>
         {FAQ_GROUPS.map(([group, idx], g) => (
           <div key={group} style={{ marginTop: '18px' }}>
-            <h3 style={{ ...caps, fontSize: '12px', margin: '0 0 6px' }}>{group}</h3>
+            <p style={{ ...caps, fontSize: '12px', margin: '0 0 6px' }}>{group}</p>
             {idx.map((i, n) => (
               <details key={i} open={g === 0 && n === 0} style={{ borderTop: '1px solid var(--line-soft)', padding: '12px 0' }}>
-                <summary style={{ fontSize: '16px', fontWeight: 600, color: 'var(--teal-deep)', cursor: 'pointer' }}>{FAQ[i][0]}</summary>
+                <summary style={{ cursor: 'pointer' }}><h3 style={{ display: 'inline', fontSize: '16px', fontWeight: 600, color: 'var(--teal-deep)', margin: 0 }}>{FAQ[i][0]}</h3></summary>
                 <p style={{ fontSize: '15px', lineHeight: 1.7, margin: '8px 0 0' }}>{FAQ[i][1]}</p>
               </details>
             ))}
