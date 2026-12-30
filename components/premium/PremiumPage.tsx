@@ -75,7 +75,7 @@ export default function PremiumPage({ market }: { market?: Market }) {
         <div className="pv-wrap pv-head-in">
           <Link href="/" className="pv-logo" aria-label="NAKSH369 home">NAKSH<b>369</b><sup>®</sup><span>Vedic astrology advisory</span></Link>
           <nav className="pv-nav" aria-label="Main">
-            <a href="#offers">Advisory</a><a href="#process">How it works</a><a href="#markets">Markets</a><Link href="/readings">Readings</Link><a href="#faq">FAQ</a>
+            <a href="#offers">Advisory</a><a href="#process">How it works</a><a href="#markets">Markets</a><Link href="/readings">Readings</Link><Link href="/ai-automation">AI automation</Link><a href="#faq">FAQ</a>
           </nav>
           <div className="pv-tools">
             <label className="pv-sr" htmlFor="pv_cur">Currency</label>
