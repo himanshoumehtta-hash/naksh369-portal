@@ -246,7 +246,7 @@ export const HOME_HTML = `
             <ol class="space-y-2.5 text-sm text-ivory mb-6">
               <li><strong>1. Free business assessment:</strong> the business track of MOMENT Discovery.</li>
               <li><strong>2. Free 20-minute fit call:</strong> apply in two minutes, and Himanshou checks honestly whether it fits.</li>
-              <li><strong>3. Growth Blueprint, AED 7,500:</strong> 90 days and 12 weekly one-to-one sessions, with AI automation planned in.</li>
+              <li><strong>3. Growth Blueprint, AED 7,500:</strong> 90 days and 12 weekly one-to-one sessions, with AI automation planned in. <a href="/ai-automation" class="underline text-goldLight">See AI automation use cases by industry</a>.</li>
             </ol>
             <div class="mt-auto flex flex-wrap gap-3">
               <a href="/apply" class="inline-flex items-center gap-2 bg-gold hover:bg-goldDark text-ivory font-semibold px-5 py-3 rounded-full text-sm transition">Apply for a free fit call</a>
@@ -798,6 +798,7 @@ export const HOME_HTML = `
           <button type="button" data-open-booking="General Enquiry" class="hover:text-goldLight transition">Contact</button>
           <button type="button" data-view="advisory" class="hover:text-goldLight transition">Growth Blueprint</button>
           <button type="button" data-view="readings" class="hover:text-goldLight transition">Personal Growth</button>
+          <a href="/ai-automation" class="hover:text-goldLight transition">AI Automation</a>
           <a href="/blog" class="hover:text-goldLight transition">Guides</a>
           <a href="/himanshou-mehtta" class="hover:text-goldLight transition">About Himanshou Mehtta</a>
         </div>
