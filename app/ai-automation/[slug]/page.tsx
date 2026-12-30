@@ -125,7 +125,7 @@ export default async function DubaiIndustryPage({ params }: { params: Promise<{ 
       </section>
 
       <section aria-labelledby="first">
-        <h2 id="first" style={h2}>A good first automation: {p.firstWorkflow.name.toLowerCase()}</h2>
+        <h2 id="first" style={h2}>A good first automation: {/^[A-Z]{2}/.test(p.firstWorkflow.name) ? p.firstWorkflow.name : p.firstWorkflow.name.charAt(0).toLowerCase() + p.firstWorkflow.name.slice(1)}</h2>
         <ol style={{ paddingLeft: '22px' }}>
           {p.firstWorkflow.steps.map(s => <li key={s} style={li}>{s}</li>)}
         </ol>
