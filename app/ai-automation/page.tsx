@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalLinks from '@/components/LegalLinks';
 import RoiCalculator from '@/components/RoiCalculator';
-import { AUTOMATION_INDUSTRIES, AUTOMATION_CITIES, timeValue } from '@/lib/automation';
+import { AUTOMATION_INDUSTRIES, AUTOMATION_CITIES, MORE_INDUSTRIES, timeValue } from '@/lib/automation';
 import { FIT_CALL_BOOKING_URL } from '@/lib/booking';
 
 // AI automation inside the Growth Blueprint. Rules for this page: sell outcomes, not technology;
@@ -25,10 +25,11 @@ export const metadata: Metadata = {
 
 const FAQ: [string, string][] = [
   ['What can AI automation do for my business?', 'It takes over the repetitive work that sits between your customers and your team: first replies to enquiries, booking and reminders, chasing documents and timesheets, sorting requests and drafting reports or proposals for someone to check. The aim is simple: less admin, faster responses, more enquiries turned into business and more time for you as the founder.'],
-  ['Which industries do you work with?', 'Three first: property management and real estate, IT services and consulting, and recruitment and staffing. Salons, fitness studios and restaurants with three or more locations are a good fit too. These businesses have recurring work, enough volume to make automation worth it and staff time that costs real money.'],
+  ['Which industries do you work with?', 'Three first: property management and real estate, IT services and consulting, and recruitment and staffing. Salons, fitness studios and restaurants with three or more locations are a good fit too, and so are company formation and professional services firms, logistics and freight, home services and the front desk of clinics. These businesses have recurring work, enough volume to make automation worth it and staff time that costs real money.'],
   ['Which countries do you work in?', 'Clients are in Dubai and the wider UAE, Singapore, Sydney and Melbourne, London and New York. Sessions are online from Dubai, at times that suit your time zone, in English or Hindi, with translation support for Arabic, Spanish, French and German.'],
   ['How much time and money could we save?', 'For the example firms on this page, the estimate is roughly 65 to 107 hours a month, depending on the industry. That is an illustration, not a promise. Before anything is built, we measure one week of your real workload, then run a two-week pilot and compare the two, so you see your own numbers.'],
-  ['How do you work out the return?', 'Hours saved a month, multiplied by what an hour of that work costs you. We start from public wage data for your city and replace it with your own salary bands. Time saved becomes a cash saving only when it avoids overtime, a new hire, a temp or an outsourced service. Otherwise it is time back for sales, clients and decisions, which is often worth more.'],
+  ['How do you work out the return?', 'Hours saved a month, multiplied by what an hour of that work costs you. We start from public wage data for your city and replace it with your own salary bands. Time saved becomes a cash saving only when it avoids overtime, a new hire, a temp or an outsourced service. Otherwise it is time back for sales, clients and decisions, which is often worth more. We then take off the monthly cost of the tools and their upkeep, and we show you honestly if that leaves the numbers negative, because then the automation is not worth it yet.'],
+  ['What won’t you automate, and what can’t you promise?', 'We never send unsolicited bulk emails, messages or calls, scrape personal data, write fake reviews, pretend to be a customer or get around a platform’s security or rules. Automations never make hiring, medical, legal, financial or other regulated decisions on their own; a qualified person on your team decides. We can’t promise a number of leads, a saving or a return, only that we measure honestly against your own baseline.'],
   ['What does it cost?', 'AI automation is planned inside the Growth Blueprint, the 90-day programme with 12 weekly one-to-one sessions, at AED 7,500 (about US$2,050, £1,575, S$2,650 or A$3,150). Tool, hosting and WhatsApp Business message fees depend on your set-up and are priced with you before you commit. Any larger build is scoped and priced in writing first.'],
   ['How long until the first automation is working?', 'Your Growth Map in week 1 names the one task to automate first. We aim to have it running as a pilot within the first month, measured against your baseline, and we review it with you at day 30 and day 90. The timing depends on your systems and your team’s availability, so it is agreed with you, not promised.'],
   ['Do I need new software?', 'Usually not. Automations connect to what you already use, such as WhatsApp, Gmail or Outlook, Google Sheets, your CRM, or your property, booking or ticketing system. Where possible we use open-source and free tools, kept up to date, in accounts you own.'],
@@ -38,6 +39,14 @@ const FAQ: [string, string][] = [
   ['Who is this not for?', 'Businesses that only need a basic website, buyers looking for the cheapest quote, and teams without an owner or manager ready to make changes. It works best for a business with recurring work, a real cost of staff time and a founder ready to act within the next 90 days.'],
   ['Where does astrology come in?', 'It doesn’t have to. AI automation is a business service and stands on its own. Vedic timing is an optional lens inside the Growth Blueprint, for founders who want it, and it is never a prediction.'],
   ['How do I start?', 'Book a free 20-minute fit call. Tell Himanshou where your team loses the most time, and he will tell you honestly whether automation would help, which task to start with and whether the Growth Blueprint fits. There is no cost and no obligation.'],
+];
+
+// FAQ groups for the page, by position in FAQ. Every question sits in exactly one group.
+const FAQ_GROUPS: [string, number[]][] = [
+  ['Getting started', [0, 1, 2, 12, 14]],
+  ['Savings, cost and timing', [3, 4, 6, 7]],
+  ['How it works', [8, 11, 13]],
+  ['Safety and limits', [5, 9, 10]],
 ];
 
 const STEPS: [string, string][] = [
@@ -147,6 +156,23 @@ export default function AiAutomationPage() {
         ))}
       </section>
 
+      <section aria-labelledby="more">
+        <h2 id="more" style={h2}>More industries the same approach fits</h2>
+        <p style={para}>These follow the same method. Their hours are measured on the fit call, so they have no estimate here yet.</p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+          {MORE_INDUSTRIES.map(m => (
+            <article key={m.id} style={{ ...card, flex: '1 1 380px' }} aria-label={m.name}>
+              <h3 style={{ ...h3, fontSize: '20px' }}>{m.name}</h3>
+              <p style={{ fontSize: '15px', lineHeight: 1.6, margin: '0 0 8px', color: 'var(--warm-dark)' }}>{m.useCase}</p>
+              <ol style={{ paddingLeft: '20px', margin: '0 0 8px' }}>
+                {m.workflow.map(w => <li key={w} style={{ ...li, fontSize: '14px' }}>{w}</li>)}
+              </ol>
+              <p style={{ fontSize: '14px', lineHeight: 1.6, margin: 0 }}><strong>Safeguards:</strong> {m.safeguard}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section aria-labelledby="markets">
         <h2 id="markets" style={h2}>Where it fits best, market by market</h2>
         <p style={para}>The best clients have higher staff costs, recurring work and enough scale to make a 90-day programme worth it.</p>
@@ -157,7 +183,7 @@ export default function AiAutomationPage() {
 
       <section id="roi" aria-labelledby="roi-h">
         <h2 id="roi-h" style={h2}>Estimate your time back</h2>
-        <p style={para}>A quick, honest estimate. It multiplies the hours an example firm could save by a conservative hourly cost in your city. Your real numbers come from measuring your own workload.</p>
+        <p style={para}>A quick, honest estimate. It multiplies the hours an example firm could save by a conservative hourly cost in your city, then takes off your monthly tool and running costs, so it can show a loss. Your real numbers come from measuring your own workload.</p>
         <RoiCalculator />
         <p style={{ fontSize: '13px', lineHeight: 1.6, marginTop: '12px' }}>
           Hourly costs used: Dubai AED 40 (estimate from SME receptionist pay guides, the weakest source here), Singapore SGD 16 (estimate from the Ministry of Manpower Occupational Wage Survey 2025), Sydney and Melbourne AUD 26.44 (Fair Work national minimum wage from 1 July 2026), London GBP 15.45 (London Living Wage 2026-27), New York USD 28.72 (US Bureau of Labor Statistics, office and administrative support, May 2025). These are wage-only floors before employer costs, so real costs are usually higher.
@@ -196,6 +222,7 @@ export default function AiAutomationPage() {
               <li style={li}>You only need a basic website or a one-off chatbot</li>
               <li style={li}>The lowest price matters more than the result</li>
               <li style={li}>No one in the business can own the change</li>
+              <li style={li}>You want mass unsolicited outreach or fake reviews</li>
             </ul>
           </div>
         </div>
@@ -216,10 +243,15 @@ export default function AiAutomationPage() {
 
       <section aria-labelledby="faq">
         <h2 id="faq" style={h2}>Questions founders ask</h2>
-        {FAQ.map(([q, ans], i) => (
-          <div key={i} style={{ borderTop: '1px solid var(--line-soft)', padding: '14px 0' }}>
-            <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--teal-deep)', marginBottom: '6px' }}>{q}</h3>
-            <p style={{ fontSize: '15px', lineHeight: 1.7, margin: 0 }}>{ans}</p>
+        {FAQ_GROUPS.map(([group, idx], g) => (
+          <div key={group} style={{ marginTop: '18px' }}>
+            <h3 style={{ ...caps, fontSize: '12px', margin: '0 0 6px' }}>{group}</h3>
+            {idx.map((i, n) => (
+              <details key={i} open={g === 0 && n === 0} style={{ borderTop: '1px solid var(--line-soft)', padding: '12px 0' }}>
+                <summary style={{ fontSize: '16px', fontWeight: 600, color: 'var(--teal-deep)', cursor: 'pointer' }}>{FAQ[i][0]}</summary>
+                <p style={{ fontSize: '15px', lineHeight: 1.7, margin: '8px 0 0' }}>{FAQ[i][1]}</p>
+              </details>
+            ))}
           </div>
         ))}
       </section>

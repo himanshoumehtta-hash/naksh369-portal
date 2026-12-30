@@ -98,3 +98,41 @@ export const AUTOMATION_CITIES: AutomationCity[] = [
 export function timeValue(hours: number, rate: number) {
   return Math.round((hours * rate) / 10) * 10;
 }
+
+// More industries that fit the same approach. No hour estimates yet: their numbers are measured
+// on the fit call, so they are kept out of the estimate tool on purpose.
+export type ExtraIndustry = { id: string; name: string; useCase: string; workflow: string[]; safeguard: string };
+
+export const MORE_INDUSTRIES: ExtraIndustry[] = [
+  {
+    id: 'formation',
+    name: 'Company formation and professional services',
+    useCase: 'Client onboarding: document checklists, missing-item reminders and progress updates.',
+    workflow: ['Collect only the documents needed, through a secure portal you approve', 'Check what is missing and draft the status update', 'An adviser reviews every substantive decision'],
+    safeguard: 'Less back-and-forth for your team. It never approves KYC or gives legal, tax or immigration advice.',
+  },
+  {
+    id: 'logistics',
+    name: 'Logistics and freight',
+    useCase: 'Quote requests and shipment status updates.',
+    workflow: ['Capture each enquiry in a structured form', 'Draft a quote from your approved rate tables', 'A dispatcher checks exceptions and sends the approved update'],
+    safeguard: 'Faster quotes, while your people own rates, commitments and exceptions.',
+  },
+  {
+    id: 'home',
+    name: 'Home services and trades',
+    useCase: 'Job enquiries and appointment scheduling while technicians are out on jobs.',
+    workflow: ['Capture location, job type and availability', 'Offer slots from your approved calendars', 'Your dispatcher confirms estimates and urgent work'],
+    safeguard: 'Less scheduling admin. No diagnosis and no automatic commitments.',
+  },
+  {
+    id: 'clinics',
+    name: 'Clinics and dental practices (front desk only)',
+    useCase: 'Non-clinical reception work: opening hours, scheduling and reminders.',
+    workflow: ['Answer approved non-clinical questions', 'Send appointment reminders to patients who agreed to them', 'Pass anything clinical, urgent or sensitive straight to staff'],
+    safeguard: 'Less routine reception work. No medical advice, and no patient records without approved safeguards.',
+  },
+];
+
+// Default monthly tool and running-cost guess per currency, for the net value in the estimate tool.
+export const DEFAULT_TOOL_COST: Record<string, number> = { AED: 200, SGD: 70, AUD: 120, GBP: 60, USD: 60 };
