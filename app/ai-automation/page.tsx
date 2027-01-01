@@ -133,7 +133,7 @@ export default function AiAutomationPage() {
 
       <section id="find" aria-labelledby="find-h">
         <h2 id="find-h" style={h2}>Find the use cases for your business</h2>
-        <p style={para}>Pick your industry and answer four quick questions. You’ll see where automation would help first, with an illustrative estimate of the time it could give back.</p>
+        <p style={para}>Pick your industry and answer a few quick questions. You’ll see where automation would help first, with an illustrative estimate of the time it could give back.</p>
         <UseCaseFinder />
       </section>
 
