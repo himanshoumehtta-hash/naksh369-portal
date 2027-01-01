@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalLinks from '@/components/LegalLinks';
 import RoiCalculator from '@/components/RoiCalculator';
+import UseCaseFinder from '@/components/UseCaseFinder';
 import { AUTOMATION_INDUSTRIES, AUTOMATION_CITIES, MORE_INDUSTRIES, timeValue } from '@/lib/automation';
 import { FIT_CALL_BOOKING_URL } from '@/lib/booking';
 import { DUBAI_PAGES } from '@/lib/dubaiPages';
@@ -128,6 +129,12 @@ export default function AiAutomationPage() {
           <li style={li}><strong>More time for the founder:</strong> fewer things wait for you, and you get one clear summary instead of twenty updates.</li>
         </ul>
         <p style={para}>The technology matters less than the result, so we start from the outcome and pick the simplest tool that gets you there.</p>
+      </section>
+
+      <section id="find" aria-labelledby="find-h">
+        <h2 id="find-h" style={h2}>Find the use cases for your business</h2>
+        <p style={para}>Pick your industry and answer four quick questions. You’ll see where automation would help first, with an illustrative estimate of the time it could give back.</p>
+        <UseCaseFinder />
       </section>
 
       <section aria-labelledby="industries">
