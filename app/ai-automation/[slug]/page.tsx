@@ -6,6 +6,7 @@ import RoiCalculator from '@/components/RoiCalculator';
 import { DUBAI_PAGES } from '@/lib/dubaiPages';
 import { AUTOMATION_INDUSTRIES, DEFAULT_TOOL_COST, timeValue } from '@/lib/automation';
 import { FIT_CALL_BOOKING_URL } from '@/lib/booking';
+import { FOUNDER } from '@/lib/founder';
 
 // Dubai industry landing pages. Rules: original copy, illustrative figures labelled as estimates,
 // no client results or guarantees, one call to action (the free fit call), fast and light on mobile.
@@ -45,7 +46,7 @@ export default async function DubaiIndustryPage({ params }: { params: Promise<{ 
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebPage', '@id': `${url}#page`, url, name: p.title, description: p.description, inLanguage: 'en', dateModified: '2026-12-30', about: { '@id': `${url}#service` } },
+      { '@type': 'WebPage', '@id': `${url}#page`, url, name: p.title, description: p.description, inLanguage: 'en', dateModified: '2027-01-01', author: { '@id': `${SITE}/#founder` }, reviewedBy: { '@id': `${SITE}/#founder` }, about: { '@id': `${url}#service` } },
       {
         '@type': 'Service', '@id': `${url}#service`, name: p.h1, serviceType: 'AI automation consulting', url, description: p.description,
         provider: { '@type': 'ProfessionalService', '@id': `${SITE}/#business`, name: 'NAKSH369', url: `${SITE}/` },
@@ -138,6 +139,12 @@ export default async function DubaiIndustryPage({ params }: { params: Promise<{ 
         <p style={{ fontSize: '15px', lineHeight: 1.65, margin: 0 }}>In a free 20-minute fit call, tell Himanshou where your team loses the most time. You’ll leave knowing whether automation would help and where to start, with no cost and no obligation.</p>
         <a href={BOOK} {...ext} style={btn}>Book a free fit call</a>
       </aside>
+
+      <section aria-labelledby="author" style={card}>
+        <h2 id="author" style={{ ...h2, margin: '0 0 8px', fontSize: '22px' }}>Who writes and builds this</h2>
+        <p style={para}><Link href="/himanshou-mehtta" style={{ color: 'var(--teal-deep)' }}>Himanshou Mehtta</Link> is based in Dubai and spent ten years building services businesses for global technology companies, leading transformation deals for large banks. Earlier, he founded a process outsourcing company and grew it from 0 to 500 people in 18 months, so he knows first-hand where admin time goes as a team grows.</p>
+        <p style={{ ...para, fontSize: '14px', marginBottom: 0 }}>{FOUNDER.credentials.filter((c) => /CISM|PMP|AWS|n8n/.test(c)).join(' · ')}. Page reviewed and updated 1 January 2027.</p>
+      </section>
 
       <section aria-labelledby="faq">
         <h2 id="faq" style={h2}>Questions Dubai founders ask</h2>
