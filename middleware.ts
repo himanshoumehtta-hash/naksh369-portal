@@ -35,11 +35,12 @@ export function middleware(request: NextRequest) {
   // problems in the browser console, rename the header to 'Content-Security-Policy'.
   response.headers.set('Content-Security-Policy-Report-Only', [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://unpkg.com",
+    "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' data: https://fonts.gstatic.com",
     "img-src 'self' data: blob: https:",
-    "connect-src 'self' https://*.supabase.co",
+    "connect-src 'self' https://*.supabase.co https://unpkg.com https://storage.googleapis.com",
+    "worker-src 'self' blob:",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "object-src 'none'",
