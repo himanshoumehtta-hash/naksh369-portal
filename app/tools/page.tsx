@@ -13,6 +13,7 @@ const TOOLS = [
   { href: '/tools/ai-sales-readiness-test', title: 'AI Sales Readiness Test', text: 'See where AI could help your sales and marketing first, and how to use it safely.', who: 'Founders and sales leaders · 3 minutes' },
   { href: '/tools/growth-planner-2027', title: '2027 Personal Growth Planner', text: 'Plan your goals, priorities, habits and quarterly milestones, and save it as a PDF.', who: 'Everyone · free planner' },
   { href: '/discovery', title: 'The MOMENT Discovery', text: 'Your goal, six growth areas and how you like to decide, with one action straight away.', who: 'Founders and professionals · 3 minutes' },
+  { href: '/tools/palm-face-reading', title: 'Free face and palm reading', text: 'Add a palm or face photo and get your reading straight away. Photos stay on your device.', who: 'Everyone · instant' },
   { href: '/free-chart', title: 'Free Life Map and 2027 Personal Year Map', text: 'Your strengths and best times from your birth chart, with the themes of your 2027.', who: 'Everyone · a few seconds' },
 ];
 
